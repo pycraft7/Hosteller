@@ -1,0 +1,676 @@
+/* =========================================================
+   RESET & GLOBAL
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fb;
+    color: #333;
+    min-height: 100vh;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+header {
+    width: 100%;
+    height: 80px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    padding: 0 50px;
+    border-bottom: 1px solid #e1e5ea;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo img {
+    width: 150px;
+    height: auto;
+    display: block;
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.navbar {
+    width: 100%;
+    background: #1e3a5f;
+    padding: 0 50px;
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+}
+
+.nav-links {
+    width: 100%;
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nav-links li {
+    list-style: none;
+}
+
+.nav-links a {
+    display: block;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 19px 20px;
+    transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+    background: #2e86c1;
+    color: #ffffff;
+}
+
+.nav-links a.active {
+    background: #2e86c1;
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+main {
+    width: 90%;
+    max-width: 1150px;
+    margin: 40px auto;
+}
+
+main > h1,
+main > h2 {
+    color: #1e3a5f;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+main > h1 {
+    font-size: 32px;
+}
+
+main > h2 {
+    font-size: 30px;
+}
+
+main > p {
+    max-width: 750px;
+    margin: 0 auto 30px;
+    text-align: center;
+    color: #666;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   HORIZONTAL LINE
+========================================================= */
+
+hr {
+    border: 0;
+    border-top: 1px solid #ddd;
+    margin: 30px 0;
+}
+
+
+/* =========================================================
+   SECTION / CARD
+========================================================= */
+
+section {
+    width: 100%;
+    background: #ffffff;
+    padding: 30px;
+    margin: 25px 0;
+    border-radius: 10px;
+    border: 1px solid #e3e7ec;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+section h1,
+section h2,
+section h3 {
+    color: #1e3a5f;
+    margin-bottom: 20px;
+}
+
+section h2 {
+    font-size: 23px;
+}
+
+section h3 {
+    font-size: 19px;
+}
+
+
+/* =========================================================
+   FORM
+========================================================= */
+
+form {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+form label {
+    display: block;
+    color: #333;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+form input,
+form select,
+form textarea {
+    width: 100%;
+    height: 45px;
+    padding: 10px 13px;
+    margin-bottom: 18px;
+
+    border: 1px solid #cfd6df;
+    border-radius: 6px;
+
+    background: #ffffff;
+    color: #333;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+
+    outline: none;
+
+    transition: border 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+form textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    border-color: #2e86c1;
+    box-shadow: 0 0 0 3px rgba(46, 134, 193, 0.12);
+}
+
+form input::placeholder,
+form textarea::placeholder {
+    color: #999;
+}
+
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+button,
+input[type="submit"],
+input[type="button"] {
+    display: inline-block;
+
+    background: #2e86c1;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 6px;
+
+    padding: 12px 28px;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover {
+    background: #1e6fa8;
+    transform: translateY(-1px);
+}
+
+button:active,
+input[type="submit"]:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   BUTTON CONTAINER
+========================================================= */
+
+.button-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+
+/* =========================================================
+   VISITOR TABLE
+========================================================= */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 700px;
+
+    border-collapse: collapse;
+
+    background: #ffffff;
+
+    margin-top: 15px;
+
+    border: 1px solid #ddd;
+}
+
+
+/* TABLE HEADER */
+
+table thead {
+    background: #1e3a5f;
+}
+
+table th {
+    padding: 14px 12px;
+
+    background: #1e3a5f;
+    color: #ffffff;
+
+    text-align: left;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    border: 1px solid #1e3a5f;
+}
+
+
+/* TABLE BODY */
+
+table td {
+    padding: 13px 12px;
+
+    color: #444;
+
+    font-size: 14px;
+
+    border: 1px solid #e0e0e0;
+
+    background: #ffffff;
+}
+
+table tbody tr:hover td {
+    background: #f3f7fb;
+}
+
+
+/* =========================================================
+   TABLE ACTION BUTTONS
+========================================================= */
+
+table button {
+    padding: 7px 14px;
+    font-size: 13px;
+}
+
+.edit-btn {
+    background: #3498db;
+}
+
+.edit-btn:hover {
+    background: #217dbb;
+}
+
+.delete-btn {
+    background: #e74c3c;
+}
+
+.delete-btn:hover {
+    background: #c0392b;
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.status {
+    display: inline-block;
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status.active {
+    background: #dff7e8;
+    color: #198754;
+}
+
+.status.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status.completed {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+
+/* =========================================================
+   FORM ROW
+========================================================= */
+
+.form-row {
+    width: 100%;
+    display: flex;
+    gap: 20px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.form-group {
+    width: 100%;
+    margin-bottom: 5px;
+}
+
+
+/* =========================================================
+   MESSAGES
+========================================================= */
+
+.success-message {
+    width: 100%;
+    padding: 13px 15px;
+    margin-bottom: 20px;
+
+    background: #e9f8ef;
+    color: #198754;
+
+    border: 1px solid #b7e4c7;
+    border-radius: 6px;
+
+    font-size: 14px;
+}
+
+.error-message {
+    width: 100%;
+    padding: 13px 15px;
+    margin-bottom: 20px;
+
+    background: #fdecec;
+    color: #dc3545;
+
+    border: 1px solid #f5b5b9;
+    border-radius: 6px;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+    width: 100%;
+    background: #1e3a5f;
+
+    color: #ffffff;
+
+    text-align: center;
+
+    padding: 22px 20px;
+
+    margin-top: 50px;
+}
+
+footer p {
+    margin: 0;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   GENERAL LINKS
+========================================================= */
+
+a {
+    transition: all 0.3s ease;
+}
+
+
+/* =========================================================
+   RESPONSIVE TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+    header {
+        padding: 0 30px;
+    }
+
+    .navbar {
+        padding: 0 25px;
+    }
+
+    .nav-links a {
+        padding: 17px 14px;
+        font-size: 14px;
+    }
+
+    main {
+        width: 92%;
+    }
+
+    section {
+        padding: 25px;
+    }
+
+    .form-row {
+        gap: 15px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    header {
+        height: 75px;
+        padding: 10px 20px;
+        justify-content: center;
+    }
+
+    .logo img {
+        width: 135px;
+    }
+
+    .navbar {
+        padding: 5px 10px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 0;
+    }
+
+    .nav-links a {
+        padding: 11px 10px;
+        font-size: 13px;
+    }
+
+    main {
+        width: 94%;
+        margin: 30px auto;
+    }
+
+    main > h1 {
+        font-size: 27px;
+    }
+
+    main > h2 {
+        font-size: 25px;
+    }
+
+    main > p {
+        font-size: 14px;
+    }
+
+    section {
+        padding: 22px 18px;
+        margin: 20px 0;
+    }
+
+    section h2 {
+        font-size: 21px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    form {
+        max-width: 100%;
+    }
+
+    button,
+    input[type="submit"],
+    input[type="button"] {
+        width: 100%;
+    }
+
+    .button-container {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .button-container button {
+        width: 100%;
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 700px;
+    }
+
+    footer {
+        margin-top: 35px;
+        padding: 20px 15px;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    header {
+        height: 68px;
+    }
+
+    .logo img {
+        width: 120px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+        padding: 9px 7px;
+    }
+
+    main {
+        width: 95%;
+    }
+
+    main > h1 {
+        font-size: 23px;
+    }
+
+    main > h2 {
+        font-size: 22px;
+    }
+
+    section {
+        padding: 18px 14px;
+    }
+
+    section h2 {
+        font-size: 19px;
+    }
+
+    form input,
+    form select,
+    form textarea {
+        font-size: 13px;
+    }
+
+    button,
+    input[type="submit"] {
+        font-size: 14px;
+    }
+
+    footer p {
+        font-size: 12px;
+    }
+}

@@ -1,0 +1,296 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block main_content %}
+
+<link rel="stylesheet" href="{% static 'css/signup.css' %}">
+
+<div class="signup-page">
+
+    <!-- LEFT IMAGE SECTION -->
+    <div class="signup-image">
+
+        <div class="overlay">
+
+            <img src="{% static 'images/logo.png' %}"
+                 alt="Hosteller Logo"
+                 class="signup-logo">
+
+            <h1>Welcome to Hosteller</h1>
+
+            <p>
+                Create your account and make hostel management
+                simple, secure, and convenient.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIGNUP SECTION -->
+    <div class="signup-container">
+
+        <div class="signup-box">
+
+            <!-- HEADING -->
+            <div class="signup-heading">
+                <h2>Create Account</h2>
+
+                <p>
+                    Sign up to get started with Hosteller
+                </p>
+            </div>
+
+
+            <!-- SIGNUP FORM -->
+            <form method="POST" action="">
+
+                {% csrf_token %}
+
+                <!-- FULL NAME -->
+                <div class="input-group">
+
+                    <label for="fullname">
+                        Full Name
+                    </label>
+
+                    <div class="input-box">
+
+                        <i class="fas fa-user"></i>
+
+                        <input
+                            type="text"
+                            id="fullname"
+                            name="fullname"
+                            placeholder="Enter your full name"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- USERNAME -->
+                <div class="input-group">
+
+                    <label for="username">
+                        Username
+                    </label>
+
+                    <div class="input-box">
+
+                        <i class="fas fa-user-circle"></i>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your username"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- EMAIL -->
+                <div class="input-group">
+
+                    <label for="email">
+                        Email
+                    </label>
+
+                    <div class="input-box">
+
+                        <i class="fas fa-envelope"></i>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- PHONE -->
+                <div class="input-group">
+
+                    <label for="phone">
+                        Phone Number
+                    </label>
+
+                    <div class="input-box">
+
+                        <i class="fas fa-phone"></i>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Enter your phone number"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+                <div class="input-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="input-box">
+
+                        <i class="fas fa-lock"></i>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                        <i class="fas fa-eye password-eye"
+                           onclick="togglePassword('password', this)">
+                        </i>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONFIRM PASSWORD -->
+                <div class="input-group">
+
+                    <label for="confirm_password">
+                        Confirm Password
+                    </label>
+
+                    <div class="input-box">
+
+                        <i class="fas fa-lock"></i>
+
+                        <input
+                            type="password"
+                            id="confirm_password"
+                            name="confirm_password"
+                            placeholder="Confirm your password"
+                            required
+                        >
+
+                        <i class="fas fa-eye password-eye"
+                           onclick="togglePassword('confirm_password', this)">
+                        </i>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TERMS -->
+                <div class="terms">
+
+                    <input
+                        type="checkbox"
+                        id="terms"
+                        name="terms"
+                        required
+                    >
+
+                    <label for="terms">
+                        I agree to the
+                        <a href="#">Terms and Conditions</a>
+                    </label>
+
+                </div>
+
+
+                <!-- CREATE ACCOUNT BUTTON -->
+                <button type="submit" class="signup-btn">
+
+                    <span>Create Account</span>
+
+                    <i class="fas fa-arrow-right"></i>
+
+                </button>
+
+            </form>
+
+
+            <!-- LOGIN -->
+            <div class="login-text">
+
+                <p>
+                    Already have an account?
+
+                    <a href="{% url 'login' %}">
+                        Login
+                    </a>
+                </p>
+
+            </div>
+
+
+            <!-- BACK HOME -->
+            <div class="back-home">
+
+                <a href="{% url 'home_page' %}">
+
+                    <i class="fas fa-arrow-left"></i>
+
+                    Back to Home
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- PASSWORD TOGGLE -->
+<script>
+
+function togglePassword(id, icon) {
+
+    const input = document.getElementById(id);
+
+    if (input.type === "password") {
+
+        input.type = "text";
+
+        icon.classList.remove("fa-eye");
+
+        icon.classList.add("fa-eye-slash");
+
+    } else {
+
+        input.type = "password";
+
+        icon.classList.remove("fa-eye-slash");
+
+        icon.classList.add("fa-eye");
+
+    }
+
+}
+
+</script>
+
+{% endblock %}

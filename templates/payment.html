@@ -1,0 +1,192 @@
+
+{% comment %} {% extends "base.html" %} {% endcomment %}
+{% load static %}
+
+{% block main_content %}
+
+<div class="payment-page">
+    <link rel="stylesheet" href="{% static 'css/payment.css' %}">
+    <body>
+    <!-- Logo part -->
+    <header>
+        <div class="logo">
+            <img src="{% static "./images/logo.png" %}" alt="logo">
+        </div>
+
+        <!-- Nav Bar -->
+        <nav class="navbar">
+            <ul class="nav-links">
+                <li><a href="{% url "home_page" %}">Home</a></li>
+                <li><a href="{% url "room" %}">Rooms</a></li>
+                <li><a href="{% url "facilities" %}">Facilities</a></li>
+                <li><a href="{% url "contact" %}">Contact</a></li>
+                <li><a href="{% url "login" %}">Login</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <!-- Payment Card -->
+    <div class="payment-card">
+
+        <div class="card-heading">
+            <div class="payment-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+
+            <h2>Complete Your Booking</h2>
+            <p>Select your preferred payment method</p>
+        </div>
+
+        <!-- Booking Information -->
+        <div class="booking-info">
+
+            <h3>Booking Information</h3>
+
+            <div class="info-row">
+                <span>Booking ID</span>
+                <strong id="bookingId">HR-2026-001</strong>
+            </div>
+
+
+            <div class="info-row">
+                <span>Room Type</span>
+                <strong>Single Room</strong>
+            </div>
+
+        </div>
+
+        <!-- Payment Amount -->
+        <div class="amount-box">
+            <p>Total Payment Amount</p>
+            <h1>Rs. <span id="amount">---</span></h1>
+            <span class="payment-note">Nepalese Rupees (NPR)</span>
+        </div>
+
+        <!-- Payment Methods -->
+        <div class="payment-section">
+
+            <h3>Choose Payment Method</h3>
+
+            <div class="payment-methods">
+
+                <!-- eSewa -->
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="esewa">
+
+                    <div class="option-content">
+                        <div class="logo-container">
+                            <img src="{% static 'images/esewa.png' %}" alt="eSewa">
+                        </div>
+
+                        <div class="method-details">
+                            <h4>eSewa</h4>
+                            <p>Pay using eSewa wallet</p>
+                        </div>
+
+                        <span class="radio-circle"></span>
+                    </div>
+                </label>
+
+                <!-- Fonepay -->
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="fonepay">
+
+                    <div class="option-content">
+                        <div class="logo-container">
+                            <img src="{% static 'images/fonepay.png' %}" alt="Fonepay">
+                        </div>
+
+                        <div class="method-details">
+                            <h4>Fonepay</h4>
+                            <p>Pay using Fonepay</p>
+                        </div>
+
+                        <span class="radio-circle"></span>
+                    </div>
+                </label>
+
+                <!-- Khalti -->
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="khalti">
+
+                    <div class="option-content">
+                        <div class="logo-container">
+                            <img src="{% static 'images/khalti.png' %}" alt="Khalti">
+                        </div>
+
+                        <div class="method-details">
+                            <h4>Khalti</h4>
+                            <p>Pay using Khalti wallet</p>
+                        </div>
+
+                        <span class="radio-circle"></span>
+                    </div>
+                </label>
+
+            </div>
+        </div>
+
+        <!-- Pay Button -->
+        <button type="button" id="payButton" class="pay-button">
+            <span id="buttonText">Pay Rs. 5000</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+        <p class="secure-note">
+            <i class="fa-solid fa-lock"></i>
+            Your payment information is secure
+        </p>
+
+    </div>
+
+    <!-- Payment Result -->
+    <div id="resultBox" class="result-box">
+
+        <div id="resultIcon" class="result-icon"></div>
+
+        <h2 id="resultTitle"></h2>
+        <p id="resultMessage"></p>
+
+        <div class="transaction-details">
+
+            <p>Payment Method:
+                <strong id="resultMethod"></strong>
+            </p>
+
+            <p>Amount:
+                <strong id="resultAmount"></strong>
+            </p>
+
+            <p>Transaction ID:
+                <strong id="resultTransaction"></strong>
+            </p>
+
+            <p>Status:
+                <strong id="resultStatus"></strong>
+            </p>
+
+        </div>
+
+        <button type="button" id="retryButton" class="retry-button">
+            <i class="fa-solid fa-rotate-right"></i>
+            Try Again
+        </button>
+
+        <a href="/" class="home-button">
+            <i class="fa-solid fa-house"></i>
+            Back to Homepage
+        </a>
+
+    </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="payment-footer">
+    <p>© 2026 Hosteller. All Rights Reserved.</p>
+</footer>
+
+<script src="{% static 'js/payment.js' %}"></script>
+
+{% endblock %}

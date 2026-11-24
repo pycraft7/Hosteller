@@ -1,0 +1,940 @@
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f5f7fa;
+    overflow-x:hidden;
+}
+
+/* ==========================
+   Header
+========================== */
+
+header{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+}
+
+.logo img{
+    width:170px;
+    border-radius:10px;
+}
+
+/* ==========================
+   Navigation
+========================== */
+
+.navbar{
+    position:absolute;
+    top:30px;
+    right:8%;
+    z-index:1000;
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:35px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    font-size:17px;
+    font-weight:500;
+    transition:.3s;
+    position:relative;
+}
+
+.nav-links a::after{
+    content:"";
+    position:absolute;
+    width:0%;
+    height:2px;
+    background:#38bdf8;
+    left:0;
+    bottom:-6px;
+    transition:.4s;
+}
+
+.nav-links a:hover{
+    color:#38bdf8;
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+/* Login Button */
+
+.nav-links li:last-child a{
+    background:#0ea5e9;
+    padding:12px 28px;
+    border-radius:30px;
+}
+
+.nav-links li:last-child a::after{
+    display:none;
+}
+
+.nav-links li:last-child a:hover{
+    background:white;
+    color:#0ea5e9;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.facilities-hero {
+    width: 100%;
+    height: 450px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.60),
+            rgba(0, 0, 0, 0.60)
+        ),
+        url("../images/background.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.facilities-hero-content {
+    color: #fff;
+    margin-top: 50px;
+}
+
+.facilities-hero-content h1 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.facilities-hero-content p {
+    max-width: 650px;
+    margin: auto;
+
+    color: #eeeeee;
+
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading span {
+    color: #00a9e0;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    color: #14213d;
+
+    font-size: 35px;
+    font-weight: 700;
+
+    margin: 10px 0 12px;
+}
+
+.section-heading p {
+    max-width: 680px;
+    margin: auto;
+
+    color: #777;
+
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.facility-intro {
+    padding: 80px 7% 30px;
+    background: #f5f7fa;
+}
+
+.facility-intro .section-heading {
+    margin-bottom: 10px;
+}
+
+
+/* =========================================
+   FACILITIES SECTION
+========================================= */
+
+.facilities-section {
+    padding: 40px 7% 90px;
+    background: #f5f7fa;
+}
+
+.facilities-container {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 30px;
+}
+
+
+/* =========================================
+   FACILITY CARD
+========================================= */
+
+.facility-card {
+    background: #fff;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+
+    transition: 0.35s ease;
+}
+
+.facility-card:hover {
+    transform: translateY(-8px);
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.13);
+}
+
+
+/* =========================================
+   FACILITY IMAGE
+========================================= */
+
+.facility-image {
+    width: 100%;
+    height: 230px;
+
+    overflow: hidden;
+}
+
+.facility-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition: 0.5s ease;
+}
+
+.facility-card:hover .facility-image img {
+    transform: scale(1.08);
+}
+
+
+/* =========================================
+   FACILITY CONTENT
+========================================= */
+
+.facility-content {
+    position: relative;
+
+    padding: 30px 25px 25px;
+}
+
+.facility-icon {
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #e5f8ff;
+
+    color: #00a9e0;
+
+    border-radius: 50%;
+
+    font-size: 23px;
+
+    margin-bottom: 18px;
+}
+
+.facility-content h3 {
+    color: #14213d;
+
+    font-size: 21px;
+
+    margin-bottom: 10px;
+}
+
+.facility-content p {
+    color: #777;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    margin-bottom: 18px;
+}
+
+
+/* =========================================
+   FACILITY FEATURE
+========================================= */
+
+.facility-feature {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: #555;
+
+    font-size: 13px;
+
+    font-weight: 500;
+}
+
+.facility-feature i {
+    color: #19b36b;
+
+    font-size: 14px;
+}
+
+
+/* =========================================
+   MORE FACILITIES
+========================================= */
+
+.more-facilities {
+    padding: 85px 7%;
+
+    background: #fff;
+}
+
+.service-container {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+
+/* =========================================
+   SERVICE BOX
+========================================= */
+
+.service-box {
+    text-align: center;
+
+    padding: 35px 25px;
+
+    background: #f7fafc;
+
+    border: 1px solid #e6edf2;
+
+    border-radius: 14px;
+
+    transition: 0.3s ease;
+}
+
+.service-box:hover {
+    transform: translateY(-7px);
+
+    background: #fff;
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+.service-box > i {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 18px;
+
+    background: #e5f8ff;
+
+    color: #00a9e0;
+
+    border-radius: 50%;
+
+    font-size: 25px;
+
+    transition: 0.3s ease;
+}
+
+.service-box:hover > i {
+    background: #00a9e0;
+    color: #fff;
+}
+
+.service-box h3 {
+    color: #14213d;
+
+    font-size: 18px;
+
+    margin-bottom: 10px;
+}
+
+.service-box p {
+    color: #777;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   WHY HOSTELLER
+========================================= */
+
+.why-hosteller {
+    padding: 90px 7%;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 60px;
+
+    background: #f5f7fa;
+}
+
+.why-content > span {
+    color: #00a9e0;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+.why-content h2 {
+    color: #14213d;
+
+    font-size: 38px;
+
+    line-height: 1.25;
+
+    margin: 12px 0 18px;
+}
+
+.why-content > p {
+    color: #777;
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+    max-width: 550px;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   WHY LIST
+========================================= */
+
+.why-list {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 15px;
+
+    margin-bottom: 30px;
+}
+
+.why-list div {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    color: #555;
+
+    font-size: 14px;
+}
+
+.why-list i {
+    color: #00a9e0;
+
+    font-size: 17px;
+}
+
+
+/* =========================================
+   EXPLORE BUTTON
+========================================= */
+
+.explore-btn {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 13px 22px;
+
+    background: #00a9e0;
+
+    color: #fff;
+
+    border-radius: 7px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition: 0.3s ease;
+}
+
+.explore-btn:hover {
+    background: #0086b5;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   WHY IMAGE
+========================================= */
+
+.why-image {
+    width: 100%;
+
+    height: 400px;
+
+    overflow: hidden;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.12);
+}
+
+.why-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: 0.5s ease;
+}
+
+.why-image:hover img {
+    transform: scale(1.05);
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    background: #101b2d;
+
+    color: #fff;
+}
+
+.footer-container {
+    width: 86%;
+
+    margin: auto;
+
+    padding: 55px 0 40px;
+
+    display: grid;
+
+    grid-template-columns:
+        2fr 1fr 1fr 1.4fr;
+
+    gap: 45px;
+}
+
+.footer-col {
+    display: flex;
+
+    flex-direction: column;
+}
+
+.footer-logo {
+    width: 145px;
+
+    margin-bottom: 15px;
+}
+
+.footer-col > p {
+    color: #bfc6d1;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    max-width: 300px;
+
+    margin-bottom: 10px;
+}
+
+.footer-col h3 {
+    color: #fff;
+
+    font-size: 18px;
+
+    margin-bottom: 22px;
+
+    position: relative;
+}
+
+.footer-col h3::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    bottom: -8px;
+
+    width: 35px;
+    height: 2px;
+
+    background: #00bfff;
+}
+
+
+/* =========================================
+   FOOTER LINKS
+========================================= */
+
+.footer-col ul {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 11px;
+}
+
+.footer-col ul li a {
+    color: #bfc6d1;
+
+    font-size: 13px;
+
+    transition: 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+    color: #00bfff;
+
+    padding-left: 5px;
+}
+
+
+/* =========================================
+   FOOTER CONTACT
+========================================= */
+
+.footer-col p i {
+    width: 22px;
+
+    color: #00bfff;
+
+    margin-right: 5px;
+}
+
+
+/* =========================================
+   SOCIAL ICONS
+========================================= */
+
+.social-icons {
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 12px;
+}
+
+.social-icons a {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    color: #fff;
+
+    border: 1px solid #526174;
+
+    border-radius: 50%;
+
+    font-size: 14px;
+
+    transition: 0.3s ease;
+}
+
+.social-icons a:hover {
+    background: #00bfff;
+
+    border-color: #00bfff;
+
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   FOOTER BOTTOM
+========================================= */
+
+.footer-bottom {
+    text-align: center;
+
+    padding: 18px 10px;
+
+    border-top: 1px solid #293548;
+
+    color: #9da7b5;
+
+    font-size: 12px;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+
+    header {
+        padding: 18px 5%;
+    }
+
+    .nav-links {
+        gap: 20px;
+    }
+
+    .facilities-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .service-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .why-hosteller {
+        gap: 40px;
+    }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+    header {
+        padding: 15px 5%;
+
+        flex-direction: column;
+
+        gap: 15px;
+    }
+
+    .logo img {
+        width: 125px;
+    }
+
+    .nav-links {
+        gap: 15px;
+
+        justify-content: center;
+
+        flex-wrap: wrap;
+    }
+
+    .nav-links li a {
+        font-size: 13px;
+    }
+
+
+    /* Hero */
+
+    .facilities-hero {
+        height: 400px;
+    }
+
+    .facilities-hero-content {
+        padding: 0 20px;
+
+        margin-top: 60px;
+    }
+
+    .facilities-hero-content h1 {
+        font-size: 34px;
+    }
+
+    .facilities-hero-content p {
+        font-size: 14px;
+    }
+
+
+    /* Introduction */
+
+    .facility-intro {
+        padding: 60px 5% 20px;
+    }
+
+
+    /* Facilities */
+
+    .facilities-section {
+        padding: 30px 5% 60px;
+    }
+
+    .facilities-container {
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+    }
+
+
+    /* More Facilities */
+
+    .more-facilities {
+        padding: 60px 5%;
+    }
+
+    .service-container {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* Why Hosteller */
+
+    .why-hosteller {
+        grid-template-columns: 1fr;
+
+        padding: 60px 5%;
+
+        gap: 35px;
+    }
+
+    .why-content h2 {
+        font-size: 30px;
+    }
+
+    .why-list {
+        grid-template-columns: 1fr;
+    }
+
+    .why-image {
+        height: 300px;
+    }
+
+
+    /* Footer */
+
+    .footer-container {
+        width: 90%;
+
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+    }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 450px) {
+
+    .facilities-hero-content h1 {
+        font-size: 28px;
+    }
+
+    .facilities-hero-content p {
+        font-size: 13px;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .facility-content {
+        padding: 25px 20px;
+    }
+
+    .facility-image {
+        height: 210px;
+    }
+
+    .why-content h2 {
+        font-size: 27px;
+    }
+
+    .why-image {
+        height: 250px;
+    }
+
+    .footer-container {
+        padding: 40px 0 30px;
+    }
+}

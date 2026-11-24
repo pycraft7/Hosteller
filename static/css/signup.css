@@ -1,0 +1,575 @@
+/* =========================================
+   GLOBAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    background: #f5f7fa;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =========================================
+   SIGNUP PAGE
+========================================= */
+
+.signup-page {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+}
+
+
+/* =========================================
+   LEFT IMAGE SECTION
+========================================= */
+
+.signup-image {
+    width: 50%;
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            rgba(5, 22, 40, 0.68),
+            rgba(5, 22, 40, 0.68)
+        ),
+        url("../images/background.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+}
+
+
+/* =========================================
+   LEFT CONTENT
+========================================= */
+
+.overlay {
+    width: 80%;
+
+    text-align: center;
+
+    color: #ffffff;
+}
+
+.signup-logo {
+    width: 180px;
+
+    max-width: 80%;
+
+    margin-bottom: 35px;
+}
+
+.overlay h1 {
+    font-size: 42px;
+
+    font-weight: 700;
+
+    margin-bottom: 18px;
+
+    line-height: 1.2;
+}
+
+.overlay p {
+    max-width: 500px;
+
+    margin: auto;
+
+    color: #e8edf2;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   RIGHT SECTION
+========================================= */
+
+.signup-container {
+    width: 50%;
+    min-height: 100vh;
+
+    background: #f5f7fa;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 40px;
+}
+
+
+/* =========================================
+   SIGNUP BOX
+========================================= */
+
+.signup-box {
+    width: 100%;
+
+    max-width: 480px;
+
+    background: #ffffff;
+
+    padding: 40px 45px;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================================
+   HEADING
+========================================= */
+
+.signup-heading {
+    margin-bottom: 25px;
+}
+
+.signup-heading h2 {
+    color: #14213d;
+
+    font-size: 32px;
+
+    font-weight: 700;
+
+    margin-bottom: 8px;
+}
+
+.signup-heading p {
+    color: #777777;
+
+    font-size: 14px;
+}
+
+
+/* =========================================
+   INPUT GROUP
+========================================= */
+
+.input-group {
+    margin-bottom: 17px;
+}
+
+.input-group label {
+    display: block;
+
+    color: #333333;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    margin-bottom: 7px;
+}
+
+
+/* =========================================
+   INPUT BOX
+========================================= */
+
+.input-box {
+    width: 100%;
+
+    height: 50px;
+
+    display: flex;
+
+    align-items: center;
+
+    border: 1px solid #dddddd;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    transition: 0.3s ease;
+}
+
+.input-box:focus-within {
+    border-color: #00a9e0;
+
+    box-shadow:
+        0 0 0 3px rgba(0, 169, 224, 0.10);
+}
+
+
+/* =========================================
+   INPUT ICON
+========================================= */
+
+.input-box > i:first-child {
+    width: 45px;
+
+    min-width: 45px;
+
+    text-align: center;
+
+    color: #00a9e0;
+
+    font-size: 16px;
+}
+
+
+/* =========================================
+   INPUT FIELD
+========================================= */
+
+.input-box input {
+    width: 100%;
+
+    height: 100%;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    color: #333333;
+
+    font-size: 14px;
+
+    padding: 0 5px;
+}
+
+.input-box input::placeholder {
+    color: #aaaaaa;
+}
+
+
+/* =========================================
+   PASSWORD EYE
+========================================= */
+
+.password-eye {
+    width: 45px;
+
+    min-width: 45px;
+
+    color: #999999 !important;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.password-eye:hover {
+    color: #00a9e0 !important;
+}
+
+
+/* =========================================
+   TERMS
+========================================= */
+
+.terms {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 8px;
+
+    margin: 8px 0 22px;
+
+    color: #777777;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+.terms input {
+    margin-top: 3px;
+
+    cursor: pointer;
+
+    accent-color: #00a9e0;
+}
+
+.terms label {
+    cursor: pointer;
+}
+
+.terms a {
+    color: #00a9e0;
+
+    font-weight: 600;
+}
+
+.terms a:hover {
+    color: #007da8;
+}
+
+
+/* =========================================
+   SIGNUP BUTTON
+========================================= */
+
+.signup-btn {
+    width: 100%;
+
+    height: 52px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #00a9e0;
+
+    color: #ffffff;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    transition: 0.3s ease;
+}
+
+.signup-btn:hover {
+    background: #008bb8;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(0, 169, 224, 0.25);
+}
+
+.signup-btn:active {
+    transform: translateY(0);
+}
+
+.signup-btn i {
+    font-size: 13px;
+}
+
+
+/* =========================================
+   LOGIN TEXT
+========================================= */
+
+.login-text {
+    text-align: center;
+
+    margin-top: 22px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #eeeeee;
+}
+
+.login-text p {
+    color: #777777;
+
+    font-size: 13px;
+}
+
+.login-text a {
+    color: #00a9e0;
+
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.login-text a:hover {
+    color: #007da8;
+}
+
+
+/* =========================================
+   BACK HOME
+========================================= */
+
+.back-home {
+    text-align: center;
+
+    margin-top: 18px;
+}
+
+.back-home a {
+    color: #777777;
+
+    font-size: 13px;
+
+    transition: 0.3s;
+}
+
+.back-home a:hover {
+    color: #00a9e0;
+}
+
+.back-home i {
+    margin-right: 5px;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .signup-image {
+        width: 42%;
+    }
+
+    .signup-container {
+        width: 58%;
+
+        padding: 30px;
+    }
+
+    .overlay h1 {
+        font-size: 34px;
+    }
+
+    .overlay p {
+        font-size: 14px;
+    }
+
+    .signup-box {
+        padding: 35px;
+    }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .signup-page {
+        display: block;
+    }
+
+    .signup-image {
+        width: 100%;
+
+        min-height: 300px;
+    }
+
+    .signup-container {
+        width: 100%;
+
+        min-height: auto;
+
+        padding: 35px 20px;
+    }
+
+    .overlay {
+        width: 90%;
+    }
+
+    .signup-logo {
+        width: 140px;
+
+        margin-bottom: 20px;
+    }
+
+    .overlay h1 {
+        font-size: 30px;
+    }
+
+    .overlay p {
+        font-size: 13px;
+
+        line-height: 1.7;
+    }
+
+    .signup-box {
+        padding: 30px 25px;
+    }
+
+    .signup-heading h2 {
+        font-size: 30px;
+    }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 400px) {
+
+    .signup-image {
+        min-height: 270px;
+    }
+
+    .overlay h1 {
+        font-size: 26px;
+    }
+
+    .overlay p {
+        font-size: 12px;
+    }
+
+    .signup-container {
+        padding: 25px 15px;
+    }
+
+    .signup-box {
+        padding: 25px 20px;
+    }
+
+    .signup-heading h2 {
+        font-size: 27px;
+    }
+
+    .signup-heading p {
+        font-size: 13px;
+    }
+
+    .input-group label {
+        font-size: 13px;
+    }
+
+    .input-box input {
+        font-size: 13px;
+    }
+
+    .terms {
+        font-size: 11px;
+    }
+}

@@ -1,0 +1,248 @@
+
+
+{% load static %}
+
+{% block main_content %}
+
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <img src="{% static 'images/logo.png' %}" alt="Logo">
+            <h2>Hosteller</h2>
+        </div>
+
+        <ul class="sidebar-menu">
+
+            <li class="active">
+                <a href="{% url 'dashboard' %}">
+                    <i class="fas fa-home"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url "room" %}">
+                    <i class="fas fa-bed"></i>
+                    Rooms
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url "book_room" %}">
+                    <i class="fas fa-calendar-check"></i>
+                    Bookings
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url "payment" %}">
+                    <i class="fas fa-money-bill-wave"></i>
+                    Payments
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class="fas fa-user"></i>
+                    My Profile
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </a>
+            </li>
+
+        </ul>
+
+        <div class="logout">
+            <a href="{% url 'logout' %}">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP NAVBAR -->
+        <header class="topbar">
+
+            <div>
+                <h2>Dashboard</h2>
+                <p>Welcome to your Hosteller dashboard</p>
+            </div>
+
+            <div class="user-info">
+
+                <i class="fas fa-bell"></i>
+
+                <div class="user-details">
+                    <h4>{{ request.user.first_name }}</h4>
+                    <span>Student</span>
+                </div>
+
+                <div class="profile-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+
+            <div>
+                <h1>Hello, {{ request.user.first_name }}! 👋</h1>
+
+                <p>
+                    Welcome back! Manage your hostel activities
+                    from one place.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS CARDS -->
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fas fa-bed"></i>
+                </div>
+
+                <div>
+                    <h3>{{ total_rooms|default:"0" }}</h3>
+                    <p>Total Rooms</p>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+
+                <div>
+                    <h3>{{ total_bookings|default:"0" }}</h3>
+                    <p>My Bookings</p>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fas fa-money-bill"></i>
+                </div>
+
+                <div>
+                    <h3>Rs. {{ total_payments|default:"0" }}</h3>
+                    <p>Total Payments</p>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i class="fas fa-user-check"></i>
+                </div>
+
+                <div>
+                    <h3>Active</h3>
+                    <p>Account Status</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- DASHBOARD CONTENT -->
+        <section class="dashboard-content">
+
+            <div class="content-card">
+
+                <h3>Quick Actions</h3>
+
+                <div class="quick-actions">
+
+                    <a href="#" class="action-btn">
+                        <i class="fas fa-search"></i>
+                        <span>Find Rooms</span>
+                    </a>
+
+                    <a href="#" class="action-btn">
+                        <i class="fas fa-calendar-plus"></i>
+                        <span>Book Room</span>
+                    </a>
+
+                    <a href="#" class="action-btn">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Make Payment</span>
+                    </a>
+
+                    <a href="#" class="action-btn">
+                        <i class="fas fa-user-edit"></i>
+                        <span>Edit Profile</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="content-card">
+
+                <h3>My Account Information</h3>
+
+                <div class="profile-details">
+
+                    <p>
+                        <strong>Full Name:</strong>
+                        {{ request.user.first_name }}
+                    </p>
+
+                    <p>
+                        <strong>Username:</strong>
+                        {{ request.user.username }}
+                    </p>
+
+                    <p>
+                        <strong>Email:</strong>
+                        {{ request.user.email }}
+                    </p>
+
+                    <p>
+                        <strong>Phone:</strong>
+                        {{ request.user.userprofile.phone }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            <p>© 2026 Hosteller. All Rights Reserved.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+{% endblock %}

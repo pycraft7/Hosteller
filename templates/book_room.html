@@ -1,0 +1,449 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block main_content %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hosteller | Book Room</title>
+
+    <link rel="stylesheet" href="{% static 'css/book.css' %}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+
+<!-- ================= BOOKING HERO ================= -->
+
+<section class="booking-hero">
+
+    <div class="booking-hero-content">
+
+        <h1>Book Your Hostel Room</h1>
+
+        <p>
+            Choose your preferred room and complete your
+            booking request easily and securely.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= BOOKING SECTION ================= -->
+
+<section class="booking-section">
+
+    <div class="booking-container">
+
+
+        <!-- ================= LEFT SIDE ================= -->
+
+        <div class="booking-info">
+
+            <span>HOSTELLER</span>
+
+            <h2>
+                Find Your Perfect
+                <strong>Hostel Room</strong>
+            </h2>
+
+            <p>
+                Fill in the form to request your preferred
+                hostel room. Our hostel team will review
+                your application and confirm your booking.
+            </p>
+
+
+            <!-- Feature 1 -->
+
+            <div class="booking-feature">
+
+                <div class="booking-icon">
+                    <i class="fa-solid fa-bed"></i>
+                </div>
+
+                <div>
+                    <h3>Comfortable Rooms</h3>
+
+                    <p>
+                        Clean and comfortable rooms
+                        for students.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- Feature 2 -->
+
+            <div class="booking-feature">
+
+                <div class="booking-icon">
+                    <i class="fa-solid fa-wifi"></i>
+                </div>
+
+                <div>
+                    <h3>Modern Facilities</h3>
+
+                    <p>
+                        Wi-Fi, study areas and other
+                        essential facilities.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- Feature 3 -->
+
+            <div class="booking-feature">
+
+                <div class="booking-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <div>
+                    <h3>Safe Environment</h3>
+
+                    <p>
+                        Secure and student-friendly
+                        hostel environment.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= RIGHT SIDE FORM ================= -->
+
+        <div class="booking-form">
+
+            <h2>Room Booking Form</h2>
+
+            <p class="form-description">
+                Please provide your details below.
+            </p>
+
+
+            <!-- ================= FORM ================= -->
+
+            <form method="POST" action="{% url 'book_room' %}">
+
+                {% csrf_token %}
+
+
+                <!-- ================= STUDENT INFORMATION ================= -->
+
+                <h3 class="form-title">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    Student Information
+
+                </h3>
+
+
+                <!-- Fullname + Email -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="fullname">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="fullname"
+                            name="fullname"
+                            placeholder="Enter your full name"
+                            maxlength="100"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Phone + Student ID -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="phone">
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="+977 98XXXXXXXX"
+                            maxlength="15"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="studentid">
+                            Student ID
+                        </label>
+
+                        <input
+                            type="text"
+                            id="studentid"
+                            name="studentid"
+                            placeholder="Enter student ID"
+                            maxlength="50"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= ROOM INFORMATION ================= -->
+
+                <h3 class="form-title">
+
+                    <i class="fa-solid fa-bed"></i>
+
+                    Room Information
+
+                </h3>
+
+
+                <!-- Room Type + Gender -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="roomtype">
+                            Room Type
+                        </label>
+
+                        <select
+                            id="roomtype"
+                            name="roomtype"
+                            required
+                        >
+
+                            <option value="">
+                                Select Room Type
+                            </option>
+
+                            <option value="single">
+                                Single Room - Rs. 9,000
+                            </option>
+
+                            <option value="double">
+                                Double Room - Rs. 6,000
+                            </option>
+
+                            <option value="triple">
+                                Triple Room - Rs. 4,500
+                            </option>
+
+                            <option value="dormitory">
+                                Dormitory - Rs. 3,000
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="gender">
+                            Gender
+                        </label>
+
+                        <select
+                            id="gender"
+                            name="gender"
+                            required
+                        >
+
+                            <option value="">
+                                Select Gender
+                            </option>
+
+                            <option value="male">
+                                Male
+                            </option>
+
+                            <option value="female">
+                                Female
+                            </option>
+
+                            <option value="other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Move-in Date + Duration -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="movein">
+                            Preferred Move-in Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="movein"
+                            name="movein"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="duration">
+                            Stay Duration
+                        </label>
+
+                        <select
+                            id="duration"
+                            name="duration"
+                            required
+                        >
+
+                            <option value="">
+                                Select Duration
+                            </option>
+
+                            <option value="3">
+                                3 Months
+                            </option>
+
+                            <option value="6">
+                                6 Months
+                            </option>
+
+                            <option value="9">
+                                9 Months
+                            </option>
+
+                            <option value="12">
+                                12 Months
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= ADDITIONAL INFORMATION ================= -->
+
+                <h3 class="form-title">
+
+                    <i class="fa-solid fa-note-sticky"></i>
+
+                    Additional Information
+
+                </h3>
+
+
+                <div class="form-group">
+
+                    <label for="message">
+                        Special Requirements
+                    </label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="4"
+                        placeholder="Enter any special requirements..."
+                    ></textarea>
+
+                </div>
+
+
+                <!-- ================= TERMS ================= -->
+
+                <div class="terms">
+
+                    <input
+                        type="checkbox"
+                        id="terms"
+                        name="terms"
+                        required
+                    >
+
+                    <label for="terms">
+                        I agree to the hostel rules and
+                        booking terms.
+                    </label>
+
+                </div>
+
+
+                <!-- ================= SUBMIT BUTTON ================= -->
+
+                <button
+                    type="submit"
+                    class="booking-btn"
+                >
+
+                    Submit Booking
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

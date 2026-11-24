@@ -1,0 +1,500 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block main_content %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hosteller | Contact Us</title>
+
+    <link rel="stylesheet" href="{% static 'css/contact.css' %}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+
+<!-- =========================================
+     CONTACT HERO
+========================================= -->
+
+<section class="contact-hero">
+
+    <div class="contact-hero-content">
+
+        <h1>Contact Us</h1>
+
+        <p>
+            Have questions about our hostel?
+            We are here to help you.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     CONTACT SECTION
+========================================= -->
+
+<section class="contact-section">
+
+    <div class="section-heading">
+
+        <span>GET IN TOUCH</span>
+
+        <h2>We'd Love To Hear From You</h2>
+
+        <p>
+            Whether you have a question about rooms,
+            facilities, bookings or payments, feel free
+            to contact our team.
+        </p>
+
+    </div>
+
+
+    <div class="contact-container">
+
+
+        <!-- =================================
+             CONTACT INFORMATION
+        ================================== -->
+
+        <div class="contact-info">
+
+            <h3>Contact Information</h3>
+
+            <p class="info-text">
+                Reach out to us through any of the
+                following methods. Our support team
+                is available to assist you.
+            </p>
+
+
+            <!-- Phone -->
+
+            <div class="contact-item">
+
+                <div class="contact-icon">
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+
+                <div>
+                    <h4>Phone</h4>
+                    <p>+977 976407088</p>
+                </div>
+
+            </div>
+
+
+            <!-- Email -->
+
+            <div class="contact-item">
+
+                <div class="contact-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+
+                <div>
+                    <h4>Email</h4>
+                    <p>info@hosteller.com</p>
+                </div>
+
+            </div>
+
+
+            <!-- Location -->
+
+            <div class="contact-item">
+
+                <div class="contact-icon">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+
+                <div>
+                    <h4>Location</h4>
+                    <p>Kathmandu, Nepal</p>
+                </div>
+
+            </div>
+
+
+            <!-- Working Hours -->
+
+            <div class="contact-item">
+
+                <div class="contact-icon">
+                    <i class="fa-regular fa-clock"></i>
+                </div>
+
+                <div>
+                    <h4>Working Hours</h4>
+                    <p>Monday - Sunday</p>
+                    <small>24/7 Support</small>
+                </div>
+
+            </div>
+
+
+            <!-- Social Media -->
+
+            <div class="contact-social">
+
+                <h4>Follow Us</h4>
+
+                <div class="social-icons">
+
+                    <a href="#" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="Twitter">
+                        <i class="fa-brands fa-twitter"></i>
+                    </a>
+
+                    <a href="#" aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================
+             CONTACT FORM
+        ================================== -->
+
+        <div class="contact-form">
+
+            <h3>Send Us A Message</h3>
+
+            <p>
+                Fill out the form below and we will
+                get back to you as soon as possible.
+            </p>
+
+
+            <form action="{% url 'contact' %}" method="POST">
+
+                {% csrf_token %}
+
+
+                <!-- Name + Email -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="name">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your name"
+                            maxlength="100"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Phone -->
+
+                <div class="form-group">
+
+                    <label for="phone">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter your phone number"
+                        maxlength="15"
+                    >
+
+                </div>
+
+
+                <!-- Subject -->
+
+                <div class="form-group">
+
+                    <label for="subject">
+                        Subject
+                    </label>
+
+                    <select
+                        id="subject"
+                        name="subject"
+                        required
+                    >
+
+                        <option value="">
+                            Select a subject
+                        </option>
+
+                        <option value="room">
+                            Room Booking
+                        </option>
+
+                        <option value="payment">
+                            Payment
+                        </option>
+
+                        <option value="facilities">
+                            Facilities
+                        </option>
+
+                        <option value="complaint">
+                            Complaint
+                        </option>
+
+                        <option value="general">
+                            General Inquiry
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Message -->
+
+                <div class="form-group">
+
+                    <label for="message">
+                        Message
+                    </label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="6"
+                        placeholder="Write your message here..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <!-- Submit -->
+
+                <button
+                    type="submit"
+                    class="send-btn"
+                >
+
+                    Send Message
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     QUICK HELP
+========================================= -->
+
+<section class="quick-help">
+
+    <div class="section-heading">
+
+        <span>QUICK SUPPORT</span>
+
+        <h2>How Can We Help?</h2>
+
+    </div>
+
+
+    <div class="help-container">
+
+
+        <!-- Room Booking -->
+
+        <div class="help-box">
+
+            <div class="help-icon">
+                <i class="fa-solid fa-bed"></i>
+            </div>
+
+            <h3>Room Booking</h3>
+
+            <p>
+                Need help choosing or booking a
+                hostel room?
+            </p>
+
+            <!-- CORRECT DJANGO URL -->
+
+            <a href="{% url 'room' %}">
+                View Rooms
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+
+        <!-- Facilities -->
+
+        <div class="help-box">
+
+            <div class="help-icon">
+                <i class="fa-solid fa-building"></i>
+            </div>
+
+            <h3>Our Facilities</h3>
+
+            <p>
+                Learn more about the facilities
+                available at Hosteller.
+            </p>
+
+            <!-- CORRECT DJANGO URL -->
+
+            <a href="{% url 'facilities' %}">
+                View Facilities
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+
+        <!-- Login -->
+
+        <div class="help-box">
+
+            <div class="help-icon">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <h3>Student Login</h3>
+
+            <p>
+                Already registered? Access your
+                student account.
+            </p>
+
+            <!-- CORRECT DJANGO URL -->
+
+            <a href="{% url 'login' %}">
+                Login Now
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     LOCATION
+========================================= -->
+
+<section class="location-section">
+
+    <div class="location-content">
+
+        <span>FIND US</span>
+
+        <h2>Our Location</h2>
+
+        <p>
+            Visit Hosteller in Kathmandu, Nepal.
+            Our hostel is conveniently located near
+            major educational institutions and
+            transportation facilities.
+        </p>
+
+
+        <div class="location-details">
+
+            <p>
+                <i class="fa-solid fa-location-dot"></i>
+                Kathmandu, Nepal
+            </p>
+
+            <p>
+                <i class="fa-solid fa-phone"></i>
+                +977 976407088
+            </p>
+
+            <p>
+                <i class="fa-solid fa-envelope"></i>
+                info@hosteller.com
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="map-box">
+
+        <div class="map-placeholder">
+
+            <i class="fa-solid fa-map-location-dot"></i>
+
+            <h3>Hosteller</h3>
+
+            <p>
+                Kathmandu, Nepal
+            </p>
+
+            <a href="#">
+                Get Directions
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+{% endblock %}

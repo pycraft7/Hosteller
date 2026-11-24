@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+{% block main_content %}
+{% load static %}
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hosteller</title>
+    <link rel="stylesheet" href="{% static "css/room.css" %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<!-- ================= ROOM HERO ================= -->
+
+<section class="rooms-hero">
+
+    <div class="rooms-hero-content">
+
+        <span>HOSTEL ACCOMMODATION</span>
+
+        <h1>Our Hostel Rooms</h1>
+
+        <p>
+            Find comfortable, safe and affordable rooms
+            designed for students.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ROOMS SECTION ================= -->
+
+<section class="rooms-section">
+
+    <div class="section-heading">
+
+        <span>HOSTEL ACCOMMODATION</span>
+
+        <h2>Choose Your Perfect Room</h2>
+
+        <p>
+            Explore our different room options and choose
+            the one that best suits your needs and budget.
+        </p>
+
+    </div>
+
+
+    <!-- ================= ROOM CONTAINER ================= -->
+
+    <div class="room-container">
+
+        {% for room in rooms %}
+
+        <div class="room-card">
+
+            <!-- ROOM IMAGE -->
+
+            <div class="room-image">
+
+                {% if room.image %}
+
+                    <img src="{{ room.image.url }}"
+                         alt="{{ room.room_name }}">
+
+                {% else %}
+
+                    <img src="{% static 'images/default-room.jpg' %}"
+                         alt="Hostel Room">
+
+                {% endif %}
+
+
+                <!-- ROOM STATUS -->
+
+                {% if room.available %}
+
+                    <span class="room-status available">
+                        Available
+                    </span>
+
+                {% else %}
+
+                    <span class="room-status unavailable">
+                        Not Available
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- ROOM CONTENT -->
+
+            <div class="room-content">
+
+                <h3>
+                    {{ room.room_name }}
+                </h3>
+
+
+                <p class="room-text">
+                    {{ room.description }}
+                </p>
+
+
+                <!-- ROOM DETAILS -->
+
+                <div class="room-details">
+
+                    <span>
+                        <i class="fa-solid fa-bed"></i>
+                        {{ room.beds }} Beds
+                    </span>
+
+
+                    <span>
+                        <i class="fa-solid fa-bath"></i>
+                        {{ room.get_bathroom_display }}
+                    </span>
+
+
+                    {% if room.wifi %}
+
+                    <span>
+                        <i class="fa-solid fa-wifi"></i>
+                        Wi-Fi
+                    </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- ROOM FOOTER -->
+
+                <div class="room-footer">
+
+                    <div class="room-price">
+
+                        <h4>
+                            Rs. {{ room.price }}
+                        </h4>
+
+                        <small>
+                            / Month
+                        </small>
+
+                    </div>
+
+
+                    {% if room.available %}
+
+                        <a href=""
+                           class="book-room">
+
+                            Book Now
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </a>
+
+                    {% else %}
+
+                        <span class="book-room disabled">
+                            Not Available
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <!-- ================= NO ROOMS ================= -->
+
+        <div class="no-rooms">
+
+            <i class="fa-solid fa-bed"></i>
+
+            <h3>No Rooms Available</h3>
+
+            <p>
+                There are currently no rooms available.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

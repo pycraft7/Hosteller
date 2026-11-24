@@ -1,0 +1,539 @@
+{% extends "base.html" %}
+{% load static %}
+
+
+ {% block main_content %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hosteller</title>
+    <link rel="stylesheet" href="{% static "css/facilities.css" %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<!-- =========================================
+     FACILITIES HERO
+========================================= -->
+
+<section class="facilities-hero">
+
+    <div class="facilities-hero-content">
+
+        <h1>Hostel Facilities</h1>
+
+        <p>
+            Everything you need for a comfortable,
+            safe and enjoyable hostel experience.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     INTRODUCTION
+========================================= -->
+
+<section class="facility-intro">
+
+    <div class="section-heading">
+
+        <span>OUR FACILITIES</span>
+
+        <h2>Everything You Need Under One Roof</h2>
+
+        <p>
+            We provide modern and student-friendly facilities
+            to make your hostel life comfortable, productive
+            and enjoyable.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     FACILITIES CARDS
+========================================= -->
+
+<section class="facilities-section">
+
+
+    <div class="facilities-container">
+
+
+        <!-- ================= LIBRARY ================= -->
+
+        <div class="facility-card">
+
+            <div class="facility-image">
+
+                <img src="{% static "./images/library.jpg" %}"
+                     alt="Library">
+
+            </div>
+
+            <div class="facility-content">
+
+                <div class="facility-icon">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                </div>
+
+                <h3>Library</h3>
+
+                <p>
+                    A peaceful and well-equipped library
+                    where students can study, read books
+                    and prepare for examinations.
+                </p>
+
+                <span class="facility-feature">
+                    <i class="fa-solid fa-check"></i>
+                    Study-friendly environment
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= CANTEEN ================= -->
+
+        <div class="facility-card">
+
+            <div class="facility-image">
+
+                <img src="{% static "./images/canteen.jpg" %}"
+                     alt="Hostel Canteen">
+
+            </div>
+
+            <div class="facility-content">
+
+                <div class="facility-icon">
+
+                    <i class="fa-solid fa-utensils"></i>
+
+                </div>
+
+                <h3>Healthy Canteen</h3>
+
+                <p>
+                    Clean and hygienic dining facilities
+                    providing nutritious and delicious meals
+                    for students.
+                </p>
+
+                <span class="facility-feature">
+
+                    <i class="fa-solid fa-check"></i>
+
+                    Fresh & hygienic food
+
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= GYM ================= -->
+
+        <div class="facility-card">
+
+            <div class="facility-image">
+
+                <img src="{% static "./images/gym.jpg" %}"
+                     alt="Hostel Gym">
+
+            </div>
+
+            <div class="facility-content">
+
+                <div class="facility-icon">
+
+                    <i class="fa-solid fa-dumbbell"></i>
+
+                </div>
+
+                <h3>Fitness Center</h3>
+
+                <p>
+                    A dedicated gym with essential workout
+                    equipment to help students maintain a
+                    healthy lifestyle.
+                </p>
+
+                <span class="facility-feature">
+
+                    <i class="fa-solid fa-check"></i>
+
+                    Modern workout equipment
+
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= PLAY AREA ================= -->
+
+        <div class="facility-card">
+
+            <div class="facility-image">
+
+                <img src="{% static "./images/playarea.jpg" %}"
+                     alt="Play Area">
+
+            </div>
+
+            <div class="facility-content">
+
+                <div class="facility-icon">
+
+                    <i class="fa-solid fa-futbol"></i>
+
+                </div>
+
+                <h3>Play Area</h3>
+
+                <p>
+                    Recreational spaces where students can
+                    play games, relax and spend quality time
+                    with friends.
+                </p>
+
+                <span class="facility-feature">
+
+                    <i class="fa-solid fa-check"></i>
+
+                    Indoor & outdoor activities
+
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= WIFI ================= -->
+
+        <div class="facility-card">
+
+            <div class="facility-image wifi-image">
+
+                <img src="{% static "./images/wifi.jpg" %}"
+                     alt="Hostel Wi-Fi">
+
+            </div>
+
+            <div class="facility-content">
+
+                <div class="facility-icon">
+
+                    <i class="fa-solid fa-wifi"></i>
+
+                </div>
+
+                <h3>High-Speed Wi-Fi</h3>
+
+                <p>
+                    Reliable internet connectivity throughout
+                    the hostel for online classes, assignments
+                    and entertainment.
+                </p>
+
+                <span class="facility-feature">
+
+                    <i class="fa-solid fa-check"></i>
+
+                    Available throughout hostel
+
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= SECURITY ================= -->
+
+        <div class="facility-card">
+
+            <div class="facility-image security-image">
+
+                <img src="{% static "./images/camera.webp" %}"
+                     alt="Hostel Security">
+
+            </div>
+
+            <div class="facility-content">
+
+                <div class="facility-icon">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                </div>
+
+                <h3>24/7 Security</h3>
+
+                <p>
+                    A secure hostel environment with CCTV
+                    monitoring and proper visitor management
+                    for student safety.
+                </p>
+
+                <span class="facility-feature">
+
+                    <i class="fa-solid fa-check"></i>
+
+                    CCTV & visitor management
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     MORE FACILITIES
+========================================= -->
+
+<section class="more-facilities">
+
+    <div class="section-heading">
+
+        <span>ADDITIONAL SERVICES</span>
+
+        <h2>More Facilities For Students</h2>
+
+        <p>
+            Our hostel provides additional services
+            to make everyday student life easier.
+        </p>
+
+    </div>
+
+
+    <div class="service-container">
+
+
+        <!-- Laundry -->
+
+        <div class="service-box">
+
+            <i class="fa-solid fa-shirt"></i>
+
+            <h3>Laundry Service</h3>
+
+            <p>
+                Convenient laundry services for
+                students.
+            </p>
+
+        </div>
+
+
+
+        <!-- Water -->
+
+        <div class="service-box">
+
+            <i class="fa-solid fa-droplet"></i>
+
+            <h3>Clean Water</h3>
+
+            <p>
+                Clean and reliable drinking and
+                utility water supply.
+            </p>
+
+        </div>
+
+
+
+        <!-- Electricity -->
+
+        <div class="service-box">
+
+            <i class="fa-solid fa-bolt"></i>
+
+            <h3>Power Backup</h3>
+
+            <p>
+                Backup power facilities for
+                uninterrupted services.
+            </p>
+
+        </div>
+
+
+
+        <!-- Parking -->
+
+        <div class="service-box">
+
+            <i class="fa-solid fa-square-parking"></i>
+
+            <h3>Parking</h3>
+
+            <p>
+                Safe and convenient parking
+                facilities for residents.
+            </p>
+
+        </div>
+
+
+
+        <!-- Medical -->
+
+        <div class="service-box">
+
+            <i class="fa-solid fa-kit-medical"></i>
+
+            <h3>First Aid</h3>
+
+            <p>
+                Basic first-aid assistance available
+                when required.
+            </p>
+
+        </div>
+
+
+
+        <!-- Housekeeping -->
+
+        <div class="service-box">
+
+            <i class="fa-solid fa-broom"></i>
+
+            <h3>Housekeeping</h3>
+
+            <p>
+                Regular cleaning to maintain a
+                hygienic living environment.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     WHY HOSTELLER
+========================================= -->
+
+<section class="why-hosteller">
+
+    <div class="why-content">
+
+        <span>WHY CHOOSE US?</span>
+
+        <h2>
+            Comfortable Living,
+            Better Student Life
+        </h2>
+
+        <p>
+            Hosteller is designed to provide students
+            with a safe, comfortable and supportive
+            living environment.
+        </p>
+
+
+        <div class="why-list">
+
+            <div>
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                <span>
+                    Safe and secure environment
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                <span>
+                    Affordable accommodation
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                <span>
+                    Modern hostel facilities
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                <span>
+                    Student-friendly environment
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <a href="rooms.html"
+           class="explore-btn">
+
+            Explore Rooms
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+    </div>
+
+
+    <div class="why-image">
+
+        <img src="{% static "./images/hostel.jpg" %}"
+             alt="Hostel">
+
+    </div>
+
+</section>
+
+
+
+{% endblock %}

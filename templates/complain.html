@@ -1,0 +1,428 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block main_content %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hosteller | Complaints</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/complain.css' %}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="complaint-hero">
+
+    <div class="hero-content">
+
+        <h1>Hostel Complaints</h1>
+
+        <p>
+            Facing any problem in the hostel?
+            Submit your complaint and our management team
+            will help you resolve it.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= COMPLAINT SECTION ================= -->
+
+<section class="complaint-section">
+
+    <div class="complaint-container">
+
+
+        <!-- ================= LEFT SIDE ================= -->
+
+        <div class="complaint-info">
+
+            <h2>Report a Problem</h2>
+
+            <p>
+                Your comfort and safety are important to us.
+                Please provide the details of your complaint
+                so that we can take appropriate action.
+            </p>
+
+
+            <!-- Room Issues -->
+
+            <div class="complaint-card">
+
+                <div class="complaint-icon">
+                    🛏️
+                </div>
+
+                <div>
+
+                    <h3>Room Issues</h3>
+
+                    <p>
+                        Report problems related to your room,
+                        furniture, bed, lights or electrical items.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Maintenance -->
+
+            <div class="complaint-card">
+
+                <div class="complaint-icon">
+                    🚿
+                </div>
+
+                <div>
+
+                    <h3>Maintenance</h3>
+
+                    <p>
+                        Report water, bathroom, plumbing or
+                        maintenance-related problems.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Food -->
+
+            <div class="complaint-card">
+
+                <div class="complaint-icon">
+                    🍽️
+                </div>
+
+                <div>
+
+                    <h3>Food & Canteen</h3>
+
+                    <p>
+                        Submit complaints related to food quality,
+                        cleanliness or canteen services.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Security -->
+
+            <div class="complaint-card">
+
+                <div class="complaint-icon">
+                    🔒
+                </div>
+
+                <div>
+
+                    <h3>Security</h3>
+
+                    <p>
+                        Report any security or safety-related
+                        issue to hostel management.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= RIGHT SIDE ================= -->
+
+        <div class="complaint-form">
+
+            <h2>Submit Your Complaint</h2>
+
+
+            <!-- Success / Error Messages -->
+
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <div class="success-message">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        {{ message }}
+
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+
+            <!-- ================= FORM ================= -->
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                <!-- Full Name -->
+
+                <div class="input-group">
+
+                    <label for="name">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Room + Phone -->
+
+                <div class="input-row">
+
+
+                    <div class="input-group">
+
+                        <label for="room">
+                            Room Number
+                        </label>
+
+                        <input
+                            type="text"
+                            id="room"
+                            name="room"
+                            placeholder="e.g. 205"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="phone">
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Enter phone number"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Email -->
+
+                <div class="input-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Category -->
+
+                <div class="input-group">
+
+                    <label for="category">
+                        Complaint Category
+                    </label>
+
+                    <select
+                        id="category"
+                        name="category"
+                        required
+                    >
+
+                        <option value="">
+                            Select complaint type
+                        </option>
+
+                        <option value="room">
+                            Room Related
+                        </option>
+
+                        <option value="maintenance">
+                            Maintenance
+                        </option>
+
+                        <option value="electricity">
+                            Electricity
+                        </option>
+
+                        <option value="water">
+                            Water / Plumbing
+                        </option>
+
+                        <option value="food">
+                            Food / Canteen
+                        </option>
+
+                        <option value="cleaning">
+                            Cleaning
+                        </option>
+
+                        <option value="security">
+                            Security
+                        </option>
+
+                        <option value="other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Priority -->
+
+                <div class="input-group">
+
+                    <label for="priority">
+                        Priority
+                    </label>
+
+                    <select
+                        id="priority"
+                        name="priority"
+                    >
+
+                        <option value="low">
+                            Low
+                        </option>
+
+                        <option value="medium">
+                            Medium
+                        </option>
+
+                        <option value="high">
+                            High
+                        </option>
+
+                        <option value="urgent">
+                            Urgent
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Subject -->
+
+                <div class="input-group">
+
+                    <label for="subject">
+                        Complaint Subject
+                    </label>
+
+                    <input
+                        type="text"
+                        id="subject"
+                        name="subject"
+                        placeholder="Enter complaint subject"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Complaint Details -->
+
+                <div class="input-group">
+
+                    <label for="message">
+                        Complaint Details
+                    </label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="6"
+                        placeholder="Describe your problem in detail..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <!-- Buttons -->
+
+                <div class="button-group">
+
+                    <button
+                        type="submit"
+                        class="submit-btn"
+                    >
+
+                        <i class="fa-solid fa-paper-plane"></i>
+
+                        Submit Complaint
+
+                    </button>
+
+
+                    <button
+                        type="reset"
+                        class="reset-btn"
+                    >
+
+                        <i class="fa-solid fa-rotate-left"></i>
+
+                        Clear Form
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+{% endblock %}
+

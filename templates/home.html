@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block main_content %}
+
+<!-- Home Section -->
+<section id="home">
+    <div class="banner-image">
+
+        {% if home.background_image %}
+            <img src="{{ home.background_image.url }}" alt="{{ home.title }}">
+        {% endif %}
+
+        <h1>{{ home.title }}</h1>
+
+        <p>{{ home.description }}</p>
+
+        <div class="hero-btn">
+            <a href="{% url 'room' %}" class="card-btn">
+                Explore Rooms
+                <i class="fa-solid fa-arrow-right-long"></i>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- Card section -->
+<div class="card">
+
+    <li>
+        <a href="{% url 'book_room' %}">🏠 Room Booking</a>
+        <p>
+            Book your preferred hostel room quickly based on your
+            requirements and availability.
+        </p>
+        <a href="{% url 'book_room' %}">
+            <button>Book Now <i class="fa-solid fa-arrow-right-long"></i></button>
+        </a>
+    </li>
+
+    <li>
+        <a href="{% url 'payment' %}">💳 Online Payment</a>
+        <p>
+            Pay hostel fees securely through online payment methods
+            anytime and anywhere.
+        </p>
+        <a href="{% url 'payment' %}">
+            <button>Pay Now <i class="fa-solid fa-arrow-right-long"></i></button>
+        </a>
+    </li>
+
+    <li>
+        <a href="{% url 'complaint' %}">📝 Complaint Portal</a>
+        <p>
+            Submit maintenance requests or complaints and track their
+            status in real time.
+        </p>
+        <a href="{% url 'complaint' %}">
+            <button>Report Issue <i class="fa-solid fa-arrow-right-long"></i></button>
+        </a>
+    </li>
+
+    <li>
+        <a href="{% url 'visitor' %}">👥 Visitor Management</a>
+        <p>
+            Register visitors in advance and keep a clear record of
+            everyone who enters the hostel.
+        </p>
+        <a href="{% url 'visitor' %}">
+            <button>Details <i class="fa-solid fa-arrow-right-long"></i></button>
+        </a>
+    </li>
+
+</div>
+
+<!-- Room section -->
+<div class="Rooms-Parsgraph">
+    <h2>Our Rooms</h2>
+    <a href="{% url 'room' %}">View more <i class="fa-solid fa-arrow-right-long"></i></a>
+</div>
+
+<div class="Rooms-imagecard">
+
+    <div class="room-card">
+        <img src="{% static 'images/premiumroom.jpg' %}" alt="Single Room">
+        <h6>Single Room</h6>
+        <p>1 Bed • Attached Bathroom • Wi-Fi</p>
+        <h5>Rs. 9,000 / Monthly</h5>
+    </div>
+
+    <div class="room-card">
+        <img src="{% static 'images/premiumroom2.jpg' %}" alt="Double Room">
+        <h6>Double Room</h6>
+        <p>2 Beds • Attached Bathroom • Wi-Fi</p>
+        <h5>Rs. 6,000 / Monthly</h5>
+    </div>
+
+    <div class="room-card">
+        <img src="{% static 'images/premiumroom1.jpg' %}" alt="Triple Room">
+        <h6>Triple Room</h6>
+        <p>3 Beds • Common Bathroom • Wi-Fi</p>
+        <h5>Rs. 4,500 / Monthly</h5>
+    </div>
+
+    <div class="room-card">
+        <img src="{% static 'images/six sitter.jpg' %}" alt="Dormitory Room">
+        <h6>Dormitory Room</h6>
+        <p>4+ Beds • Common Bathroom • Wi-Fi</p>
+        <h5>Rs. 3,000 / Monthly</h5>
+    </div>
+
+</div>
+
+<!-- Satisfaction -->
+<div class="satisfy section">
+    <li><i class="fa-solid fa-bed"></i> 120 <p>Available Rooms</p></li>
+    <li><i class="fa-solid fa-people-group"></i> 450+ <p>Happy Students</p></li>
+    <li><i class="fa-solid fa-person"></i> 25+ <p>Staff Members</p></li>
+    <li><i class="fa-regular fa-star"></i> 98% <p>Satisfaction Level</p></li>
+</div>
+
+<!-- Our Facilities -->
+<div class="Facilities">
+    <h1>Our Facilities</h1>
+    <li><i class="fa-solid fa-wifi"></i> <p>High Speed Wi-Fi</p></li>
+    <li><i class="fa-solid fa-utensils"></i> <p>Canteen</p></li>
+    <li><i class="fa-solid fa-jug-detergent"></i> <p>Laundry</p></li>
+    <li><i class="fa-solid fa-book-bookmark"></i> <p>Library</p></li>
+    <li><i class="fa-solid fa-camera"></i> <p>CCTV Camera</p></li>
+    <li><i class="fa-solid fa-headset"></i> <p>24/7 Support</p></li>
+</div>
+
+<!-- Inside of hostel -->
+<div class="inside-hostel">
+    <h1>Inside Our Hostel</h1>
+    <img src="{% static 'images/library.jpg' %}" alt="Library">
+    <img src="{% static 'images/canteen.jpg' %}" alt="Canteen">
+    <img src="{% static 'images/gym.jpg' %}" alt="Gym">
+    <img src="{% static 'images/playarea.jpg' %}" alt="Play area">
+</div>
+
+{% endblock %}

@@ -1,0 +1,601 @@
+/* =========================
+   RESET
+========================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f5f7fa;
+    overflow-x:hidden;
+}
+
+/* ==========================
+   Header
+========================== */
+
+header{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+}
+
+.logo img{
+    width:170px;
+    border-radius:10px;
+}
+
+/* ==========================
+   Navigation
+========================== */
+
+.navbar{
+    position:absolute;
+    top:30px;
+    right:8%;
+    z-index:1000;
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:35px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    font-size:17px;
+    font-weight:500;
+    transition:.3s;
+    position:relative;
+}
+
+.nav-links a::after{
+    content:"";
+    position:absolute;
+    width:0%;
+    height:2px;
+    background:#38bdf8;
+    left:0;
+    bottom:-6px;
+    transition:.4s;
+}
+
+.nav-links a:hover{
+    color:#38bdf8;
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+/* Login Button */
+
+.nav-links li:last-child a{
+    background:#0ea5e9;
+    padding:12px 28px;
+    border-radius:30px;
+}
+
+.nav-links li:last-child a::after{
+    display:none;
+}
+
+.nav-links li:last-child a:hover{
+    background:white;
+    color:#0ea5e9;
+}
+
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.complaint-hero {
+    height: 300px;
+
+    background:
+        linear-gradient(
+            rgba(7, 20, 51, 0.78),
+            rgba(7, 20, 51, 0.78)
+        ),
+        url("../images/hostel.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 750px;
+    padding: 20px;
+    color: white;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #e8edf5;
+}
+
+
+/* =========================
+   COMPLAINT SECTION
+========================= */
+
+.complaint-section {
+    padding: 70px 8%;
+}
+
+.complaint-container {
+    max-width: 1150px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 45px;
+
+    background: white;
+
+    padding: 45px;
+
+    border-radius: 12px;
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================
+   LEFT INFORMATION
+========================= */
+
+.complaint-info h2 {
+    color: #071433;
+    font-size: 29px;
+    margin-bottom: 15px;
+}
+
+.complaint-info > p {
+    color: #666;
+    line-height: 1.7;
+    font-size: 15px;
+    margin-bottom: 28px;
+}
+
+
+/* Complaint Cards */
+
+.complaint-card {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 15px;
+
+    padding: 15px;
+
+    margin-bottom: 15px;
+
+    border: 1px solid #edf0f3;
+
+    border-radius: 8px;
+
+    transition: 0.3s ease;
+}
+
+.complaint-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+
+    border-color: #00bfff;
+}
+
+
+/* Complaint Icon */
+
+.complaint-icon {
+    min-width: 45px;
+    height: 45px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #e8f8ff;
+
+    border-radius: 50%;
+
+    font-size: 20px;
+}
+
+
+/* Card Text */
+
+.complaint-card h3 {
+    color: #071433;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.complaint-card p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* =========================
+   COMPLAINT FORM
+========================= */
+
+.complaint-form {
+    background: #fafbfc;
+
+    padding: 30px;
+
+    border-radius: 10px;
+
+    border: 1px solid #edf0f3;
+}
+
+.complaint-form h2 {
+    color: #071433;
+    font-size: 27px;
+
+    margin-bottom: 25px;
+}
+
+
+/* Input Group */
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+
+    color: #333;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    margin-bottom: 7px;
+}
+
+
+/* Inputs */
+
+.input-group input,
+.input-group select,
+.input-group textarea {
+    width: 100%;
+
+    padding: 12px 14px;
+
+    border: 1px solid #dcdfe3;
+
+    border-radius: 6px;
+
+    background: white;
+
+    outline: none;
+
+    color: #333;
+
+    font-size: 14px;
+
+    transition: 0.3s ease;
+}
+
+
+/* Focus */
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
+    border-color: #00bfff;
+
+    box-shadow:
+        0 0 0 3px rgba(0, 191, 255, 0.10);
+}
+
+
+/* Placeholder */
+
+.input-group input::placeholder,
+.input-group textarea::placeholder {
+    color: #aaa;
+}
+
+
+/* Textarea */
+
+.input-group textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+
+/* =========================
+   TWO INPUTS IN ONE ROW
+========================= */
+
+.input-row {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 15px;
+}
+
+
+/* =========================
+   SUBMIT BUTTON
+========================= */
+
+.submit-btn {
+    width: 100%;
+
+    padding: 13px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background: #00aeea;
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+
+    margin-top: 5px;
+}
+
+.submit-btn:hover {
+    background: #071433;
+}
+
+
+/* =========================
+   RESET BUTTON
+========================= */
+
+.reset-btn {
+    width: 100%;
+
+    padding: 12px;
+
+    margin-top: 10px;
+
+    border: 1px solid #dcdfe3;
+
+    border-radius: 6px;
+
+    background: white;
+
+    color: #555;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.reset-btn:hover {
+    border-color: #071433;
+
+    color: #071433;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #071433;
+
+    color: white;
+
+    text-align: center;
+
+    padding: 30px 20px;
+}
+
+.footer-content {
+    max-width: 800px;
+    margin: auto;
+}
+
+
+/* Footer Logo */
+
+.footer-logo {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 10px;
+}
+
+.footer-logo img {
+    width: 38px;
+    height: 38px;
+
+    object-fit: contain;
+}
+
+.footer-logo h2 {
+    font-size: 22px;
+}
+
+
+/* Footer Text */
+
+.footer-content > p {
+    color: #ccc;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+
+/* Footer Links */
+
+.footer-links {
+    margin: 15px 0;
+}
+
+.footer-links a {
+    color: #00bfff;
+
+    text-decoration: none;
+
+    margin: 0 10px;
+
+    font-size: 13px;
+
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+
+/* Copyright */
+
+.copyright {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+
+    padding-top: 15px;
+
+    margin-top: 15px;
+}
+
+
+/* =========================
+   TABLET RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    header {
+        padding: 18px 5%;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .complaint-section {
+        padding: 50px 5%;
+    }
+
+    .complaint-container {
+        grid-template-columns: 1fr;
+
+        padding: 35px;
+    }
+}
+
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .complaint-hero {
+        height: 250px;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    .complaint-section {
+        padding: 35px 4%;
+    }
+
+    .complaint-container {
+        padding: 20px;
+
+        gap: 30px;
+    }
+
+    .complaint-form {
+        padding: 20px;
+    }
+
+    .input-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .complaint-info h2,
+    .complaint-form h2 {
+        font-size: 24px;
+    }
+}

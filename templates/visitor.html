@@ -1,0 +1,177 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block main_content %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Visitor Management | Hosteller</title>
+
+    <link rel="stylesheet" href="{% static 'css/visitor.css' %}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<main class="visitor-container">
+
+    <div class="visitor-header">
+        <h1>Visitor Management</h1>
+        <p>Register and manage hostel visitors.</p>
+    </div>
+
+    <hr>
+
+    <section class="visitor-section">
+
+        <h2>
+            <i class="fa-solid fa-user-plus"></i>
+            Register Visitor
+        </h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="success-message">
+                    <i class="fa-solid fa-circle-check"></i>
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" class="visitor-form">
+
+            {% csrf_token %}
+
+            <!-- Visitor Name -->
+            <div class="form-group">
+                <label for="visitorName">
+                    Visitor Name
+                </label>
+
+                <input type="text"
+                       id="visitorName"
+                       name="visitor_name"
+                       placeholder="Enter visitor name"
+                       required>
+            </div>
+
+            <!-- Phone -->
+            <div class="form-group">
+                <label for="phone">
+                    Phone Number
+                </label>
+
+                <input type="tel"
+                       id="phone"
+                       name="phone"
+                       placeholder="Enter phone number"
+                       required>
+            </div>
+
+            <!-- Student -->
+            <div class="form-group">
+                <label for="student">
+                    Visiting Student
+                </label>
+
+                <input type="text"
+                       id="student"
+                       name="student"
+                       placeholder="Enter student name"
+                       required>
+            </div>
+
+            <!-- Room -->
+            <div class="form-group">
+                <label for="room">
+                    Room Number
+                </label>
+
+                <input type="text"
+                       id="room"
+                       name="room"
+                       placeholder="Enter room number"
+                       required>
+            </div>
+
+            <!-- Relationship -->
+            <div class="form-group">
+                <label for="relation">
+                    Relationship
+                </label>
+
+                <select id="relation"
+                        name="relation"
+                        required>
+
+                    <option value="">
+                        Select relationship
+                    </option>
+
+                    <option value="parent">
+                        Parent
+                    </option>
+
+                    <option value="relative">
+                        Relative
+                    </option>
+
+                    <option value="friend">
+                        Friend
+                    </option>
+
+                    <option value="guardian">
+                        Guardian
+                    </option>
+
+                    <option value="other">
+                        Other
+                    </option>
+
+                </select>
+            </div>
+
+            <!-- Visit Date -->
+            <div class="form-group">
+                <label for="visit_date">
+                    Visit Date
+                </label>
+
+                <input type="date"
+                       id="visit_date"
+                       name="visit_date"
+                       required>
+            </div>
+
+            <!-- Purpose -->
+            <div class="form-group full-width">
+                <label for="purpose">
+                    Purpose of Visit
+                </label>
+
+                <textarea id="purpose"
+                          name="purpose"
+                          rows="5"
+                          placeholder="Enter purpose of visit"></textarea>
+            </div>
+
+            <!-- Submit -->
+            <div class="form-submit full-width">
+
+                <button type="submit">
+                    <i class="fa-solid fa-user-check"></i>
+                    Register Visitor
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+{% endblock %}
