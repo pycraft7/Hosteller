@@ -1,449 +1,275 @@
 {% extends "base.html" %}
 {% load static %}
 
+{% block title %}Book a Room or Visit — Hosteller Buddhanagar{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/book.css' %}">
+{% endblock %}
+
 {% block main_content %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Hosteller | Book Room</title>
-
-    <link rel="stylesheet" href="{% static 'css/book.css' %}">
-
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-</head>
-
-
-<!-- ================= BOOKING HERO ================= -->
-
+<!-- =================================================
+     SECTION 1: BOOKING HERO BANNER
+     ================================================= -->
 <section class="booking-hero">
-
     <div class="booking-hero-content">
-
-        <h1>Book Your Hostel Room</h1>
-
-        <p>
-            Choose your preferred room and complete your
-            booking request easily and securely.
-        </p>
-
+        <h1>Book a Room or Visit</h1>
+        <p>Reserve a bed or schedule a free walkthrough in Buddhanagar.</p>
     </div>
-
 </section>
 
-
-<!-- ================= BOOKING SECTION ================= -->
-
-<section class="booking-section">
-
-    <div class="booking-container">
-
-
-        <!-- ================= LEFT SIDE ================= -->
-
-        <div class="booking-info">
-
-            <span>HOSTELLER</span>
-
-            <h2>
-                Find Your Perfect
-                <strong>Hostel Room</strong>
-            </h2>
-
-            <p>
-                Fill in the form to request your preferred
-                hostel room. Our hostel team will review
-                your application and confirm your booking.
-            </p>
-
-
-            <!-- Feature 1 -->
-
-            <div class="booking-feature">
-
-                <div class="booking-icon">
-                    <i class="fa-solid fa-bed"></i>
+<!-- =================================================
+     SECTION 2: 3-STEP ADMISSION PROCESS
+     ================================================= -->
+<section class="admission-steps-section">
+    <div class="container">
+        <div class="steps-grid">
+            <div class="step-item">
+                <span class="step-num">1</span>
+                <div class="step-body">
+                    <strong>Submit Request</strong>
+                    <span>Select your preferred room plan and move-in date.</span>
                 </div>
-
-                <div>
-                    <h3>Comfortable Rooms</h3>
-
-                    <p>
-                        Clean and comfortable rooms
-                        for students.
-                    </p>
-                </div>
-
             </div>
 
+            <div class="step-item">
+                <span class="step-num">2</span>
+                <div class="step-body">
+                    <strong>Warden Confirmation</strong>
+                    <span>We call or WhatsApp within 2 hours to confirm vacancy.</span>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <span class="step-num">3</span>
+                <div class="step-body">
+                    <strong>Visit &amp; Check-In</strong>
+                    <span>Inspect the room and complete biometric check-in.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =================================================
+     SECTION 3: BOOKING FORM & INCLUSIONS SIDEBAR
+     ================================================= -->
+<section class="booking-section">
+    <div class="booking-container">
+
+        <!-- LEFT SIDE: PERKS & INCLUSIONS -->
+        <div class="booking-info">
+            <h2>Included in Every Stay</h2>
+            <p>Every plan covers meals, internet, backup power, and 24/7 warden support.</p>
+
+            <!-- Feature 1 -->
+            <div class="booking-feature">
+                <div class="booking-icon">
+                    <i class="fa-solid fa-utensils"></i>
+                </div>
+                <div>
+                    <h3>4 Fresh Daily Meals</h3>
+                    <p>Nutritious breakfast, lunch dal-bhat, afternoon tea-khaja, and dinner with chicken/paneer twice a
+                        week.</p>
+                </div>
+            </div>
 
             <!-- Feature 2 -->
-
             <div class="booking-feature">
-
                 <div class="booking-icon">
                     <i class="fa-solid fa-wifi"></i>
                 </div>
-
                 <div>
-                    <h3>Modern Facilities</h3>
-
-                    <p>
-                        Wi-Fi, study areas and other
-                        essential facilities.
-                    </p>
+                    <h3>100 Mbps Fiber &amp; Backup</h3>
+                    <p>Continuous internet with 10kVA inverter power backup during Kathmandu power cuts.</p>
                 </div>
-
             </div>
 
-
             <!-- Feature 3 -->
-
             <div class="booking-feature">
-
                 <div class="booking-icon">
                     <i class="fa-solid fa-shield-halved"></i>
                 </div>
-
                 <div>
-                    <h3>Safe Environment</h3>
-
-                    <p>
-                        Secure and student-friendly
-                        hostel environment.
-                    </p>
+                    <h3>Safe &amp; Disciplined</h3>
+                    <p>Resident wardens (separate wings for boys &amp; girls), 32 HD CCTV, and 9:30 PM gate closure.</p>
                 </div>
-
             </div>
 
+            <!-- Direct Contact Box -->
+            <div class="warden-direct-box">
+                <strong>Prefer to talk to the warden first?</strong>
+                <p>Call us directly or send a message on WhatsApp for instant vacancy info.</p>
+                <a href="https://wa.me/9779800000000" target="_blank" rel="noopener" class="warden-direct-link">
+                    <i class="fa-brands fa-whatsapp"></i> +977 9800000000 (WhatsApp)
+                </a>
+            </div>
         </div>
 
-
-        <!-- ================= RIGHT SIDE FORM ================= -->
-
+        <!-- RIGHT SIDE: BOOKING FORM -->
         <div class="booking-form">
-
-            <h2>Room Booking Form</h2>
-
+            <h2>Room Booking &amp; Visit Form</h2>
             <p class="form-description">
-                Please provide your details below.
+                Please provide your contact and student details below.
             </p>
 
-
-            <!-- ================= FORM ================= -->
-
             <form method="POST" action="{% url 'book_room' %}">
-
                 {% csrf_token %}
 
-
-                <!-- ================= STUDENT INFORMATION ================= -->
-
+                <!-- STUDENT INFORMATION -->
                 <h3 class="form-title">
-
                     <i class="fa-solid fa-user"></i>
-
                     Student Information
-
                 </h3>
-
 
                 <!-- Fullname + Email -->
-
                 <div class="form-row">
-
                     <div class="form-group">
-
-                        <label for="fullname">
-                            Full Name
-                        </label>
-
-                        <input
-                            type="text"
-                            id="fullname"
-                            name="fullname"
-                            placeholder="Enter your full name"
-                            maxlength="100"
-                            required
-                        >
-
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname" name="fullname" value="{{ prefill.fullname|default:'' }}"
+                            placeholder="e.g. Suman Shrestha" maxlength="100" required>
                     </div>
 
-
                     <div class="form-group">
-
-                        <label for="email">
-                            Email Address
-                        </label>
-
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            placeholder="Enter your email"
-                            required
-                        >
-
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" value="{{ prefill.email|default:'' }}"
+                            placeholder="student@example.com" autocomplete="email" spellcheck="false" required>
                     </div>
-
                 </div>
-
 
                 <!-- Phone + Student ID -->
-
                 <div class="form-row">
-
                     <div class="form-group">
-
-                        <label for="phone">
-                            Phone Number
-                        </label>
-
-                        <input
-                            type="tel"
-                            id="phone"
-                            name="phone"
-                            placeholder="+977 98XXXXXXXX"
-                            maxlength="15"
-                            required
-                        >
-
+                        <label for="phone">Phone / WhatsApp Number</label>
+                        <input type="tel" id="phone" name="phone" value="{{ prefill.phone|default:'' }}"
+                            placeholder="+977 98XXXXXXXX" maxlength="15" autocomplete="tel" required>
                     </div>
 
-
                     <div class="form-group">
-
-                        <label for="studentid">
-                            Student ID
-                        </label>
-
-                        <input
-                            type="text"
-                            id="studentid"
-                            name="studentid"
-                            placeholder="Enter student ID"
-                            maxlength="50"
-                            required
-                        >
-
+                        <label for="studentid">College Name or Student ID</label>
+                        <input type="text" id="studentid" name="studentid" value="{{ prefill.studentid|default:'' }}"
+                            placeholder="e.g. Apex College / KMC" maxlength="50" required>
                     </div>
-
                 </div>
 
-
-                <!-- ================= ROOM INFORMATION ================= -->
-
+                <!-- ROOM INFORMATION -->
                 <h3 class="form-title">
-
                     <i class="fa-solid fa-bed"></i>
-
-                    Room Information
-
+                    Room Selection
                 </h3>
-
 
                 <!-- Room Type + Gender -->
-
                 <div class="form-row">
-
                     <div class="form-group">
-
-                        <label for="roomtype">
-                            Room Type
-                        </label>
-
-                        <select
-                            id="roomtype"
-                            name="roomtype"
-                            required
-                        >
-
-                            <option value="">
-                                Select Room Type
+                        <label for="roomtype">Room Category &amp; Plan</label>
+                        <select id="roomtype" name="roomtype" required>
+                            <option value="">Select Room Type</option>
+                            <option value="Single Private Room">Single Private Room — Rs. 14,500 / month</option>
+                            <option value="2-Seater Sharing" selected>2-Seater Sharing — Rs. 10,500 / month</option>
+                            <option value="3-Seater Comfort Sharing">3-Seater Comfort Sharing — Rs. 9,200 / month
                             </option>
-
-                            <option value="single">
-                                Single Room - Rs. 9,000
-                            </option>
-
-                            <option value="double">
-                                Double Room - Rs. 6,000
-                            </option>
-
-                            <option value="triple">
-                                Triple Room - Rs. 4,500
-                            </option>
-
-                            <option value="dormitory">
-                                Dormitory - Rs. 3,000
-                            </option>
-
+                            <option value="4-Seater Dormitory">4-Seater Dormitory — Rs. 8,000 / month</option>
+                            <option value="Premium Deluxe Single">Premium Deluxe Single — Rs. 16,500 / month</option>
                         </select>
-
                     </div>
 
-
                     <div class="form-group">
-
-                        <label for="gender">
-                            Gender
-                        </label>
-
-                        <select
-                            id="gender"
-                            name="gender"
-                            required
-                        >
-
-                            <option value="">
-                                Select Gender
-                            </option>
-
-                            <option value="male">
-                                Male
-                            </option>
-
-                            <option value="female">
-                                Female
-                            </option>
-
-                            <option value="other">
-                                Other
-                            </option>
-
+                        <label for="gender">Hostel Wing (Gender)</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select Wing</option>
+                            <option value="male">Boys Hostel Wing</option>
+                            <option value="female">Girls Hostel Wing</option>
+                            <option value="other">Other</option>
                         </select>
-
                     </div>
-
                 </div>
-
 
                 <!-- Move-in Date + Duration -->
-
                 <div class="form-row">
-
                     <div class="form-group">
-
-                        <label for="movein">
-                            Preferred Move-in Date
-                        </label>
-
-                        <input
-                            type="date"
-                            id="movein"
-                            name="movein"
-                            required
-                        >
-
+                        <label for="movein">Preferred Move-in or Visit Date</label>
+                        <input type="date" id="movein" name="movein" required>
                     </div>
 
-
                     <div class="form-group">
-
-                        <label for="duration">
-                            Stay Duration
-                        </label>
-
-                        <select
-                            id="duration"
-                            name="duration"
-                            required
-                        >
-
-                            <option value="">
-                                Select Duration
-                            </option>
-
-                            <option value="3">
-                                3 Months
-                            </option>
-
-                            <option value="6">
-                                6 Months
-                            </option>
-
-                            <option value="9">
-                                9 Months
-                            </option>
-
-                            <option value="12">
-                                12 Months
-                            </option>
-
+                        <label for="duration">Expected Stay Duration</label>
+                        <select id="duration" name="duration" required>
+                            <option value="">Select Duration</option>
+                            <option value="1 month">1 Month (Exam Crash Course)</option>
+                            <option value="3 months">3 Months</option>
+                            <option value="6 months" selected>6 Months (Semester)</option>
+                            <option value="12 months">12 Months (Full Academic Year)</option>
                         </select>
-
                     </div>
-
                 </div>
 
-
-                <!-- ================= ADDITIONAL INFORMATION ================= -->
-
+                <!-- ADDITIONAL INFORMATION -->
                 <h3 class="form-title">
-
                     <i class="fa-solid fa-note-sticky"></i>
-
-                    Additional Information
-
+                    Special Requirements or Questions
                 </h3>
 
-
                 <div class="form-group">
-
-                    <label for="message">
-                        Special Requirements
-                    </label>
-
-                    <textarea
-                        id="message"
-                        name="message"
-                        rows="4"
-                        placeholder="Enter any special requirements..."
-                    ></textarea>
-
+                    <label for="message">Dietary requirements, study schedule, or roommate request</label>
+                    <textarea id="message" name="message" rows="3"
+                        placeholder="e.g. Vegetarian preference, preparing for CA exams, early morning class&hellip;"></textarea>
                 </div>
 
-
-                <!-- ================= TERMS ================= -->
-
+                <!-- TERMS -->
                 <div class="terms">
-
-                    <input
-                        type="checkbox"
-                        id="terms"
-                        name="terms"
-                        required
-                    >
-
+                    <input type="checkbox" id="terms" name="terms" required checked>
                     <label for="terms">
-                        I agree to the hostel rules and
-                        booking terms.
+                        I agree to the hostel discipline guidelines (9:30 PM gate timing and quiet study hours).
                     </label>
-
                 </div>
 
-
-                <!-- ================= SUBMIT BUTTON ================= -->
-
-                <button
-                    type="submit"
-                    class="booking-btn"
-                >
-
-                    Submit Booking
-
+                <!-- SUBMIT BUTTON -->
+                <button type="submit" class="booking-btn">
+                    <span>Submit Booking Request</span>
                     <i class="fa-solid fa-arrow-right"></i>
-
                 </button>
-
             </form>
-
         </div>
 
     </div>
+</section>
 
+<!-- =================================================
+     SECTION 4: MOVE-IN CHECKLIST
+     ================================================= -->
+<section class="checklist-section">
+    <div class="container">
+        <div class="checklist-header">
+            <h2>Move-in Documents</h2>
+        </div>
+
+        <div class="checklist-grid">
+            <div class="checklist-card">
+                <i class="fa-solid fa-id-card" aria-hidden="true"></i>
+                <h4>College ID</h4>
+                <p>Copy of student ID or fee voucher.</p>
+            </div>
+
+            <div class="checklist-card">
+                <i class="fa-solid fa-passport" aria-hidden="true"></i>
+                <h4>Citizenship / ID</h4>
+                <p>One copy of Citizenship or Passport.</p>
+            </div>
+
+            <div class="checklist-card">
+                <i class="fa-solid fa-image" aria-hidden="true"></i>
+                <h4>2 Photos</h4>
+                <p>Passport photos for resident file.</p>
+            </div>
+
+            <div class="checklist-card">
+                <i class="fa-solid fa-user-group" aria-hidden="true"></i>
+                <h4>Guardian Contact</h4>
+                <p>Parent phone and home address.</p>
+            </div>
+        </div>
+    </div>
 </section>
 
 {% endblock %}

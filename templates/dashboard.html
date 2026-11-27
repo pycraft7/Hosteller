@@ -1,248 +1,671 @@
-
-
 {% load static %}
+<!DOCTYPE html>
+<html lang="en">
 
-{% block main_content %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resident Portal — Hosteller</title>
+    <link rel="icon" type="image/png" href="{% static 'images/logo.png' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
 
-<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="dashboard">
 
-<div class="dashboard">
+        <!-- FIXED SIDEBAR -->
+        <aside class="sidebar" id="dashSidebar">
+            <div class="logo">
+                <span class="logo-badge">
+                    <img src="{% static 'images/logo.png' %}" alt="Hosteller — Stay, Live, Connect" width="76" height="76">
+                </span>
+                <div class="logo-text">
+                    <h2>Resident Portal</h2>
+                    <span>Buddhanagar, Kathmandu</span>
+                </div>
+            </div>
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
+            <nav class="sidebar-nav" aria-label="Resident Navigation">
+                <ul class="sidebar-menu">
+                    <li>
+                        <a href="#overview" class="dash-nav-link is-active" data-tab="overview">
+                            <i class="fa-solid fa-gauge-high" aria-hidden="true"></i>
+                            <span>Overview</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#bookings" class="dash-nav-link" data-tab="bookings">
+                            <i class="fa-solid fa-bed" aria-hidden="true"></i>
+                            <span>Bookings</span>
+                            <em class="nav-count">{{ total_bookings }}</em>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#payments" class="dash-nav-link" data-tab="payments">
+                            <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+                            <span>Fees</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#complaints" class="dash-nav-link" data-tab="complaints">
+                            <i class="fa-solid fa-wrench" aria-hidden="true"></i>
+                            <span>Maintenance</span>
+                            {% if open_tickets_count > 0 %}
+                            <em class="nav-count nav-count-warn">{{ open_tickets_count }}</em>
+                            {% endif %}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#visitors" class="dash-nav-link" data-tab="visitors">
+                            <i class="fa-solid fa-id-badge" aria-hidden="true"></i>
+                            <span>Visitors</span>
+                            <em class="nav-count">{{ total_visitors }}</em>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#profile" class="dash-nav-link" data-tab="profile">
+                            <i class="fa-solid fa-user" aria-hidden="true"></i>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
 
-        <div class="logo">
-            <img src="{% static 'images/logo.png' %}" alt="Logo">
-            <h2>Hosteller</h2>
-        </div>
-
-        <ul class="sidebar-menu">
-
-            <li class="active">
-                <a href="{% url 'dashboard' %}">
-                    <i class="fas fa-home"></i>
-                    Dashboard
+            <div class="sidebar-footer">
+                <a href="{% url 'home_page' %}" class="home-link">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    <span>Website</span>
                 </a>
-            </li>
-
-            <li>
-                <a href="{% url "room" %}">
-                    <i class="fas fa-bed"></i>
-                    Rooms
-                </a>
-            </li>
-
-            <li>
-                <a href="{% url "book_room" %}">
-                    <i class="fas fa-calendar-check"></i>
-                    Bookings
-                </a>
-            </li>
-
-            <li>
-                <a href="{% url "payment" %}">
-                    <i class="fas fa-money-bill-wave"></i>
-                    Payments
-                </a>
-            </li>
-
-            <li>
-                <a href="#">
-                    <i class="fas fa-user"></i>
-                    My Profile
-                </a>
-            </li>
-
-            <li>
-                <a href="#">
-                    <i class="fas fa-cog"></i>
-                    Settings
-                </a>
-            </li>
-
-        </ul>
-
-        <div class="logout">
-            <a href="{% url 'logout' %}">
-                <i class="fas fa-sign-out-alt"></i>
-                Logout
-            </a>
-        </div>
-
-    </aside>
-
-
-    <!-- MAIN CONTENT -->
-    <main class="main-content">
-
-        <!-- TOP NAVBAR -->
-        <header class="topbar">
-
-            <div>
-                <h2>Dashboard</h2>
-                <p>Welcome to your Hosteller dashboard</p>
-            </div>
-
-            <div class="user-info">
-
-                <i class="fas fa-bell"></i>
-
-                <div class="user-details">
-                    <h4>{{ request.user.first_name }}</h4>
-                    <span>Student</span>
-                </div>
-
-                <div class="profile-icon">
-                    <i class="fas fa-user"></i>
-                </div>
-
-            </div>
-
-        </header>
-
-
-        <!-- WELCOME SECTION -->
-        <section class="welcome-section">
-
-            <div>
-                <h1>Hello, {{ request.user.first_name }}! 👋</h1>
-
-                <p>
-                    Welcome back! Manage your hostel activities
-                    from one place.
-                </p>
-            </div>
-
-        </section>
-
-
-        <!-- STATISTICS CARDS -->
-        <section class="stats-container">
-
-            <div class="stat-card">
-                <div class="stat-icon blue">
-                    <i class="fas fa-bed"></i>
-                </div>
-
-                <div>
-                    <h3>{{ total_rooms|default:"0" }}</h3>
-                    <p>Total Rooms</p>
-                </div>
-            </div>
-
-
-            <div class="stat-card">
-                <div class="stat-icon green">
-                    <i class="fas fa-calendar-check"></i>
-                </div>
-
-                <div>
-                    <h3>{{ total_bookings|default:"0" }}</h3>
-                    <p>My Bookings</p>
-                </div>
-            </div>
-
-
-            <div class="stat-card">
-                <div class="stat-icon orange">
-                    <i class="fas fa-money-bill"></i>
-                </div>
-
-                <div>
-                    <h3>Rs. {{ total_payments|default:"0" }}</h3>
-                    <p>Total Payments</p>
-                </div>
-            </div>
-
-
-            <div class="stat-card">
-                <div class="stat-icon purple">
-                    <i class="fas fa-user-check"></i>
-                </div>
-
-                <div>
-                    <h3>Active</h3>
-                    <p>Account Status</p>
-                </div>
-            </div>
-
-        </section>
-
-
-        <!-- DASHBOARD CONTENT -->
-        <section class="dashboard-content">
-
-            <div class="content-card">
-
-                <h3>Quick Actions</h3>
-
-                <div class="quick-actions">
-
-                    <a href="#" class="action-btn">
-                        <i class="fas fa-search"></i>
-                        <span>Find Rooms</span>
+                <div class="logout">
+                    <a href="{% url 'logout' %}">
+                        <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                        <span>Sign Out</span>
                     </a>
+                </div>
+            </div>
+        </aside>
 
-                    <a href="#" class="action-btn">
-                        <i class="fas fa-calendar-plus"></i>
-                        <span>Book Room</span>
-                    </a>
+        <!-- MAIN WORKSPACE -->
+        <main class="main-content" id="main-content">
 
-                    <a href="#" class="action-btn">
-                        <i class="fas fa-credit-card"></i>
-                        <span>Make Payment</span>
-                    </a>
-
-                    <a href="#" class="action-btn">
-                        <i class="fas fa-user-edit"></i>
-                        <span>Edit Profile</span>
-                    </a>
-
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <div class="topbar-title">
+                    <h2 id="dashHeading">Resident Overview</h2>
                 </div>
 
-            </div>
-
-
-            <div class="content-card">
-
-                <h3>My Account Information</h3>
-
-                <div class="profile-details">
-
-                    <p>
-                        <strong>Full Name:</strong>
-                        {{ request.user.first_name }}
-                    </p>
-
-                    <p>
-                        <strong>Username:</strong>
-                        {{ request.user.username }}
-                    </p>
-
-                    <p>
-                        <strong>Email:</strong>
-                        {{ request.user.email }}
-                    </p>
-
-                    <p>
-                        <strong>Phone:</strong>
-                        {{ request.user.userprofile.phone }}
-                    </p>
-
+                <div class="user-info">
+                    <div class="user-details">
+                        <h4>{{ request.user.first_name|default:request.user.username }}</h4>
+                        <span>{{ assigned_room }} &middot; {{ profile.get_wing_display|default:"Boys Wing" }}</span>
+                    </div>
+                    <div class="profile-icon" aria-hidden="true">
+                        {{ request.user.first_name|default:request.user.username|slice:":1"|upper }}
+                    </div>
                 </div>
+            </header>
 
+            <!-- FLASH MESSAGES -->
+            {% if messages %}
+            <div class="dash-alerts">
+                {% for message in messages %}
+                {% if 'error' in message.tags %}
+                <div class="dash-alert dash-alert-{{ message.tags|default:'info' }}" role="alert">
+                    <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                    <span>{{ message }}</span>
+                </div>
+                {% else %}
+                <div class="dash-alert dash-alert-{{ message.tags|default:'info' }}" role="status">
+                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    <span>{{ message }}</span>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- TAB 1: OVERVIEW -->
+            <div class="dash-panel is-active" id="panel-overview">
+
+                <!-- SLIM MEAL STRIP -->
+                <section class="dining-strip" aria-label="Today's dining">
+                    <div class="dining-info">
+                        <span class="meal-live-badge {% if live_meal.is_live %}is-serving{% endif %}">
+                            {{ live_meal.badge }} &middot; {{ live_meal.window }}
+                        </span>
+                        <span class="dining-text">
+                            <strong>{{ live_meal.title }}:</strong> {{ live_meal.menu }}
+                        </span>
+                    </div>
+                    <a href="{% url 'payment' %}" class="dining-cta">Pay Fee</a>
+                </section>
+
+                <!-- 4 KPI METRICS -->
+                <section class="stats-container" aria-label="Resident summary metrics">
+                    <button type="button" class="stat-card" data-jump="bookings">
+                        <span class="stat-label">Room</span>
+                        <h3 class="stat-value">{{ assigned_room }}</h3>
+                        <span class="stat-sub">Rs. {{ monthly_fee }}/mo</span>
+                    </button>
+
+                    <button type="button" class="stat-card" data-jump="payments">
+                        <span class="stat-label">Fees Paid</span>
+                        <h3 class="stat-value">Rs. {{ total_payments }}</h3>
+                        <span class="stat-sub">{{ my_payments.count }} receipt{{ my_payments.count|pluralize }}</span>
+                    </button>
+
+                    <button type="button" class="stat-card" data-jump="complaints">
+                        <span class="stat-label">Open Tickets</span>
+                        <h3 class="stat-value">{{ open_tickets_count }}</h3>
+                        <span class="stat-sub">{{ resolved_tickets_count }} resolved</span>
+                    </button>
+
+                    <button type="button" class="stat-card" data-jump="visitors">
+                        <span class="stat-label">Visitors</span>
+                        <h3 class="stat-value">{{ total_visitors }}</h3>
+                        <span class="stat-sub">10 AM – 7 PM</span>
+                    </button>
+                </section>
+
+                <!-- 2-COLUMN WORKSPACE -->
+                <section class="dashboard-content">
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Recent Receipts</h3>
+                            <button type="button" class="text-link-btn" data-jump="payments">View all &rarr;</button>
+                        </div>
+
+                        <div class="mini-ledger mini-ledger-flush">
+                            {% for p in my_payments|slice:":3" %}
+                            <div class="mini-ledger-row">
+                                <div>
+                                    <strong>{{ p.billing_month|default:p.room_type }}</strong>
+                                    <span>
+                                        {{ p.get_payment_method_display }} &middot; {{ p.payment_date|date:"M d" }}
+                                    </span>
+                                </div>
+                                <div class="mini-ledger-amt">
+                                    <strong>Rs. {{ p.amount|floatformat:0 }}</strong>
+                                    {% if p.payment_status != 'completed' %}
+                                    <span class="pill-status status-{{ p.payment_status }}">
+                                        {{ p.get_payment_status_display }}
+                                    </span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% empty %}
+                            <p class="empty-hint">No payments yet. <a href="{% url 'payment' %}">Pay fee &rarr;</a></p>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Notices</h3>
+                        </div>
+
+                        <div class="notices-stack">
+                            {% for n in notices|slice:":3" %}
+                            <div class="notice-card">
+                                <div class="notice-top notice-top-compact">
+                                    <h4>{{ n.title }}</h4>
+                                    <span class="notice-date">{{ n.created_at|date:"M d" }}</span>
+                                </div>
+                            </div>
+                            {% empty %}
+                            <p class="empty-hint">No active notices.</p>
+                            {% endfor %}
+                        </div>
+
+                        <div class="guardian-mini-box">
+                            <div>
+                                <span>Guardian</span>
+                                <strong>{{ profile.guardian_name|default:"Not set" }}{% if profile.guardian_phone %}
+                                    &middot; {{ profile.guardian_phone }}{% endif %}</strong>
+                            </div>
+                            <button type="button" class="text-link-btn" data-jump="profile">Edit</button>
+                        </div>
+                    </div>
+                </section>
             </div>
 
-        </section>
+            <!-- TAB 2: ROOM & BOOKINGS -->
+            <div class="dash-panel" id="panel-bookings" hidden>
+                <div class="panel-grid-split">
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Bookings</h3>
+                        </div>
 
+                        <div class="table-wrap">
+                            <table class="dash-table">
+                                <thead>
+                                    <tr>
+                                        <th>Plan</th>
+                                        <th>Move-in</th>
+                                        <th>Duration</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for b in my_bookings %}
+                                    <tr>
+                                        <td>
+                                            <strong>{{ b.roomtype }}</strong>
+                                            <span class="td-sub">{{ b.get_gender_display }} Wing</span>
+                                        </td>
+                                        <td>{{ b.movein|date:"M d, Y" }}</td>
+                                        <td>{{ b.duration }}</td>
+                                        <td>
+                                            <span class="pill-status status-{{ b.status }}">
+                                                {{ b.get_status_display }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            {% if b.status == 'pending' %}
+                                            <form method="POST" action="{% url 'cancel_booking' b.id %}"
+                                                onsubmit="return confirm('Cancel this pending booking?');">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn-mini-danger">Cancel</button>
+                                            </form>
+                                            {% else %}
+                                            <span class="td-muted">&mdash;</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="5" class="td-empty">No booking requests.</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
 
-        <!-- FOOTER -->
-        <footer>
-            <p>© 2026 Hosteller. All Rights Reserved.</p>
-        </footer>
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>New Request</h3>
+                        </div>
+                        <form method="POST" action="{% url 'book_room' %}" class="dash-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="/accounts/dashboard/#bookings">
+                            <input type="hidden" name="fullname"
+                                value="{{ request.user.first_name|default:request.user.username }}">
+                            <input type="hidden" name="email" value="{{ request.user.email }}">
+                            <input type="hidden" name="phone" value="{{ profile.phone|default:'9800000000' }}">
+                            <input type="hidden" name="studentid"
+                                value="{{ profile.college|default:profile.student_id }}">
 
-    </main>
+                            <div class="dash-field">
+                                <label for="dashRoomType">Room</label>
+                                <select id="dashRoomType" name="roomtype" required>
+                                    <option value="Single Private Room">Single Private — Rs. 14,500</option>
+                                    <option value="2-Seater Sharing" selected>2-Seater — Rs. 10,500</option>
+                                    <option value="3-Seater Comfort Sharing">3-Seater — Rs. 9,200</option>
+                                    <option value="4-Seater Dormitory">4-Seater Dorm — Rs. 8,000</option>
+                                </select>
+                            </div>
+                            <div class="dash-form-row">
+                                <div class="dash-field">
+                                    <label for="dashGender">Wing</label>
+                                    <select id="dashGender" name="gender">
+                                        {% if profile.wing == 'boys' %}
+                                        <option value="male" selected>Boys Wing</option>
+                                        {% else %}
+                                        <option value="male">Boys Wing</option>
+                                        {% endif %}
+                                        {% if profile.wing == 'girls' %}
+                                        <option value="female" selected>Girls Wing</option>
+                                        {% else %}
+                                        <option value="female">Girls Wing</option>
+                                        {% endif %}
+                                    </select>
+                                </div>
+                                <div class="dash-field">
+                                    <label for="dashDuration">Duration</label>
+                                    <select id="dashDuration" name="duration">
+                                        <option value="3 months">3 Months</option>
+                                        <option value="6 months" selected>6 Months</option>
+                                        <option value="12 months">12 Months</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="dash-field">
+                                <label for="dashMovein">Move-in Date</label>
+                                <input type="date" id="dashMovein" name="movein" required>
+                            </div>
+                            <div class="dash-field">
+                                <label for="dashBookNote">Note</label>
+                                <input type="text" id="dashBookNote" name="message" placeholder="Optional note">
+                            </div>
+                            <button type="submit" class="dash-btn-primary">Submit Request</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
 
-</div>
+            <!-- TAB 3: FEE LEDGER -->
+            <div class="dash-panel" id="panel-payments" hidden>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>Fee Ledger</h3>
+                        <a href="{% url 'payment' %}" class="dash-btn-primary dash-btn-auto">
+                            Pay Fee
+                        </a>
+                    </div>
 
-{% endblock %}
+                    <div class="table-wrap">
+                        <table class="dash-table">
+                            <thead>
+                                <tr>
+                                    <th>Receipt</th>
+                                    <th>Plan</th>
+                                    <th>Method</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for p in my_payments %}
+                                <tr>
+                                    <td><code class="tx-code">{{ p.transaction_id|default:"HST-LEGACY" }}</code></td>
+                                    <td>
+                                        <strong>{{ p.billing_month|default:"Monthly Fee" }}</strong>
+                                        <span class="td-sub">{{ p.room_type }} &middot; {{ p.room_number }}</span>
+                                    </td>
+                                    <td>{{ p.get_payment_method_display }}</td>
+                                    <td>{{ p.payment_date|date:"M d, Y" }}</td>
+                                    <td><strong>Rs. {{ p.amount|floatformat:0 }}</strong></td>
+                                    <td>
+                                        <span class="pill-status status-{{ p.payment_status }}">
+                                            {{ p.get_payment_status_display }}
+                                        </span>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="6" class="td-empty">No payments recorded.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: MAINTENANCE TICKETS -->
+            <div class="dash-panel" id="panel-complaints" hidden>
+                <div class="panel-grid-split">
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Maintenance</h3>
+                        </div>
+
+                        <div class="tickets-list">
+                            {% for t in my_complaints %}
+                            <div class="ticket-row">
+                                <div class="ticket-top">
+                                    <span class="pill-status status-{{ t.status }}">
+                                        {{ t.get_status_display }}
+                                    </span>
+                                    <span class="ticket-meta">
+                                        {{ t.get_category_display }} &middot; {{ t.get_priority_display }}
+                                    </span>
+                                    <span class="ticket-date">{{ t.created_at|date:"M d" }}</span>
+                                </div>
+                                <h4>{{ t.subject }}</h4>
+                                <p>{{ t.message }}</p>
+                            </div>
+                            {% empty %}
+                            <p class="empty-hint">No open tickets.</p>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Report Issue</h3>
+                        </div>
+                        <form method="POST" action="{% url 'complaint' %}" class="dash-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="/accounts/dashboard/#complaints">
+                            <input type="hidden" name="name"
+                                value="{{ request.user.first_name|default:request.user.username }}">
+                            <input type="hidden" name="email" value="{{ request.user.email }}">
+                            <input type="hidden" name="phone" value="{{ profile.phone|default:'9800000000' }}">
+
+                            <div class="dash-form-row">
+                                <div class="dash-field">
+                                    <label for="tickRoom">Room</label>
+                                    <input type="text" id="tickRoom" name="room" value="{{ assigned_room }}" required>
+                                </div>
+                                <div class="dash-field">
+                                    <label for="tickCat">Category</label>
+                                    <select id="tickCat" name="category" required>
+                                        <option value="maintenance">Wi-Fi / Repair</option>
+                                        <option value="electricity">Electricity</option>
+                                        <option value="water">Plumbing</option>
+                                        <option value="room">Furniture</option>
+                                        <option value="cleaning">Housekeeping</option>
+                                        <option value="food">Dining</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="dash-field">
+                                <label for="tickPriority">Urgency</label>
+                                <select id="tickPriority" name="priority">
+                                    <option value="low">Low</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="high">High</option>
+                                    <option value="urgent">Urgent</option>
+                                </select>
+                            </div>
+                            <div class="dash-field">
+                                <label for="tickSubject">Summary</label>
+                                <input type="text" id="tickSubject" name="subject" placeholder="Short title" required>
+                            </div>
+                            <div class="dash-field">
+                                <label for="tickMessage">Details</label>
+                                <textarea id="tickMessage" name="message" rows="2" placeholder="Describe the issue"
+                                    required></textarea>
+                            </div>
+                            <button type="submit" class="dash-btn-primary">Submit Ticket</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: VISITOR PASSES -->
+            <div class="dash-panel" id="panel-visitors" hidden>
+                <div class="panel-grid-split">
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Visitors</h3>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table class="dash-table">
+                                <thead>
+                                    <tr>
+                                        <th>Visitor</th>
+                                        <th>Relation</th>
+                                        <th>Date</th>
+                                        <th>Purpose</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for v in my_visitors %}
+                                    <tr>
+                                        <td>
+                                            <strong>{{ v.visitor_name }}</strong>
+                                            <span class="td-sub">{{ v.phone }}</span>
+                                        </td>
+                                        <td>{{ v.get_relation_display }}</td>
+                                        <td>{{ v.visit_date|date:"M d, Y" }}</td>
+                                        <td>{{ v.purpose|default:"Visit" }}</td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="4" class="td-empty">No visitor passes logged.</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>Log Visitor</h3>
+                        </div>
+                        <form method="POST" action="{% url 'visitor' %}" class="dash-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="/accounts/dashboard/#visitors">
+                            <input type="hidden" name="student"
+                                value="{{ request.user.first_name|default:request.user.username }}">
+                            <input type="hidden" name="room" value="{{ assigned_room }}">
+
+                            <div class="dash-field">
+                                <label for="visName">Visitor Name</label>
+                                <input type="text" id="visName" name="visitor_name" placeholder="Full name" required>
+                            </div>
+                            <div class="dash-form-row">
+                                <div class="dash-field">
+                                    <label for="visPhone">Phone</label>
+                                    <input type="tel" id="visPhone" name="phone" placeholder="+977 98XXXXXXXX"
+                                        autocomplete="tel" required>
+                                </div>
+                                <div class="dash-field">
+                                    <label for="visRel">Relation</label>
+                                    <select id="visRel" name="relation" required>
+                                        <option value="parent">Parent</option>
+                                        <option value="guardian">Guardian</option>
+                                        <option value="relative">Relative</option>
+                                        <option value="friend">Friend</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="dash-field">
+                                <label for="visDate">Visit Date</label>
+                                <input type="date" id="visDate" name="visit_date" required>
+                            </div>
+                            <div class="dash-field">
+                                <label for="visPurpose">Purpose</label>
+                                <input type="text" id="visPurpose" name="purpose" placeholder="Optional">
+                            </div>
+                            <button type="submit" class="dash-btn-primary">Register Pass</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 6: PROFILE -->
+            <div class="dash-panel" id="panel-profile" hidden>
+                <div class="content-card profile-edit-card">
+                    <div class="card-header">
+                        <h3>Profile</h3>
+                        <span class="card-hint">
+                            {{ request.user.email }}
+                        </span>
+                    </div>
+
+                    <form method="POST" action="{% url 'update_profile' %}" class="dash-form">
+                        {% csrf_token %}
+                        <div class="dash-form-row">
+                            <div class="dash-field">
+                                <label for="profName">Full Name</label>
+                                <input type="text" id="profName" name="fullname" value="{{ request.user.first_name }}"
+                                    required>
+                            </div>
+                            <div class="dash-field">
+                                <label for="profPhone">Phone</label>
+                                <input type="tel" id="profPhone" name="phone" value="{{ profile.phone }}"
+                                    placeholder="+977 98XXXXXXXX" autocomplete="tel">
+                            </div>
+                        </div>
+
+                        <div class="dash-form-row">
+                            <div class="dash-field">
+                                <label for="profCollege">College</label>
+                                <input type="text" id="profCollege" name="college" value="{{ profile.college }}"
+                                    placeholder="e.g. KMC / NAME">
+                            </div>
+                            <div class="dash-field">
+                                <label for="profStudentId">Resident ID</label>
+                                <input type="text" id="profStudentId" name="student_id" value="{{ profile.student_id }}"
+                                    placeholder="e.g. HST-204">
+                            </div>
+                        </div>
+
+                        <div class="dash-form-row">
+                            <div class="dash-field">
+                                <label for="profWing">Wing</label>
+                                <select id="profWing" name="wing">
+                                    {% if profile.wing == 'boys' %}
+                                    <option value="boys" selected>Boys Wing</option>
+                                    {% else %}
+                                    <option value="boys">Boys Wing</option>
+                                    {% endif %}
+                                    {% if profile.wing == 'girls' %}
+                                    <option value="girls" selected>Girls Wing</option>
+                                    {% else %}
+                                    <option value="girls">Girls Wing</option>
+                                    {% endif %}
+                                    {% if profile.wing == 'other' %}
+                                    <option value="other" selected>Other</option>
+                                    {% else %}
+                                    <option value="other">Other</option>
+                                    {% endif %}
+                                </select>
+                            </div>
+                            <div class="dash-field">
+                                <label for="profRoom">Room</label>
+                                <input type="text" id="profRoom" name="room_number" value="{{ profile.room_number }}"
+                                    placeholder="e.g. Room 204">
+                            </div>
+                        </div>
+
+                        <div class="dash-form-row">
+                            <div class="dash-field">
+                                <label for="profGuardName">Guardian Name</label>
+                                <input type="text" id="profGuardName" name="guardian_name"
+                                    value="{{ profile.guardian_name }}" placeholder="Parent or guardian">
+                            </div>
+                            <div class="dash-field">
+                                <label for="profGuardPhone">Guardian Phone</label>
+                                <input type="tel" id="profGuardPhone" name="guardian_phone"
+                                    value="{{ profile.guardian_phone }}" placeholder="+977 98XXXXXXXX"
+                                    autocomplete="tel">
+                            </div>
+                        </div>
+
+                        <div class="dash-field">
+                            <label for="profAddress">Home Address</label>
+                            <input type="text" id="profAddress" name="home_address" value="{{ profile.home_address }}"
+                                placeholder="e.g. Pokhara, Kaski">
+                        </div>
+
+                        <div class="profile-save-bar">
+                            <button type="submit" class="dash-btn-primary dash-btn-save">
+                                Save
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="{% static 'js/dashboard.js' %}"></script>
+</body>
+
+</html>

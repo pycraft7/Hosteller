@@ -1,177 +1,146 @@
-
 {% extends "base.html" %}
 {% load static %}
 
+{% block title %}Visitor Management — Hosteller Buddhanagar{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/visitor.css' %}">
+{% endblock %}
+
 {% block main_content %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Visitor Management | Hosteller</title>
-
-    <link rel="stylesheet" href="{% static 'css/visitor.css' %}">
-
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-</head>
-
-<main class="visitor-container">
-
-    <div class="visitor-header">
-        <h1>Visitor Management</h1>
-        <p>Register and manage hostel visitors.</p>
+<!-- =================================================
+     SECTION 1: VISITOR HERO BANNER
+     ================================================= -->
+<section class="visitor-hero">
+    <div class="container">
+        <h1>Visitor &amp; Guest Management</h1>
+        <p>Log visitor passes before visiting hours (10:00 AM – 07:00 PM).</p>
     </div>
+</section>
 
-    <hr>
+<!-- =================================================
+     SECTION 2: VISITING HOURS & POLICY MATRIX
+     ================================================= -->
+<section class="visitor-policy-section">
+    <div class="container">
+        <div class="policy-grid">
+            <div class="policy-card">
+                <i class="fa-solid fa-clock"></i>
+                <h4>Visiting Hours</h4>
+                <strong>10:00 AM – 07:00 PM Daily</strong>
+                <p>All visitors must exit the premises before 7:00 PM for resident study and dinner hours.</p>
+            </div>
 
-    <section class="visitor-section">
+            <div class="policy-card">
+                <i class="fa-solid fa-couch"></i>
+                <h4>Designated Meeting Zones</h4>
+                <strong>Lobby &amp; Dining Hall Only</strong>
+                <p>For privacy and security, visitors are strictly prohibited from entering student bedrooms.</p>
+            </div>
 
+            <div class="policy-card">
+                <i class="fa-solid fa-id-badge"></i>
+                <h4>Mandatory ID Verification</h4>
+                <strong>Government Photo ID Required</strong>
+                <p>Visitors must present a valid Citizenship Card, Driving License, or College ID at reception.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =================================================
+     SECTION 3: VISITOR REGISTRATION FORM
+     ================================================= -->
+<section class="visitor-container">
+    <div class="visitor-section">
         <h2>
             <i class="fa-solid fa-user-plus"></i>
-            Register Visitor
+            Register Visitor Entry
         </h2>
-
-        {% if messages %}
-            {% for message in messages %}
-                <div class="success-message">
-                    <i class="fa-solid fa-circle-check"></i>
-                    {{ message }}
-                </div>
-            {% endfor %}
-        {% endif %}
+        <p class="visitor-lead">
+            Please log your details for security verification before proceeding to the visitor lounge.
+        </p>
 
         <form method="POST" class="visitor-form">
-
             {% csrf_token %}
 
             <!-- Visitor Name -->
             <div class="form-group">
-                <label for="visitorName">
-                    Visitor Name
-                </label>
-
-                <input type="text"
-                       id="visitorName"
-                       name="visitor_name"
-                       placeholder="Enter visitor name"
-                       required>
+                <label for="visitorName">Visitor Full Name</label>
+                <input type="text" id="visitorName" name="visitor_name" placeholder="Enter visitor name" required>
             </div>
 
             <!-- Phone -->
             <div class="form-group">
-                <label for="phone">
-                    Phone Number
-                </label>
-
-                <input type="tel"
-                       id="phone"
-                       name="phone"
-                       placeholder="Enter phone number"
-                       required>
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="+977 98XXXXXXXX" autocomplete="tel" required>
             </div>
 
             <!-- Student -->
             <div class="form-group">
-                <label for="student">
-                    Visiting Student
-                </label>
-
-                <input type="text"
-                       id="student"
-                       name="student"
-                       placeholder="Enter student name"
-                       required>
+                <label for="student">Visiting Student Name</label>
+                <input type="text" id="student" name="student" value="{{ prefill.student|default:'' }}" placeholder="Enter student name" required>
             </div>
 
             <!-- Room -->
             <div class="form-group">
-                <label for="room">
-                    Room Number
-                </label>
-
-                <input type="text"
-                       id="room"
-                       name="room"
-                       placeholder="Enter room number"
-                       required>
+                <label for="room">Room Number</label>
+                <input type="text" id="room" name="room" value="{{ prefill.room|default:'' }}" placeholder="e.g. 204 or Single Private" required>
             </div>
 
             <!-- Relationship -->
             <div class="form-group">
-                <label for="relation">
-                    Relationship
-                </label>
-
-                <select id="relation"
-                        name="relation"
-                        required>
-
-                    <option value="">
-                        Select relationship
-                    </option>
-
-                    <option value="parent">
-                        Parent
-                    </option>
-
-                    <option value="relative">
-                        Relative
-                    </option>
-
-                    <option value="friend">
-                        Friend
-                    </option>
-
-                    <option value="guardian">
-                        Guardian
-                    </option>
-
-                    <option value="other">
-                        Other
-                    </option>
-
+                <label for="relation">Relationship with Student</label>
+                <select id="relation" name="relation" required>
+                    <option value="">Select relationship</option>
+                    <option value="parent">Parent</option>
+                    <option value="relative">Relative</option>
+                    <option value="friend">Friend / Classmate</option>
+                    <option value="guardian">Local Guardian</option>
+                    <option value="other">Other</option>
                 </select>
             </div>
 
             <!-- Visit Date -->
             <div class="form-group">
-                <label for="visit_date">
-                    Visit Date
-                </label>
-
-                <input type="date"
-                       id="visit_date"
-                       name="visit_date"
-                       required>
+                <label for="visit_date">Visit Date</label>
+                <input type="date" id="visit_date" name="visit_date" required>
             </div>
 
             <!-- Purpose -->
             <div class="form-group full-width">
-                <label for="purpose">
-                    Purpose of Visit
-                </label>
-
-                <textarea id="purpose"
-                          name="purpose"
-                          rows="5"
-                          placeholder="Enter purpose of visit"></textarea>
+                <label for="purpose">Purpose of Visit</label>
+                <textarea id="purpose" name="purpose" rows="4"
+                    placeholder="e.g. Bringing study materials, weekend family visit, urgent guardian inquiry&hellip;"></textarea>
             </div>
 
             <!-- Submit -->
             <div class="form-submit full-width">
-
                 <button type="submit">
                     <i class="fa-solid fa-user-check"></i>
-                    Register Visitor
+                    Register Visitor Entry
                 </button>
-
             </div>
-
         </form>
+    </div>
+</section>
 
-    </section>
-
-</main>
+<!-- =================================================
+     SECTION 4: CODE OF CONDUCT & WARDEN DESK
+     ================================================= -->
+<section class="visitor-help-strip">
+    <div class="container visitor-help-inner">
+        <div>
+            <h3 class="visitor-help-title">Questions regarding visitor guidelines?</h3>
+            <p class="visitor-help-desc">Our resident warden is available on the ground floor reception desk for assistance.</p>
+        </div>
+        <div class="visitor-help-actions">
+            <a href="tel:+9779800000000" class="visitor-help-btn">
+                <i class="fa-solid fa-phone"></i> Call Reception (+977 9800000000)
+            </a>
+        </div>
+    </div>
+</section>
 
 {% endblock %}

@@ -1,117 +1,259 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-type="place" data-radius="soft" data-buttons="solid" data-motion="on">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hosteller</title>
-    <link rel="stylesheet" href="{% static "css/main_page.css" %}">
-    <link rel="stylesheet" href="{% static "css/payment.css" %}">
-    <link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <meta name="page-type" content="place">
+    <meta name="site-kind" content="other">
+    <meta name="page-kind" content="place">
+    <meta name="theme-color" content="#18202c">
+    <title>{% block title %}Hosteller — Modern Student Accommodation{% endblock %}</title>
+
+    <!-- Google Fonts (Minimal Swiss: Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="{% static 'css/main_page.css' %}">
+    <link rel="icon" type="image/png" href="{% static 'images/logo.png' %}">
+
+    {% block extra_css %}{% endblock %}
 </head>
 
-<body>
-    <!-- Logo part -->
-    <header>
-        <div class="logo">
-            <img src="{% static "./images/logo.png" %}" alt="logo">
+<body id="top">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- ================= SITE HEADER ================= -->
+    <header class="site-header" id="siteHeader">
+        <div class="container header-inner">
+
+            <!-- Left: Brand Logo -->
+            <a href="{% url 'home_page' %}" class="brand" aria-label="Hosteller Home">
+                <img src="{% static 'images/logo.png' %}" alt="Hosteller — Stay, Live, Connect" class="brand-logo-img"
+                    width="84" height="84">
+            </a>
+
+            <!-- Center: Main Navigation -->
+            {% with url_name=request.resolver_match.url_name %}
+            <nav class="nav-desktop" aria-label="Main Navigation">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="{% url 'room' %}"
+                            class="nav-link{% if url_name == 'room' %} is-active{% endif %}"
+                            aria-current="{% if url_name == 'room' %}page{% else %}false{% endif %}">Rooms &amp; Rates</a></li>
+                    <li class="nav-item"><a href="{% url 'facilities' %}"
+                            class="nav-link{% if url_name == 'facilities' %} is-active{% endif %}"
+                            aria-current="{% if url_name == 'facilities' %}page{% else %}false{% endif %}">Facilities</a></li>
+                    <li class="nav-item"><a href="{% url 'complaint' %}"
+                            class="nav-link{% if url_name == 'complaint' %} is-active{% endif %}"
+                            aria-current="{% if url_name == 'complaint' %}page{% else %}false{% endif %}">Complaints</a></li>
+                    <li class="nav-item"><a href="{% url 'visitor' %}"
+                            class="nav-link{% if url_name == 'visitor' %} is-active{% endif %}"
+                            aria-current="{% if url_name == 'visitor' %}page{% else %}false{% endif %}">Visitors</a></li>
+                    <li class="nav-item"><a href="{% url 'contact' %}"
+                            class="nav-link{% if url_name == 'contact' %} is-active{% endif %}"
+                            aria-current="{% if url_name == 'contact' %}page{% else %}false{% endif %}">Contact</a></li>
+                </ul>
+            </nav>
+
+            <!-- Right: Clean Actions -->
+            <div class="header-actions">
+                {% if request.user.is_authenticated %}
+                <a href="{% url 'dashboard' %}" class="login-link desktop-only">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M20 21a8 8 0 0 0-16 0" />
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="{% url 'logout' %}" class="login-link desktop-only logout-link">
+                    <span>Logout</span>
+                </a>
+                {% else %}
+                <a href="{% url 'login' %}"
+                    class="login-link desktop-only{% if url_name == 'login' %} is-active{% endif %}"
+                    aria-current="{% if url_name == 'login' %}page{% else %}false{% endif %}">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M20 21a8 8 0 0 0-16 0" />
+                    </svg>
+                    <span>Log in</span>
+                </a>
+                {% endif %}
+
+                <a href="{% url 'book_room' %}" class="btn-book">
+                    <span>Book Now</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                    </svg>
+                </a>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false"
+                    aria-controls="mobileDrawer">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+
         </div>
 
-        <!-- Nav Bar -->
-        <nav class="navbar">
-            <ul class="nav-links">
-                <li><a href="{% url "home_page" %}">Home</a></li>
-                <li><a href="{% url "room" %}">Rooms</a></li>
-                <li><a href="{% url "facilities" %}">Facilities</a></li>
-                <li><a href="{% url "contact" %}">Contact</a></li>
-                <li><a href="{% url "login" %}">Login</a></li>
-            </ul>
-        </nav>
+        <!-- Mobile Navigation Drawer -->
+        <div class="mobile-drawer" id="mobileDrawer" hidden>
+            <div class="container mobile-inner">
 
+                <div class="mobile-rooms-box">
+                    <span class="mobile-box-label">Rooms &amp; Monthly Rates</span>
+                    <a href="{% url 'room' %}#rooms-single" class="mobile-room-row mobile-close">
+                        <span>Single Private</span>
+                        <strong>Rs. 14,500/mo</strong>
+                    </a>
+                    <a href="{% url 'room' %}#rooms-two" class="mobile-room-row mobile-close">
+                        <span>2-Seater Sharing</span>
+                        <strong>Rs. 10,500/mo</strong>
+                    </a>
+                    <a href="{% url 'room' %}#rooms-four" class="mobile-room-row mobile-close">
+                        <span>4-Seater Dorm</span>
+                        <strong>Rs. 8,000/mo</strong>
+                    </a>
+                </div>
+
+                <nav class="mobile-nav" aria-label="Mobile Navigation">
+                    <a href="{% url 'home_page' %}"
+                        class="mobile-link mobile-close{% if url_name == 'home_page' %} is-active{% endif %}">Home</a>
+                    <a href="{% url 'room' %}"
+                        class="mobile-link mobile-close{% if url_name == 'room' %} is-active{% endif %}">Rooms &amp;
+                        Rates</a>
+                    <a href="{% url 'facilities' %}"
+                        class="mobile-link mobile-close{% if url_name == 'facilities' %} is-active{% endif %}">Facilities</a>
+                    <a href="{% url 'complaint' %}"
+                        class="mobile-link mobile-close{% if url_name == 'complaint' %} is-active{% endif %}">Complaints
+                        Portal</a>
+                    <a href="{% url 'visitor' %}"
+                        class="mobile-link mobile-close{% if url_name == 'visitor' %} is-active{% endif %}">Visitor
+                        Management</a>
+                    <a href="{% url 'contact' %}"
+                        class="mobile-link mobile-close{% if url_name == 'contact' %} is-active{% endif %}">Contact
+                        &amp; Location</a>
+                </nav>
+                {% endwith %}
+
+                <div class="mobile-footer">
+                    {% if request.user.is_authenticated %}
+                    <a href="{% url 'dashboard' %}" class="mobile-btn-outline">Dashboard</a>
+                    <a href="{% url 'logout' %}" class="mobile-btn-dark">Logout</a>
+                    {% else %}
+                    <a href="{% url 'login' %}" class="mobile-btn-outline">Log in</a>
+                    <a href="{% url 'signup' %}" class="mobile-btn-dark">Sign Up</a>
+                    {% endif %}
+                </div>
+
+            </div>
+        </div>
     </header>
 
+    <!-- Global Messages / Alerts -->
+    {% if messages %}
+    <div class="container messages-container">
+        {% for message in messages %}
+        {% if 'error' in message.tags %}
+        <div class="alert alert-{{ message.tags }}" role="alert">
+            <i aria-hidden="true" class="fa-solid fa-circle-exclamation"></i>
+            <span>{{ message }}</span>
+        </div>
+        {% else %}
+        <div class="alert alert-{{ message.tags }}" role="status">
+            <i aria-hidden="true" class="fa-solid fa-circle-check"></i>
+            <span>{{ message }}</span>
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+    {% endif %}
 
-    {% block main_content %}
-    {% endblock %}
+    <!-- Main Page Content Block -->
+    <main class="site-main" id="main-content">
+        {% block main_content %}
+        {% endblock %}
+    </main>
 
-
-    <!-- footer -->
-    <footer class="footer">
-
-        <div class="footer-container">
-
-            <!-- Logo -->
+    <!-- Site Footer -->
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <!-- Logo & About -->
             <div class="footer-col">
-                <img src="{% static "./images/logo.png" %}" alt="Hosteller Logo" class="footer-logo">
-
+                <a href="{% url 'home_page' %}" class="brand footer-brand" aria-label="Hosteller Home">
+                    <img src="{% static 'images/logo.png' %}" alt="Hosteller — Stay, Live, Connect"
+                        class="brand-logo-img footer-logo-img" width="96" height="96">
+                </a>
                 <p>
-                    Hosteller is a smart solution for hostel room booking,
-                    fee management, and student services.
+                    Student hostel accommodation with 4 daily meals,
+                    high-speed fiber Wi-Fi, and resident warden support in Buddhanagar, Kathmandu.
                 </p>
-
                 <div class="social-icons">
-                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
-                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i
+                            class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i
+                            class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                    <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X"><i
+                            class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i
+                            class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
                 </div>
             </div>
 
             <!-- Quick Links -->
-
             <div class="footer-col">
                 <h3>Quick Links</h3>
-
                 <ul>
-                    <li><a href="#">Home</a></li>
-                    <li><a href="#">Rooms</a></li>
-                    <li><a href="#">Facilities</a></li>
-                    <li><a href="#">About Us</a></li>
-                    <li><a href="#">Contact</a></li>
+                    <li><a href="{% url 'home_page' %}"><i class="fa-solid fa-chevron-right"></i> Home</a></li>
+                    <li><a href="{% url 'room' %}"><i class="fa-solid fa-chevron-right"></i> Rooms &amp; Rates</a></li>
+                    <li><a href="{% url 'facilities' %}"><i class="fa-solid fa-chevron-right"></i> Facilities</a></li>
+                    <li><a href="{% url 'contact' %}"><i class="fa-solid fa-chevron-right"></i> Contact Us</a></li>
                 </ul>
             </div>
 
             <!-- Important Links -->
-
             <div class="footer-col">
-                <h3>Important Links</h3>
-
+                <h3>Hostel Services</h3>
                 <ul>
-                    <li><a href="{% url "book_room" %}">Room Booking</a></li>
-                    <li><a href="{% url "payment" %}">Payment</a></li>
-                    <li><a href="{% url "complaint" %}">Complaint Portal</a></li>
-                    <li><a href="{% url "visitor" %}">Visitor Management</a></li>
-                    <li><a href="#">Notices</a></li>
+                    <li><a href="{% url 'book_room' %}"><i class="fa-solid fa-chevron-right"></i> Room Booking</a></li>
+                    <li><a href="{% url 'payment' %}"><i class="fa-solid fa-chevron-right"></i> Fee Payment</a></li>
+                    <li><a href="{% url 'complaint' %}"><i class="fa-solid fa-chevron-right"></i> Complaint Portal</a>
+                    </li>
+                    <li><a href="{% url 'visitor' %}"><i class="fa-solid fa-chevron-right"></i> Visitor Management</a>
+                    </li>
                 </ul>
             </div>
 
-            <!-- Contact -->
-
+            <!-- Contact Information -->
             <div class="footer-col">
                 <h3>Contact Us</h3>
-
-                <p><i class="fa-solid fa-phone"></i> +977 976407088</p>
-
+                <p><i class="fa-solid fa-phone"></i> +977 9800000000</p>
                 <p><i class="fa-solid fa-envelope"></i> info@hosteller.com</p>
-
-                <p><i class="fa-solid fa-location-dot"></i> Kathmandu, Nepal</p>
-
-                <p><i class="fa-regular fa-clock"></i> Mon - Sun (24/7)</p>
+                <p><i class="fa-solid fa-location-dot"></i> Buddhanagar, Kathmandu, Nepal</p>
+                <p><i class="fa-regular fa-clock"></i> 24/7 Student Support</p>
             </div>
-
         </div>
 
-        <div class="footer-bottom">
-            © 2026 Hosteller. All Rights Reserved.
+        <div class="container footer-bottom">
+            <p>© 2026 Hosteller. All Rights Reserved.</p>
         </div>
-
     </footer>
 
+    <!-- Header Dropdown & Drawer JS -->
+    <script src="{% static 'js/header.js' %}"></script>
+
+    {% block extra_js %}{% endblock %}
 </body>
-<script src="{% static "js/payment.js" %}"></script>
 
 </html>
-

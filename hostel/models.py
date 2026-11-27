@@ -1,4 +1,5 @@
 from django.db import models
+from django.contrib.auth.models import User
 
 
 # =========================================
@@ -36,46 +37,16 @@ class Room(models.Model):
         ('common', 'Common Bath'),
     ]
 
-    room_name = models.CharField(
-        max_length=100
-    )
-
-    room_type = models.CharField(
-        max_length=30,
-        choices=ROOM_TYPES
-    )
-
-    image = models.ImageField(
-        upload_to='rooms/',
-        blank=True,
-        null=True
-    )
-
+    room_name = models.CharField(max_length=100)
+    room_type = models.CharField(max_length=30, choices=ROOM_TYPES)
+    image = models.ImageField(upload_to='rooms/', blank=True, null=True)
     description = models.TextField()
-
     beds = models.PositiveIntegerField()
-
-    bathroom = models.CharField(
-        max_length=20,
-        choices=BATH_TYPES
-    )
-
-    wifi = models.BooleanField(
-        default=True
-    )
-
-    price = models.DecimalField(
-        max_digits=10,
-        decimal_places=2
-    )
-
-    available = models.BooleanField(
-        default=True
-    )
-
-    created_at = models.DateTimeField(
-        auto_now_add=True
-    )
+    bathroom = models.CharField(max_length=20, choices=BATH_TYPES)
+    wifi = models.BooleanField(default=True)
+    price = models.DecimalField(max_digits=10, decimal_places=2)
+    available = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return self.room_name
@@ -95,36 +66,15 @@ class Visitor(models.Model):
         ('other', 'Other'),
     ]
 
-    visitor_name = models.CharField(
-        max_length=100
-    )
-
-    phone = models.CharField(
-        max_length=15
-    )
-
-    student = models.CharField(
-        max_length=100
-    )
-
-    room = models.CharField(
-        max_length=20
-    )
-
-    relation = models.CharField(
-        max_length=20,
-        choices=RELATIONSHIP_CHOICES
-    )
-
+    user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name='visitors')
+    visitor_name = models.CharField(max_length=100)
+    phone = models.CharField(max_length=15)
+    student = models.CharField(max_length=100)
+    room = models.CharField(max_length=30)
+    relation = models.CharField(max_length=20, choices=RELATIONSHIP_CHOICES)
     visit_date = models.DateField()
-
-    purpose = models.TextField(
-        blank=True
-    )
-
-    created_at = models.DateTimeField(
-        auto_now_add=True
-    )
+    purpose = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return f"{self.visitor_name} - {self.student}"
@@ -139,6 +89,7 @@ class Payment(models.Model):
     PAYMENT_METHODS = [
         ('esewa', 'eSewa'),
         ('khalti', 'Khalti'),
+        ('fonepay', 'Fonepay QR'),
         ('bank', 'Bank Transfer'),
         ('cash', 'Cash'),
     ]
@@ -149,70 +100,35 @@ class Payment(models.Model):
         ('failed', 'Failed'),
     ]
 
+    user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name='payments')
     fullname = models.CharField(max_length=100)
-
     studentid = models.CharField(max_length=50)
-
-    room_number = models.CharField(max_length=20)
-
-    room_type = models.CharField(max_length=50)
-
-    amount = models.DecimalField(
-        max_digits=10,
-        decimal_places=2
-    )
-
-    payment_method = models.CharField(
-        max_length=20,
-        choices=PAYMENT_METHODS
-    )
-
-    payment_status = models.CharField(
-        max_length=20,
-        choices=PAYMENT_STATUS,
-        default='pending'
-    )
-
+    room_number = models.CharField(max_length=30)
+    room_type = models.CharField(max_length=80)
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
+    payment_method = models.CharField(max_length=20, choices=PAYMENT_METHODS)
+    payment_status = models.CharField(max_length=20, choices=PAYMENT_STATUS, default='pending')
+    transaction_id = models.CharField(max_length=60, blank=True, default='')
+    billing_month = models.CharField(max_length=40, blank=True, default='Current Month')
     payment_date = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return f"{self.fullname} - Rs. {self.amount}"
+
+
 # =========================================
 # FACILITY
 # =========================================
 
 class Facility(models.Model):
 
-    name = models.CharField(
-        max_length=100
-    )
-
+    name = models.CharField(max_length=100)
     description = models.TextField()
-
-    image = models.ImageField(
-        upload_to='facilities/',
-        blank=True,
-        null=True
-    )
-
-    icon = models.CharField(
-        max_length=100,
-        default='fa-solid fa-building'
-    )
-
-    feature = models.CharField(
-        max_length=200,
-        blank=True,
-        null=True
-    )
-
-    is_active = models.BooleanField(
-        default=True
-    )
-
-    created_at = models.DateTimeField(
-        auto_now_add=True
-    )
+    image = models.ImageField(upload_to='facilities/', blank=True, null=True)
+    icon = models.CharField(max_length=100, default='fa-solid fa-building')
+    feature = models.CharField(max_length=200, blank=True, null=True)
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         ordering = ['id']
@@ -227,24 +143,11 @@ class Facility(models.Model):
 
 class AdditionalService(models.Model):
 
-    name = models.CharField(
-        max_length=100
-    )
-
+    name = models.CharField(max_length=100)
     description = models.TextField()
-
-    icon = models.CharField(
-        max_length=100,
-        default='fa-solid fa-star'
-    )
-
-    is_active = models.BooleanField(
-        default=True
-    )
-
-    created_at = models.DateTimeField(
-        auto_now_add=True
-    )
+    icon = models.CharField(max_length=100, default='fa-solid fa-star')
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         ordering = ['id']
@@ -252,7 +155,8 @@ class AdditionalService(models.Model):
     def __str__(self):
         return self.name
 
-    # =========================================
+
+# =========================================
 # COMPLAINT
 # =========================================
 
@@ -283,59 +187,26 @@ class Complaint(models.Model):
         ('rejected', 'Rejected'),
     ]
 
-    # Student Information
-    name = models.CharField(
-        max_length=100
-    )
+    user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name='complaints')
+    name = models.CharField(max_length=100)
+    room = models.CharField(max_length=30)
+    phone = models.CharField(max_length=15)
+    email = models.EmailField(blank=True, default='')
 
-    room = models.CharField(
-        max_length=20
-    )
-
-    phone = models.CharField(
-        max_length=15
-    )
-
-    email = models.EmailField()
-
-    # Complaint Information
-    category = models.CharField(
-        max_length=30,
-        choices=CATEGORY_CHOICES
-    )
-
-    priority = models.CharField(
-        max_length=20,
-        choices=PRIORITY_CHOICES,
-        default='medium'
-    )
-
-    subject = models.CharField(
-        max_length=200
-    )
-
+    category = models.CharField(max_length=30, choices=CATEGORY_CHOICES)
+    priority = models.CharField(max_length=20, choices=PRIORITY_CHOICES, default='medium')
+    subject = models.CharField(max_length=200)
     message = models.TextField()
 
-    # Management Information
-    status = models.CharField(
-        max_length=20,
-        choices=STATUS_CHOICES,
-        default='pending'
-    )
-
-    created_at = models.DateTimeField(
-        auto_now_add=True
-    )
-
-    updated_at = models.DateTimeField(
-        auto_now=True
-    )
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending')
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return f"{self.name} - {self.subject}"
 
 
-    # =========================================
+# =========================================
 # BOOKING
 # =========================================
 
@@ -355,10 +226,10 @@ class Booking(models.Model):
     ]
 
     DURATION_CHOICES = [
-        ('3', '3 Months'),
-        ('6', '6 Months'),
-        ('9', '9 Months'),
-        ('12', '12 Months'),
+        ('1 month', '1 Month'),
+        ('3 months', '3 Months'),
+        ('6 months', '6 Months'),
+        ('12 months', '12 Months'),
     ]
 
     STATUS_CHOICES = [
@@ -368,80 +239,53 @@ class Booking(models.Model):
         ('cancelled', 'Cancelled'),
     ]
 
-    # =====================================
-    # STUDENT INFORMATION
-    # =====================================
+    user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name='bookings')
+    fullname = models.CharField(max_length=100)
+    email = models.EmailField(blank=True, default='')
+    phone = models.CharField(max_length=15)
+    studentid = models.CharField(max_length=50, blank=True, default='Walk-in Visit')
 
-    fullname = models.CharField(
-        max_length=100
-    )
-
-    email = models.EmailField()
-
-    phone = models.CharField(
-        max_length=15
-    )
-
-    studentid = models.CharField(
-        max_length=50
-    )
-
-    # =====================================
-    # ROOM INFORMATION
-    # =====================================
-
-    roomtype = models.CharField(
-        max_length=30,
-        choices=ROOM_TYPES
-    )
-
-    gender = models.CharField(
-        max_length=10,
-        choices=GENDER_CHOICES
-    )
-
-    # =====================================
-    # BOOKING INFORMATION
-    # =====================================
-
+    roomtype = models.CharField(max_length=80)
+    gender = models.CharField(max_length=15, choices=GENDER_CHOICES, default='male')
     movein = models.DateField()
+    duration = models.CharField(max_length=30, default='6 months')
+    message = models.TextField(blank=True, null=True)
 
-    duration = models.CharField(
-        max_length=10,
-        choices=DURATION_CHOICES
-    )
-
-    message = models.TextField(
-        blank=True,
-        null=True
-    )
-
-    # =====================================
-    # BOOKING STATUS
-    # =====================================
-
-    status = models.CharField(
-        max_length=20,
-        choices=STATUS_CHOICES,
-        default='pending'
-    )
-
-    # =====================================
-    # DATE / TIME
-    # =====================================
-
-    created_at = models.DateTimeField(
-        auto_now_add=True
-    )
-
-    updated_at = models.DateTimeField(
-        auto_now=True
-    )
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending')
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return f"{self.fullname} - {self.roomtype}"
 
-    # =========================================
+
+# =========================================
+# NOTICE / WARDEN ANNOUNCEMENTS
+# =========================================
+
+class Notice(models.Model):
+
+    CATEGORY_CHOICES = [
+        ('general', 'General Notice'),
+        ('meal', 'Dining & Meal'),
+        ('maintenance', 'Maintenance'),
+        ('rule', 'Discipline & Gate'),
+    ]
+
+    title = models.CharField(max_length=150)
+    category = models.CharField(max_length=30, choices=CATEGORY_CHOICES, default='general')
+    message = models.TextField()
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return self.title
+
+
+# =========================================
 # CONTACT MESSAGE
 # =========================================
 
@@ -455,57 +299,17 @@ class ContactMessage(models.Model):
         ('general', 'General Inquiry'),
     ]
 
-    # =====================================
-    # CONTACT INFORMATION
-    # =====================================
-
-    name = models.CharField(
-        max_length=100
-    )
-
+    name = models.CharField(max_length=100)
     email = models.EmailField()
-
-    phone = models.CharField(
-        max_length=15,
-        blank=True,
-        null=True
-    )
-
-    # =====================================
-    # MESSAGE INFORMATION
-    # =====================================
-
-    subject = models.CharField(
-        max_length=30,
-        choices=SUBJECT_CHOICES
-    )
-
+    phone = models.CharField(max_length=15, blank=True, null=True)
+    subject = models.CharField(max_length=50, choices=SUBJECT_CHOICES)
     message = models.TextField()
-
-    # =====================================
-    # MESSAGE STATUS
-    # =====================================
-
-    is_replied = models.BooleanField(
-        default=False
-    )
-
-    # =====================================
-    # DATE / TIME
-    # =====================================
-
-    created_at = models.DateTimeField(
-        auto_now_add=True
-    )
-
-    updated_at = models.DateTimeField(
-        auto_now=True
-    )
+    is_replied = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return f"{self.name} - {self.subject}"
-
-    from django.db import models
 
 
 class signup(models.Model):
@@ -515,7 +319,6 @@ class signup(models.Model):
     email = models.EmailField(unique=True)
     phone = models.CharField(max_length=15)
     password = models.CharField(max_length=255)
-
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):

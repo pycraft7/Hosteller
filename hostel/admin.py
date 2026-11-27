@@ -9,6 +9,7 @@ from .models import (
     Complaint,
     Booking,
     ContactMessage,
+    Notice,
     signup,
 )
 
@@ -141,7 +142,6 @@ class PaymentAdmin(admin.ModelAdmin):
         'fullname',
         'studentid',
         'room_number',
-        'transaction_id',
     )
 
     list_editable = (
@@ -386,3 +386,12 @@ class SignupAdmin(admin.ModelAdmin):
 
     list_filter = ("created_at",)
     ordering = ("-created_at",)
+
+
+@admin.register(Notice)
+class NoticeAdmin(admin.ModelAdmin):
+    list_display = ('title', 'category', 'is_active', 'created_at')
+    list_filter = ('category', 'is_active', 'created_at')
+    search_fields = ('title', 'message')
+    list_editable = ('is_active',)
+    ordering = ('-created_at',)

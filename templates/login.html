@@ -1,193 +1,189 @@
 {% extends "base.html" %}
 {% load static %}
 
+{% block title %}Login - Hosteller{% endblock %}
 
- {% block main_content %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+{% endblock %}
 
-<!DOCTYPE html>
-<html lang="en">
+{% block main_content %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ================= LOGIN PAGE ================= -->
 
-    <title>Login - Hosteller</title>
+<section class="login-page">
 
-     <link rel="stylesheet" href="{% static "css/login.css" %}">
+    <!-- Left Side -->
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-</head>
+    <div class="login-image">
 
-<body>
+        <div class="overlay">
 
-    <!-- ================= LOGIN PAGE ================= -->
+            <img src="{% static 'images/logo.png' %}" alt="Hosteller Logo" class="login-logo" width="140" height="140">
 
-    <section class="login-page">
+            <h1>Welcome Back</h1>
 
-        <!-- Left Side -->
+            <p>
+                Sign in to manage your hostel room,
+                bookings, payments, and student services.
+            </p>
 
-        <div class="login-image">
+        </div>
 
-            <div class="overlay">
+    </div>
 
-                <img src="{% static "./images/logo.png" %}"
-                     alt="Hosteller Logo"
-                     class="login-logo">
 
-                <h1>Welcome Back!</h1>
+    <!-- Right Side -->
+
+    <div class="login-container">
+
+        <div class="login-box">
+
+            <div class="login-heading">
+
+                <h2>Login</h2>
 
                 <p>
-                    Login to manage your hostel room,
-                    bookings, payments and student services.
+                    Welcome back! Please login to your account.
                 </p>
 
             </div>
 
-        </div>
 
+            <!-- Login Form -->
 
-        <!-- Right Side -->
+            <form action="{% url 'login' %}" method="POST">
 
-        <div class="login-container">
+                {% csrf_token %}
+                {% if request.GET.next %}
+                <input type="hidden" name="next" value="{{ request.GET.next }}">
+                {% endif %}
 
-            <div class="login-box">
+                <!-- Email -->
 
-                <div class="login-heading">
+                <div class="input-group">
 
-                    <h2>Login</h2>
+                    <label for="email">
+                        Email Address
+                    </label>
 
-                    <p>
-                        Welcome back! Please login to your account.
-                    </p>
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <input type="email" id="email" name="email" placeholder="Enter your email" autocomplete="email"
+                            spellcheck="false" required>
+
+                    </div>
 
                 </div>
 
 
-                <!-- Login Form -->
+                <!-- Password -->
 
-                <form action="#" method="POST">
+                <div class="input-group">
 
-                    {% csrf_token %}
+                    <label for="password">
+                        Password
+                    </label>
 
-                    <!-- Email -->
+                    <div class="input-box">
 
-                    <div class="input-group">
+                        <i class="fa-solid fa-lock"></i>
 
-                        <label for="email">
-                            Email Address
-                        </label>
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
 
-                        <div class="input-box">
-
-                            <i class="fa-solid fa-envelope"></i>
-
-                            <input
-                                type="email"
-                                id="email"
-                                name="email"
-                                placeholder="Enter your email"
-                                required>
-
-                        </div>
+                        <button type="button" class="password-toggle-btn" id="togglePassword"
+                            aria-label="Toggle password visibility" aria-pressed="false">
+                            <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                        </button>
 
                     </div>
 
-
-                    <!-- Password -->
-
-                    <div class="input-group">
-
-                        <label for="password">
-                            Password
-                        </label>
-
-                        <div class="input-box">
-
-                            <i class="fa-solid fa-lock"></i>
-
-                            <input
-                                type="password"
-                                id="password"
-                                name="password"
-                                placeholder="Enter your password"
-                                required>
-
-                            <i class="fa-solid fa-eye password-eye"
-                               id="togglePassword"></i>
-
-                        </div>
-
-                    </div>
+                </div>
 
 
-                    <!-- Remember / Forgot -->
+                <!-- Remember / Forgot -->
 
-                    <div class="login-options">
+                <div class="login-options">
 
-                        <label class="remember">
+                    <label class="remember">
 
-                            <input type="checkbox">
+                        <input type="checkbox" name="remember" value="1" checked>
 
-                            <span>Remember me</span>
+                        <span>Remember me</span>
 
-                        </label>
+                    </label>
 
-                        <a href="#">
-                            Forgot Password?
-                        </a>
-
-                    </div>
-
-
-                    <!-- Login Button -->
-
-                    <button type="submit" class="login-btn">
-
-                        Login
-
-                        <i class="fa-solid fa-arrow-right"></i>
-
-                    </button>
-
-                </form>
-
-
-                <!-- Register -->
-
-               <div class="register-text">
-    <p>
-        Don't have an account?
-        <a href="{% url "signup" %}">
-            Create Account
-        </a>
-    </p>
-</div>
-                <!-- Back Home -->
-
-                <div class="back-home">
-
-                    <a href="{% url "home_page" %}">
-
-                        <i class="fa-solid fa-arrow-left"></i>
-
-                        Back to Home
-
+                    <a href="{% url 'contact' %}?subject=general"
+                        title="Contact the warden desk for account assistance">
+                        Forgot Password?
                     </a>
 
                 </div>
+
+
+                <!-- Login Button -->
+
+                <button type="submit" class="login-btn">
+
+                    Login
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </form>
+
+
+            <!-- Register -->
+
+            <div class="register-text">
+                <p>
+                    Don't have an account?
+                    <a href="{% url 'signup' %}">
+                        Create Account
+                    </a>
+                </p>
+            </div>
+            <!-- Back Home -->
+
+            <div class="back-home">
+
+                <a href="{% url 'home_page' %}">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Back to Home
+
+                </a>
 
             </div>
 
         </div>
 
-    </section>
+    </div>
 
+</section>
+{% endblock %}
 
-   
-
-</body>
-
-</html>
- {% endblock %}
+{% block extra_js %}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const toggleBtn = document.getElementById("togglePassword");
+        const pwdInput = document.getElementById("password");
+        if (toggleBtn && pwdInput) {
+            toggleBtn.addEventListener("click", function () {
+                const isPwd = pwdInput.type === "password";
+                pwdInput.type = isPwd ? "text" : "password";
+                toggleBtn.setAttribute("aria-pressed", String(isPwd));
+                const icon = toggleBtn.querySelector("i");
+                if (icon) {
+                    icon.classList.toggle("fa-eye", !isPwd);
+                    icon.classList.toggle("fa-eye-slash", isPwd);
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}

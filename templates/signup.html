@@ -1,10 +1,13 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block main_content %}
+{% block title %}Create Account - Hosteller{% endblock %}
 
+{% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/signup.css' %}">
+{% endblock %}
 
+{% block main_content %}
 <div class="signup-page">
 
     <!-- LEFT IMAGE SECTION -->
@@ -12,9 +15,7 @@
 
         <div class="overlay">
 
-            <img src="{% static 'images/logo.png' %}"
-                 alt="Hosteller Logo"
-                 class="signup-logo">
+            <img src="{% static 'images/logo.png' %}" alt="Hosteller Logo" class="signup-logo" width="140" height="140">
 
             <h1>Welcome to Hosteller</h1>
 
@@ -44,7 +45,7 @@
 
 
             <!-- SIGNUP FORM -->
-            <form method="POST" action="">
+            <form method="POST" action="{% url 'signup' %}">
 
                 {% csrf_token %}
 
@@ -59,13 +60,7 @@
 
                         <i class="fas fa-user"></i>
 
-                        <input
-                            type="text"
-                            id="fullname"
-                            name="fullname"
-                            placeholder="Enter your full name"
-                            required
-                        >
+                        <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
 
                     </div>
 
@@ -83,13 +78,7 @@
 
                         <i class="fas fa-user-circle"></i>
 
-                        <input
-                            type="text"
-                            id="username"
-                            name="username"
-                            placeholder="Enter your username"
-                            required
-                        >
+                        <input type="text" id="username" name="username" placeholder="Enter your username" required>
 
                     </div>
 
@@ -107,13 +96,8 @@
 
                         <i class="fas fa-envelope"></i>
 
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            placeholder="Enter your email"
-                            required
-                        >
+                        <input type="email" id="email" name="email" placeholder="Enter your email" autocomplete="email"
+                            spellcheck="false" required>
 
                     </div>
 
@@ -131,13 +115,8 @@
 
                         <i class="fas fa-phone"></i>
 
-                        <input
-                            type="tel"
-                            id="phone"
-                            name="phone"
-                            placeholder="Enter your phone number"
-                            required
-                        >
+                        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number"
+                            autocomplete="tel" required>
 
                     </div>
 
@@ -155,17 +134,12 @@
 
                         <i class="fas fa-lock"></i>
 
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            placeholder="Enter your password"
-                            required
-                        >
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
 
-                        <i class="fas fa-eye password-eye"
-                           onclick="togglePassword('password', this)">
-                        </i>
+                        <button type="button" class="password-toggle-btn" aria-label="Toggle password visibility"
+                            aria-pressed="false" onclick="togglePassword('password', this)">
+                            <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                        </button>
 
                     </div>
 
@@ -183,17 +157,14 @@
 
                         <i class="fas fa-lock"></i>
 
-                        <input
-                            type="password"
-                            id="confirm_password"
-                            name="confirm_password"
-                            placeholder="Confirm your password"
-                            required
-                        >
+                        <input type="password" id="confirm_password" name="confirm_password"
+                            placeholder="Confirm your password" required>
 
-                        <i class="fas fa-eye password-eye"
-                           onclick="togglePassword('confirm_password', this)">
-                        </i>
+                        <button type="button" class="password-toggle-btn"
+                            aria-label="Toggle confirm password visibility" aria-pressed="false"
+                            onclick="togglePassword('confirm_password', this)">
+                            <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                        </button>
 
                     </div>
 
@@ -203,16 +174,11 @@
                 <!-- TERMS -->
                 <div class="terms">
 
-                    <input
-                        type="checkbox"
-                        id="terms"
-                        name="terms"
-                        required
-                    >
+                    <input type="checkbox" id="terms" name="terms" required>
 
                     <label for="terms">
                         I agree to the
-                        <a href="#">Terms and Conditions</a>
+                        <a href="{% url 'home_page' %}#faqSection">Hostel Rules &amp; Terms</a>
                     </label>
 
                 </div>
@@ -267,29 +233,18 @@
 <!-- PASSWORD TOGGLE -->
 <script>
 
-function togglePassword(id, icon) {
-
-    const input = document.getElementById(id);
-
-    if (input.type === "password") {
-
-        input.type = "text";
-
-        icon.classList.remove("fa-eye");
-
-        icon.classList.add("fa-eye-slash");
-
-    } else {
-
-        input.type = "password";
-
-        icon.classList.remove("fa-eye-slash");
-
-        icon.classList.add("fa-eye");
-
+    function togglePassword(id, btn) {
+        const input = document.getElementById(id);
+        if (!input) return;
+        const isPwd = input.type === "password";
+        input.type = isPwd ? "text" : "password";
+        btn.setAttribute("aria-pressed", String(isPwd));
+        const icon = btn.querySelector("i");
+        if (icon) {
+            icon.classList.toggle("fa-eye", !isPwd);
+            icon.classList.toggle("fa-eye-slash", isPwd);
+        }
     }
-
-}
 
 </script>
 

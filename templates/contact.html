@@ -1,500 +1,231 @@
 {% extends "base.html" %}
 {% load static %}
 
+{% block title %}Contact & Campus Visits — Hosteller Buddhanagar{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/contact.css' %}">
+{% endblock %}
+
 {% block main_content %}
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Hosteller | Contact Us</title>
-
-    <link rel="stylesheet" href="{% static 'css/contact.css' %}">
-
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-</head>
-
 
 <!-- =========================================
      CONTACT HERO
 ========================================= -->
-
 <section class="contact-hero">
-
     <div class="contact-hero-content">
-
-        <h1>Contact Us</h1>
-
-        <p>
-            Have questions about our hostel?
-            We are here to help you.
-        </p>
-
+        <h1>Contact &amp; Campus Visits</h1>
+        <p>Questions on vacancies, meal plans, or guided tours? Reach out directly.</p>
     </div>
-
 </section>
 
+<!-- =========================================
+     WARDEN & RECEPTION DIRECT CONTACT CARDS
+========================================= -->
+<section class="warden-cards-section">
+    <div class="container">
+        <div class="warden-cards-grid">
+            <!-- Girls Wing -->
+            <div class="warden-card">
+                <div class="warden-avatar"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></div>
+                <div class="warden-meta">
+                    <h3>Girls Wing Warden</h3>
+                    <p>Security, biometric check-in, and girls wing coordination.</p>
+                    <div class="warden-action">
+                        <a href="tel:+9779800000001" class="warden-link"><i class="fa-solid fa-phone"
+                                aria-hidden="true"></i> +977 9800000001</a>
+                        <span class="warden-hours">24/7 On-Premise</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Boys Wing -->
+            <div class="warden-card">
+                <div class="warden-avatar"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
+                <div class="warden-meta">
+                    <h3>Boys Wing Warden</h3>
+                    <p>Study hours, maintenance, and boys wing supervision.</p>
+                    <div class="warden-action">
+                        <a href="tel:+9779800000002" class="warden-link"><i class="fa-solid fa-phone"
+                                aria-hidden="true"></i> +977 9800000002</a>
+                        <span class="warden-hours">24/7 On-Premise</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admissions & Tours -->
+            <div class="warden-card">
+                <div class="warden-avatar"><i class="fa-solid fa-door-open" aria-hidden="true"></i></div>
+                <div class="warden-meta">
+                    <h3>Admissions &amp; Reception</h3>
+                    <p>Room walkthroughs, lunch tastings, and check-in.</p>
+                    <div class="warden-action">
+                        <a href="https://wa.me/9779800000000?text=Namaste!%20I%20would%20like%20to%20visit%20Hosteller."
+                            target="_blank" rel="noopener" class="warden-link"><i class="fa-brands fa-whatsapp"
+                                aria-hidden="true"></i> Chat on WhatsApp</a>
+                        <span class="warden-hours">07:00 AM – 08:30 PM</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
 <!-- =========================================
-     CONTACT SECTION
+     SPLIT INQUIRY FORM & LOCATION
 ========================================= -->
-
 <section class="contact-section">
+    <div class="container contact-split">
 
-    <div class="section-heading">
-
-        <span>GET IN TOUCH</span>
-
-        <h2>We'd Love To Hear From You</h2>
-
-        <p>
-            Whether you have a question about rooms,
-            facilities, bookings or payments, feel free
-            to contact our team.
-        </p>
-
-    </div>
-
-
-    <div class="contact-container">
-
-
-        <!-- =================================
-             CONTACT INFORMATION
-        ================================== -->
-
-        <div class="contact-info">
-
-            <h3>Contact Information</h3>
-
-            <p class="info-text">
-                Reach out to us through any of the
-                following methods. Our support team
-                is available to assist you.
-            </p>
-
-
-            <!-- Phone -->
-
-            <div class="contact-item">
-
-                <div class="contact-icon">
-                    <i class="fa-solid fa-phone"></i>
-                </div>
-
-                <div>
-                    <h4>Phone</h4>
-                    <p>+977 976407088</p>
-                </div>
-
+        <!-- LEFT: INQUIRY FORM -->
+        <div class="contact-form-box">
+            <div class="form-header">
+                <h2>Send a Direct Message</h2>
+                <p>Our admissions desk replies within 2 business hours.</p>
             </div>
 
-
-            <!-- Email -->
-
-            <div class="contact-item">
-
-                <div class="contact-icon">
-                    <i class="fa-solid fa-envelope"></i>
-                </div>
-
-                <div>
-                    <h4>Email</h4>
-                    <p>info@hosteller.com</p>
-                </div>
-
-            </div>
-
-
-            <!-- Location -->
-
-            <div class="contact-item">
-
-                <div class="contact-icon">
-                    <i class="fa-solid fa-location-dot"></i>
-                </div>
-
-                <div>
-                    <h4>Location</h4>
-                    <p>Kathmandu, Nepal</p>
-                </div>
-
-            </div>
-
-
-            <!-- Working Hours -->
-
-            <div class="contact-item">
-
-                <div class="contact-icon">
-                    <i class="fa-regular fa-clock"></i>
-                </div>
-
-                <div>
-                    <h4>Working Hours</h4>
-                    <p>Monday - Sunday</p>
-                    <small>24/7 Support</small>
-                </div>
-
-            </div>
-
-
-            <!-- Social Media -->
-
-            <div class="contact-social">
-
-                <h4>Follow Us</h4>
-
-                <div class="social-icons">
-
-                    <a href="#" aria-label="Facebook">
-                        <i class="fa-brands fa-facebook-f"></i>
-                    </a>
-
-                    <a href="#" aria-label="Instagram">
-                        <i class="fa-brands fa-instagram"></i>
-                    </a>
-
-                    <a href="#" aria-label="Twitter">
-                        <i class="fa-brands fa-twitter"></i>
-                    </a>
-
-                    <a href="#" aria-label="LinkedIn">
-                        <i class="fa-brands fa-linkedin-in"></i>
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- =================================
-             CONTACT FORM
-        ================================== -->
-
-        <div class="contact-form">
-
-            <h3>Send Us A Message</h3>
-
-            <p>
-                Fill out the form below and we will
-                get back to you as soon as possible.
-            </p>
-
-
-            <form action="{% url 'contact' %}" method="POST">
-
+            <form action="{% url 'contact' %}" method="POST" class="main-contact-form">
                 {% csrf_token %}
 
-
-                <!-- Name + Email -->
-
-                <div class="form-row">
-
-                    <div class="form-group">
-
-                        <label for="name">
-                            Full Name
-                        </label>
-
-                        <input
-                            type="text"
-                            id="name"
-                            name="name"
-                            placeholder="Enter your name"
-                            maxlength="100"
-                            required
-                        >
-
+                <div class="form-row-two">
+                    <div class="form-field">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="e.g. Suman Shrestha" maxlength="100"
+                            required>
                     </div>
 
+                    <div class="form-field">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="student@example.com"
+                            autocomplete="email" spellcheck="false" required>
+                    </div>
+                </div>
 
-                    <div class="form-group">
-
-                        <label for="email">
-                            Email Address
-                        </label>
-
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            placeholder="Enter your email"
-                            required
-                        >
-
+                <div class="form-row-two">
+                    <div class="form-field">
+                        <label for="phone">Phone / WhatsApp</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+977 98XXXXXXXX" maxlength="15"
+                            autocomplete="tel" required>
                     </div>
 
+                    <div class="form-field">
+                        <label for="subject">Inquiry Subject</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Select subject</option>
+                            <option value="room">Room Availability &amp; Booking</option>
+                            <option value="visit">Schedule Campus Walkthrough</option>
+                            <option value="payment">Fee &amp; Payment Verification</option>
+                            <option value="facilities">Meal Routine &amp; Amenities</option>
+                            <option value="complaint">Resident Maintenance Request</option>
+                            <option value="general">General Question</option>
+                        </select>
+                    </div>
                 </div>
 
-
-                <!-- Phone -->
-
-                <div class="form-group">
-
-                    <label for="phone">
-                        Phone Number
-                    </label>
-
-                    <input
-                        type="tel"
-                        id="phone"
-                        name="phone"
-                        placeholder="Enter your phone number"
-                        maxlength="15"
-                    >
-
+                <div class="form-field">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" name="message" rows="5"
+                        placeholder="Tell us which room type you need, your college, or visit date&hellip;"
+                        required></textarea>
                 </div>
 
-
-                <!-- Subject -->
-
-                <div class="form-group">
-
-                    <label for="subject">
-                        Subject
-                    </label>
-
-                    <select
-                        id="subject"
-                        name="subject"
-                        required
-                    >
-
-                        <option value="">
-                            Select a subject
-                        </option>
-
-                        <option value="room">
-                            Room Booking
-                        </option>
-
-                        <option value="payment">
-                            Payment
-                        </option>
-
-                        <option value="facilities">
-                            Facilities
-                        </option>
-
-                        <option value="complaint">
-                            Complaint
-                        </option>
-
-                        <option value="general">
-                            General Inquiry
-                        </option>
-
-                    </select>
-
-                </div>
-
-
-                <!-- Message -->
-
-                <div class="form-group">
-
-                    <label for="message">
-                        Message
-                    </label>
-
-                    <textarea
-                        id="message"
-                        name="message"
-                        rows="6"
-                        placeholder="Write your message here..."
-                        required
-                    ></textarea>
-
-                </div>
-
-
-                <!-- Submit -->
-
-                <button
-                    type="submit"
-                    class="send-btn"
-                >
-
-                    Send Message
-
+                <button type="submit" class="submit-contact-btn">
+                    <span>Send Message</span>
                     <i class="fa-solid fa-paper-plane"></i>
-
                 </button>
-
             </form>
+        </div>
 
+        <!-- RIGHT: LOCATION & WALKING GUIDE -->
+        <div class="contact-sidebar">
+            <div class="location-card-box">
+                <h3>Campus Location</h3>
+                <p class="campus-address">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Shanti Marga, Buddhanagar, Ward 10, Kathmandu (Behind Apex College)</span>
+                </p>
+
+                <!-- Embedded Google Map -->
+                <div class="contact-map-frame">
+                    <iframe title="Hosteller Buddhanagar Google Map"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.812234023773!2d85.333835!3d27.692187!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb1997d7409447%3A0xc3cf8e307ba89ea8!2sBuddhanagar%2C%20Kathmandu!5e0!3m2!1sen!2snp!4v1700000000000"
+                        class="map-embed-iframe" width="100%" height="220" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+
+                <!-- Walking Distances -->
+                <div class="transit-list">
+                    <h4>Walking Times from Campus</h4>
+                    <div class="transit-item">
+                        <span>Apex College</span>
+                        <strong>4 mins (350m)</strong>
+                    </div>
+                    <div class="transit-item">
+                        <span>New Baneshwor Chowk</span>
+                        <strong>5 mins (400m)</strong>
+                    </div>
+                    <div class="transit-item">
+                        <span>Kathmandu Model College (KMC)</span>
+                        <strong>7 mins (600m)</strong>
+                    </div>
+                    <div class="transit-item">
+                        <span>Everest Hospital</span>
+                        <strong>6 mins (500m)</strong>
+                    </div>
+                </div>
+
+                <a href="https://maps.google.com/?q=Buddhanagar+New+Baneshwor+Kathmandu" target="_blank" rel="noopener"
+                    class="directions-btn-full">
+                    <span>Open in Google Maps</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
         </div>
 
     </div>
-
 </section>
-
 
 <!-- =========================================
-     QUICK HELP
+     QUICK RESIDENT PORTALS
 ========================================= -->
+<section class="quick-portals-section">
+    <div class="container">
+        <div class="section-heading">
+            <h2>Direct Service Shortcuts</h2>
+            <p>Access our online resident workflows with zero wait time.</p>
+        </div>
 
-<section class="quick-help">
+        <div class="portals-grid">
+            <a href="{% url 'room' %}" class="portal-card">
+                <div class="portal-icon"><i class="fa-solid fa-bed"></i></div>
+                <h3>Rooms &amp; Rates</h3>
+                <p>Browse available single, 2-seater, and 4-seater accommodations.</p>
+                <span class="portal-link">View Room Catalog &rarr;</span>
+            </a>
 
-    <div class="section-heading">
+            <a href="{% url 'facilities' %}" class="portal-card">
+                <div class="portal-icon"><i class="fa-solid fa-utensils"></i></div>
+                <h3>Meal &amp; Facilities</h3>
+                <p>Explore our 4-meal routine, Wi-Fi infrastructure, and study hall.</p>
+                <span class="portal-link">View Facilities &rarr;</span>
+            </a>
 
-        <span>QUICK SUPPORT</span>
+            <a href="{% url 'payment' %}" class="portal-card">
+                <div class="portal-icon"><i class="fa-solid fa-wallet"></i></div>
+                <h3>Online Payment</h3>
+                <p>Pay monthly dues securely via eSewa, Khalti, or Fonepay QR.</p>
+                <span class="portal-link">Pay Monthly Dues &rarr;</span>
+            </a>
 
-        <h2>How Can We Help?</h2>
-
+            <a href="{% url 'complaint' %}" class="portal-card">
+                <div class="portal-icon"><i class="fa-solid fa-wrench"></i></div>
+                <h3>Maintenance Ticket</h3>
+                <p>Submit electrical, plumbing, Wi-Fi, or room repair requests.</p>
+                <span class="portal-link">Submit a Ticket &rarr;</span>
+            </a>
+        </div>
     </div>
-
-
-    <div class="help-container">
-
-
-        <!-- Room Booking -->
-
-        <div class="help-box">
-
-            <div class="help-icon">
-                <i class="fa-solid fa-bed"></i>
-            </div>
-
-            <h3>Room Booking</h3>
-
-            <p>
-                Need help choosing or booking a
-                hostel room?
-            </p>
-
-            <!-- CORRECT DJANGO URL -->
-
-            <a href="{% url 'room' %}">
-                View Rooms
-                <i class="fa-solid fa-arrow-right"></i>
-            </a>
-
-        </div>
-
-
-        <!-- Facilities -->
-
-        <div class="help-box">
-
-            <div class="help-icon">
-                <i class="fa-solid fa-building"></i>
-            </div>
-
-            <h3>Our Facilities</h3>
-
-            <p>
-                Learn more about the facilities
-                available at Hosteller.
-            </p>
-
-            <!-- CORRECT DJANGO URL -->
-
-            <a href="{% url 'facilities' %}">
-                View Facilities
-                <i class="fa-solid fa-arrow-right"></i>
-            </a>
-
-        </div>
-
-
-        <!-- Login -->
-
-        <div class="help-box">
-
-            <div class="help-icon">
-                <i class="fa-solid fa-user"></i>
-            </div>
-
-            <h3>Student Login</h3>
-
-            <p>
-                Already registered? Access your
-                student account.
-            </p>
-
-            <!-- CORRECT DJANGO URL -->
-
-            <a href="{% url 'login' %}">
-                Login Now
-                <i class="fa-solid fa-arrow-right"></i>
-            </a>
-
-        </div>
-
-    </div>
-
 </section>
-
-
-<!-- =========================================
-     LOCATION
-========================================= -->
-
-<section class="location-section">
-
-    <div class="location-content">
-
-        <span>FIND US</span>
-
-        <h2>Our Location</h2>
-
-        <p>
-            Visit Hosteller in Kathmandu, Nepal.
-            Our hostel is conveniently located near
-            major educational institutions and
-            transportation facilities.
-        </p>
-
-
-        <div class="location-details">
-
-            <p>
-                <i class="fa-solid fa-location-dot"></i>
-                Kathmandu, Nepal
-            </p>
-
-            <p>
-                <i class="fa-solid fa-phone"></i>
-                +977 976407088
-            </p>
-
-            <p>
-                <i class="fa-solid fa-envelope"></i>
-                info@hosteller.com
-            </p>
-
-        </div>
-
-    </div>
-
-
-    <div class="map-box">
-
-        <div class="map-placeholder">
-
-            <i class="fa-solid fa-map-location-dot"></i>
-
-            <h3>Hosteller</h3>
-
-            <p>
-                Kathmandu, Nepal
-            </p>
-
-            <a href="#">
-                Get Directions
-                <i class="fa-solid fa-arrow-right"></i>
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
-
 
 {% endblock %}

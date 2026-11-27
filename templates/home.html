@@ -1,143 +1,1101 @@
 {% extends "base.html" %}
 {% load static %}
 
+{% block title %}Hosteller — Clean rooms, daily meals, and a quiet place to study in Kathmandu{% endblock %}
+
 {% block main_content %}
 
-<!-- Home Section -->
-<section id="home">
-    <div class="banner-image">
+<!-- =================================================
+     SECTION 2: DYNAMIC EDITORIAL HERO
+     ================================================= -->
+<section class="hero" id="heroSection" aria-labelledby="hero-title">
 
-        {% if home.background_image %}
-            <img src="{{ home.background_image.url }}" alt="{{ home.title }}">
-        {% endif %}
+    <!-- Background Crossfade Slides -->
+    <div class="hero-media" id="heroMedia" aria-hidden="true">
+        <div class="hero-slide is-active" data-index="0">
+            <img src="{% static 'images/background.jpg' %}" alt="Single Private Room" width="1600" height="900"
+                loading="eager" decoding="async" />
+        </div>
+        <div class="hero-slide" data-index="1">
+            <img src="{% static 'images/double sitter room.jpg' %}" alt="2-Seater Sharing" width="1600" height="900"
+                loading="lazy" decoding="async" />
+        </div>
+        <div class="hero-slide" data-index="2">
+            <img src="{% static 'images/six sitter.jpg' %}" alt="4-Seater Dorm" width="1600" height="900" loading="lazy"
+                decoding="async" />
+        </div>
+        <div class="hero-slide" data-index="3">
+            <img src="{% static 'images/library.jpg' %}" alt="Study Hall and Facilities" width="1600" height="900"
+                loading="lazy" decoding="async" />
+        </div>
 
-        <h1>{{ home.title }}</h1>
+        <div class="hero-scrim"></div>
+    </div>
 
-        <p>{{ home.description }}</p>
+    <!-- Overlaid Minimalist Content -->
+    <div class="container hero-inner">
+        <div class="hero-top-row">
+            <div class="hero-copy">
+                <p class="hero-location">
+                    <span>Buddhanagar, Kathmandu</span>
+                    <span class="loc-sep" aria-hidden="true">&bull;</span>
+                    <span id="heroAvailability">2 rooms available</span>
+                </p>
 
-        <div class="hero-btn">
-            <a href="{% url 'room' %}" class="card-btn">
-                Explore Rooms
-                <i class="fa-solid fa-arrow-right-long"></i>
-            </a>
+                <h1 id="hero-title" class="hero-title">
+                    Clean rooms, daily meals, and a quiet place to study.
+                </h1>
+
+                <p class="hero-lead" id="heroLead">
+                    Single Private Room at Rs. 14,500/month — attached bath, study desk, 4 daily meals &amp;
+                    fiber Wi-Fi included.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="{% url 'book_room' %}" class="hero-btn-primary" id="heroBookBtn"
+                        data-selected-room="single">
+                        Book a Visit
+                    </a>
+                    <a href="{% url 'room' %}" class="hero-btn-ghost">
+                        <span>See All Monthly Rates</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14" />
+                            <path d="m12 5 7 7-7 7" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Minimal Slide Counter & Controls -->
+            <div class="hero-controls" aria-label="Space slideshow controls">
+                <span class="slide-counter" id="slideCounter">01 / 04</span>
+                <div class="control-btns">
+                    <button type="button" class="ctrl-btn" id="heroPrev" aria-label="Previous space">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 12H5" />
+                            <path d="m12 19-7-7 7-7" />
+                        </svg>
+                    </button>
+                    <button type="button" class="ctrl-btn" id="heroNext" aria-label="Next space">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14" />
+                            <path d="m12 5 7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Interactive Architectural Strip -->
+        <div class="hero-tabs" role="tablist" aria-label="Preview hostel spaces">
+            <button type="button" class="hero-tab is-active" role="tab" aria-selected="true" data-index="0"
+                data-room="single" data-availability="2 rooms available"
+                data-lead="Single Private Room at Rs. 14,500/month — attached bath, study desk, 4 daily meals & fiber Wi-Fi included.">
+                <span class="tab-progress" aria-hidden="true"></span>
+                <span class="tab-label">01 &bull; Single Private</span>
+                <strong class="tab-value">Rs. 14,500 / mo</strong>
+            </button>
+
+            <button type="button" class="hero-tab" role="tab" aria-selected="false" data-index="1"
+                data-room="two-seater" data-availability="3 beds available"
+                data-lead="2-Seater Sharing at Rs. 10,500/month — twin beds, sunlit balcony, personal locker & 4 hygienic meals daily.">
+                <span class="tab-progress" aria-hidden="true"></span>
+                <span class="tab-label">02 &bull; 2-Seater Sharing</span>
+                <strong class="tab-value">Rs. 10,500 / mo</strong>
+            </button>
+
+            <button type="button" class="hero-tab" role="tab" aria-selected="false" data-index="2"
+                data-room="four-seater" data-availability="4 beds available"
+                data-lead="4-Seater Dorm at Rs. 8,000/month — budget-friendly beds, individual wardrobe, 24/7 power backup & Wi-Fi.">
+                <span class="tab-progress" aria-hidden="true"></span>
+                <span class="tab-label">03 &bull; 4-Seater Dorm</span>
+                <strong class="tab-value">Rs. 8,000 / mo</strong>
+            </button>
+
+            <button type="button" class="hero-tab" role="tab" aria-selected="false" data-index="3" data-room="visit"
+                data-availability="KMC Registered & CCTV"
+                data-lead="Quiet study hall, RO drinking water, hygienic 4-time Nepali meals & 24/7 resident warden supervision.">
+                <span class="tab-progress" aria-hidden="true"></span>
+                <span class="tab-label">04 &bull; Study &amp; Dining</span>
+                <strong class="tab-value">All Utilities Included</strong>
+            </button>
+        </div>
+    </div>
+
+</section>
+
+<!-- =================================================
+     ZONE 1 PROOF: TRUST STRIP
+     ================================================= -->
+<section class="trust-strip" aria-label="Hostel Trust &amp; Credentials">
+    <div class="container trust-inner">
+        <div class="trust-badge">
+            <i class="fa-solid fa-stamp" aria-hidden="true"></i>
+            <div>
+                <strong>KMC Registered</strong>
+                <span>Reg #2080-H-042 (W-10)</span>
+            </div>
+        </div>
+        <div class="trust-badge">
+            <i class="fa-solid fa-star" aria-hidden="true"></i>
+            <div>
+                <strong>4.8 / 5.0 Rating</strong>
+                <span>142+ Verified Reviews</span>
+            </div>
+        </div>
+        <div class="trust-badge">
+            <i class="fa-solid fa-handshake" aria-hidden="true"></i>
+            <div>
+                <strong>Zero Brokerage</strong>
+                <span>Direct Owner Pricing</span>
+            </div>
+        </div>
+        <div class="trust-badge">
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            <div>
+                <strong>24/7 Security &amp; Wardens</strong>
+                <span>Separate Boys &amp; Girls Care</span>
+            </div>
+        </div>
+        <div class="trust-badge">
+            <i class="fa-solid fa-users" aria-hidden="true"></i>
+            <div>
+                <strong>450+ Past Residents</strong>
+                <span>Trusted Study Hub</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =================================================
+     SECTION 3: ROOMS & RATES (Ultra-Minimalist)
+     ================================================= -->
+<section class="rooms-section" id="pricing" aria-labelledby="rooms-heading">
+    <div class="container">
+
+        <!-- Header + Filters -->
+        <div class="rooms-head">
+            <div>
+                <h2 id="rooms-heading" class="rooms-title">Rooms &amp; Rates</h2>
+                <p class="rooms-sub">4 daily meals, Wi-Fi &amp; backup power included in all packages.</p>
+            </div>
+
+            <div class="room-filters" role="group" aria-label="Filter rooms">
+                <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="filter-pill" data-filter="private" aria-pressed="false">Private</button>
+                <button type="button" class="filter-pill" data-filter="sharing" aria-pressed="false">Sharing</button>
+            </div>
+        </div>
+
+        <!-- 3 Compact Boxes in 1 Row -->
+        <div class="rooms-grid">
+
+            <!-- 1. Single Private -->
+            <article class="room-card" id="rooms-single" data-category="private">
+                <button type="button" class="room-img-btn" data-modal-room="single"
+                    aria-label="Open Single Private details">
+                    <img src="{% static 'images/single sitter room.jpg' %}" alt="Single Private room" width="480"
+                        height="300" loading="lazy" decoding="async" />
+                </button>
+
+                <div class="room-body">
+                    <div class="room-top">
+                        <h3>Single Private</h3>
+                        <span class="room-price">Rs. 14,500 <small>/mo</small></span>
+                    </div>
+
+                    <p class="room-meta">Attached bath &middot; Study desk &middot; Wardrobe</p>
+
+                    <div class="room-foot">
+                        <span class="room-avail">2 open</span>
+                        <div class="room-actions">
+                            <button type="button" class="detail-btn" data-modal-room="single">Details</button>
+                            <a href="{% url 'book_room' %}" class="book-btn" data-room="Single Private">Book</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 2. 2-Seater Sharing -->
+            <article class="room-card" id="rooms-two" data-category="sharing">
+                <button type="button" class="room-img-btn" data-modal-room="two"
+                    aria-label="Open 2-Seater Sharing details">
+                    <img src="{% static 'images/double sitter room.jpg' %}" alt="2-Seater Sharing room" width="480"
+                        height="300" loading="lazy" decoding="async" />
+                </button>
+
+                <div class="room-body">
+                    <div class="room-top">
+                        <h3>2-Seater Sharing</h3>
+                        <span class="room-price">Rs. 10,500 <small>/mo</small></span>
+                    </div>
+
+                    <p class="room-meta">Twin beds &middot; Balcony &middot; Lockers</p>
+
+                    <div class="room-foot">
+                        <span class="room-avail">3 open</span>
+                        <div class="room-actions">
+                            <button type="button" class="detail-btn" data-modal-room="two">Details</button>
+                            <a href="{% url 'book_room' %}" class="book-btn" data-room="2-Seater Sharing">Book</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 3. 4-Seater Dorm -->
+            <article class="room-card" id="rooms-four" data-category="sharing">
+                <button type="button" class="room-img-btn" data-modal-room="four"
+                    aria-label="Open 4-Seater Dorm details">
+                    <img src="{% static 'images/Foursitter.jpg' %}" alt="4-Seater Dorm room" width="480" height="300"
+                        loading="lazy" decoding="async" />
+                </button>
+
+                <div class="room-body">
+                    <div class="room-top">
+                        <h3>4-Seater Dorm</h3>
+                        <span class="room-price">Rs. 8,000 <small>/mo</small></span>
+                    </div>
+
+                    <p class="room-meta">4 beds &middot; Steel lockers &middot; Study hall</p>
+
+                    <div class="room-foot">
+                        <span class="room-avail">4 open</span>
+                        <div class="room-actions">
+                            <button type="button" class="detail-btn" data-modal-room="four">Details</button>
+                            <a href="{% url 'book_room' %}" class="book-btn" data-room="4-Seater Dorm">Book</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- 3-Column Fee Strip -->
+        <div class="fee-strip">
+            <div class="fee-item">
+                <span>Admission (One-Time)</span>
+                <strong>Rs. 2,500</strong>
+                <p>ID card &amp; starter bedding kit.</p>
+            </div>
+
+            <div class="fee-item">
+                <span>Refundable Deposit</span>
+                <strong>Rs. 3,000</strong>
+                <p>Returned with 15 days written notice.</p>
+            </div>
+
+            <div class="fee-item">
+                <span>Utilities &amp; Laundry</span>
+                <strong>Rs. 0 Extra</strong>
+                <p>Fully covered in your monthly package.</p>
+            </div>
         </div>
 
     </div>
 </section>
 
-<!-- Card section -->
-<div class="card">
+<!-- =================================================
+     CENTERED BLURRED ROOM POPUP MODAL
+     ================================================= -->
+<div class="modal-overlay" id="roomModalOverlay" hidden>
+    <div class="room-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">
+            &times;
+        </button>
 
-    <li>
-        <a href="{% url 'book_room' %}">🏠 Room Booking</a>
-        <p>
-            Book your preferred hostel room quickly based on your
-            requirements and availability.
-        </p>
-        <a href="{% url 'book_room' %}">
-            <button>Book Now <i class="fa-solid fa-arrow-right-long"></i></button>
-        </a>
-    </li>
+        <div class="modal-grid">
+            <!-- Left: Photo & Gallery Thumbs -->
+            <div class="modal-gallery">
+                <div class="modal-main-img">
+                    <img id="modalMainImg" src="" alt="Room detail" width="480" height="320" />
+                </div>
+                <div class="modal-thumbs" id="modalThumbs"></div>
+            </div>
 
-    <li>
-        <a href="{% url 'payment' %}">💳 Online Payment</a>
-        <p>
-            Pay hostel fees securely through online payment methods
-            anytime and anywhere.
-        </p>
-        <a href="{% url 'payment' %}">
-            <button>Pay Now <i class="fa-solid fa-arrow-right-long"></i></button>
-        </a>
-    </li>
+            <!-- Right: Details & Pricing Math -->
+            <div class="modal-info">
+                <span class="modal-avail" id="modalAvail">2 open</span>
 
-    <li>
-        <a href="{% url 'complaint' %}">📝 Complaint Portal</a>
-        <p>
-            Submit maintenance requests or complaints and track their
-            status in real time.
-        </p>
-        <a href="{% url 'complaint' %}">
-            <button>Report Issue <i class="fa-solid fa-arrow-right-long"></i></button>
-        </a>
-    </li>
+                <div class="modal-head">
+                    <h3 id="modalTitle">Single Private</h3>
+                    <strong class="modal-rate" id="modalRate">Rs. 14,500 / mo</strong>
+                </div>
 
-    <li>
-        <a href="{% url 'visitor' %}">👥 Visitor Management</a>
-        <p>
-            Register visitors in advance and keep a clear record of
-            everyone who enters the hostel.
-        </p>
-        <a href="{% url 'visitor' %}">
-            <button>Details <i class="fa-solid fa-arrow-right-long"></i></button>
-        </a>
-    </li>
+                <ul class="modal-specs" id="modalSpecs"></ul>
 
-</div>
+                <div class="modal-math">
+                    <div><span>Monthly rent</span><strong id="mathRent">Rs. 14,500</strong></div>
+                    <div><span>Admission (once)</span><strong>Rs. 2,500</strong></div>
+                    <div><span>Refundable deposit</span><strong>Rs. 3,000</strong></div>
+                    <div class="math-total"><span>1st month total</span><strong id="mathTotal">Rs. 20,000</strong></div>
+                </div>
 
-<!-- Room section -->
-<div class="Rooms-Parsgraph">
-    <h2>Our Rooms</h2>
-    <a href="{% url 'room' %}">View more <i class="fa-solid fa-arrow-right-long"></i></a>
-</div>
-
-<div class="Rooms-imagecard">
-
-    <div class="room-card">
-        <img src="{% static 'images/premiumroom.jpg' %}" alt="Single Room">
-        <h6>Single Room</h6>
-        <p>1 Bed • Attached Bathroom • Wi-Fi</p>
-        <h5>Rs. 9,000 / Monthly</h5>
+                <a href="{% url 'book_room' %}" class="modal-book-btn" id="modalBookBtn">Book a Visit &rarr;</a>
+            </div>
+        </div>
     </div>
+</div>
 
-    <div class="room-card">
-        <img src="{% static 'images/premiumroom2.jpg' %}" alt="Double Room">
-        <h6>Double Room</h6>
-        <p>2 Beds • Attached Bathroom • Wi-Fi</p>
-        <h5>Rs. 6,000 / Monthly</h5>
+<!-- =================================================
+     SECTION 4: FACILITIES, FOOD ROUTINE & SECURITY
+     ================================================= -->
+<section class="facilities-food-section" id="facilitiesSection" aria-labelledby="facilities-heading">
+    <div class="container">
+        <div class="section-badge-center">
+            <h2 id="facilities-heading" class="section-title-lg">Facilities, Food &amp; Security</h2>
+        </div>
+
+        <!-- 1. FOOD ROUTINE BLOCK (WITH CANTEEN PHOTO) -->
+        <div class="food-routine-block">
+            <div class="food-routine-top">
+                <div class="food-routine-intro">
+                    <h3>4 Daily Meals Included</h3>
+                    <p class="food-intro-sub">Fresh daily schedule with purified water and unlimited dal-bhat refills.
+                    </p>
+                </div>
+                <div class="menu-tabs" role="tablist">
+                    <button type="button" class="menu-tab-btn is-active" data-day="weekday" role="tab"
+                        aria-selected="true">Weekday Routine</button>
+                    <button type="button" class="menu-tab-btn" data-day="special" role="tab" aria-selected="false">Feast
+                        Days (Wed &amp; Sat)</button>
+                </div>
+            </div>
+
+            <!-- Split: Featured Canteen Photo + 4 Meal Cards -->
+            <div class="food-showcase-grid">
+                <div class="food-photo-card">
+                    <img src="{% static 'images/canteen.jpg' %}" alt="Hosteller Hygienic Dining Hall" width="600"
+                        height="450" loading="lazy">
+                    <div class="food-photo-overlay">
+                        <span class="food-photo-badge">Dining Hall</span>
+                        <h4>Hygienic Canteen &amp; Purified Water</h4>
+                        <p>Fresh daily meals served hot on schedule.</p>
+                    </div>
+                </div>
+
+                <div class="meals-grid" id="mealsGrid">
+                    <article class="meal-card">
+                        <img src="{% static 'images/meal_breakfast.jpg' %}" alt="Morning Breakfast" class="meal-card-bg"
+                            width="400" height="240" loading="lazy">
+                        <div class="meal-card-overlay">
+                            <span class="meal-time-badge">07:00 – 08:30 AM</span>
+                            <h4>Morning Breakfast</h4>
+                            <p class="meal-desc">Milk or black tea, boiled egg or chickpeas, roti or toast with butter and
+                                jam.</p>
+                        </div>
+                    </article>
+
+                    <article class="meal-card">
+                        <img src="{% static 'images/meal_dalbhat.jpg' %}" alt="Authentic Dal-Bhat" class="meal-card-bg"
+                            width="400" height="240" loading="lazy">
+                        <div class="meal-card-overlay">
+                            <span class="meal-time-badge">09:30 – 11:00 AM</span>
+                            <h4>Authentic Dal-Bhat</h4>
+                            <p class="meal-desc">Basmati rice, slow-cooked daal, seasonal vegetables, saag, and tomato
+                                achar.</p>
+                        </div>
+                    </article>
+
+                    <article class="meal-card">
+                        <img src="{% static 'images/meal_khaja.jpg' %}" alt="Tea and Afternoon Khaja"
+                            class="meal-card-bg" width="400" height="240" loading="lazy">
+                        <div class="meal-card-overlay">
+                            <span class="meal-time-badge">04:00 – 05:30 PM</span>
+                            <h4>Tea &amp; Afternoon Khaja</h4>
+                            <p class="meal-desc">Hot tea with vegetable chowmein, samosas, pakodas, or egg fried rice.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="meal-card">
+                        <img src="{% static 'images/meal_dinner.jpg' %}" alt="Wholesome Dinner" class="meal-card-bg"
+                            width="400" height="240" loading="lazy">
+                        <div class="meal-card-overlay">
+                            <span class="meal-time-badge">07:30 – 09:00 PM</span>
+                            <h4>Wholesome Dinner</h4>
+                            <p class="meal-desc">Roti or rice, sabji, daal, plus Chicken Curry or Paneer twice weekly.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. SECURITY & DISCIPLINE BLOCK (WITH CCTV / MONITORING PHOTO) -->
+        <div class="security-standards-block">
+            <div class="security-layout-grid">
+                <div class="security-photo-card" tabindex="0" role="button" aria-label="Preview 24/7 Security photo">
+                    <img src="{% static 'images/sec_gate_hero.jpg' %}" alt="Gated Hostel Reception & Security" width="600"
+                        height="450" loading="lazy">
+                    <div class="security-photo-overlay">
+                        <span class="sec-photo-badge">24/7 Security</span>
+                        <h4>Parent-Approved Safety</h4>
+                        <p>Separate wings, biometric entry &amp; 9:30 PM gate curfew.</p>
+                    </div>
+                </div>
+
+                <div class="security-cards-col">
+                    <article class="sec-card" tabindex="0" role="button" aria-label="Preview Dedicated Resident Wardens photo">
+                        <img src="{% static 'images/sec_warden.jpg' %}" alt="Dedicated Resident Wardens" class="sec-card-bg"
+                            width="400" height="240" loading="lazy">
+                        <div class="sec-card-overlay">
+                            <span class="sec-card-tag"><i class="fa-solid fa-user-shield" aria-hidden="true"></i> 24/7 Supervision</span>
+                            <h4>Dedicated Resident Wardens</h4>
+                            <p class="sec-desc">Caring Female Warden for girls' wing and experienced Male Warden for boys' wing residing
+                                24/7 on premise.</p>
+                        </div>
+                    </article>
+
+                    <article class="sec-card" tabindex="0" role="button" aria-label="Preview 32 HD CCTV Cameras photo">
+                        <img src="{% static 'images/sec_cctv.jpg' %}" alt="32 HD CCTV Cameras" class="sec-card-bg"
+                            width="400" height="240" loading="lazy">
+                        <div class="sec-card-overlay">
+                            <span class="sec-card-tag"><i class="fa-solid fa-video" aria-hidden="true"></i> Active Monitoring</span>
+                            <h4>32 HD CCTV Cameras</h4>
+                            <p class="sec-desc">Continuous monitoring of entry gates, corridors, and dining hall. Zero cameras inside
+                                private bedrooms.</p>
+                        </div>
+                    </article>
+
+                    <article class="sec-card" tabindex="0" role="button" aria-label="Preview Biometric Gate Log and Curfew photo">
+                        <img src="{% static 'images/sec_biometric.jpg' %}" alt="Biometric Gate Log and Curfew" class="sec-card-bg"
+                            width="400" height="240" loading="lazy">
+                        <div class="sec-card-overlay">
+                            <span class="sec-card-tag"><i class="fa-solid fa-fingerprint" aria-hidden="true"></i> 9:30 PM Curfew</span>
+                            <h4>Biometric Gate Log &amp; Curfew</h4>
+                            <p class="sec-desc">Automated attendance at entry gate with strict 9:30 PM gate closure enforced for student
+                                safety.</p>
+                        </div>
+                    </article>
+
+                    <article class="sec-card" tabindex="0" role="button" aria-label="Preview 24/7 Medical Emergency photo">
+                        <img src="{% static 'images/sec_medical.jpg' %}" alt="24/7 Medical Emergency" class="sec-card-bg"
+                            width="400" height="240" loading="lazy">
+                        <div class="sec-card-overlay">
+                            <span class="sec-card-tag"><i class="fa-solid fa-kit-medical" aria-hidden="true"></i> Medical Tie-Up</span>
+                            <h4>24/7 Medical Emergency</h4>
+                            <p class="sec-desc">First-aid on every floor and emergency vehicle tie-up with nearby Everest Hospital
+                                (600m).</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. KEY LIVING & STUDY FACILITIES (PHOTO CARDS) -->
+        <div class="facility-photo-showcase">
+            <div class="facility-showcase-head">
+                <div>
+                    <h3>Study &amp; Campus Spaces</h3>
+                </div>
+                <a href="{% url 'facilities' %}" class="view-all-facilities-link">
+                    <span>All Facilities &rarr;</span>
+                </a>
+            </div>
+
+            <div class="facility-cards-grid">
+                <!-- 1. Library -->
+                <article class="facility-photo-card" tabindex="0" role="button" aria-label="Preview Quiet Study Hall and Library photo">
+                    <img src="{% static 'images/library.jpg' %}" alt="Silent Study Library" class="fac-card-bg"
+                        width="400" height="300" loading="lazy">
+                    <div class="fac-card-overlay">
+                        <span class="fac-tag">24/7 SILENT ZONE</span>
+                        <h4>Quiet Study Hall &amp; Library</h4>
+                        <p class="fac-desc">Soundproof study space with individual reading desks, power sockets &amp; reading lamps.</p>
+                    </div>
+                </article>
+
+                <!-- 2. Wi-Fi -->
+                <article class="facility-photo-card" tabindex="0" role="button" aria-label="Preview 100 Mbps High-Speed Wi-Fi photo">
+                    <img src="{% static 'images/fac_wifi.jpg' %}" alt="100 Mbps Dual-Band Wi-Fi" class="fac-card-bg"
+                        width="400" height="300" loading="lazy">
+                    <div class="fac-card-overlay">
+                        <span class="fac-tag">MULTI-AP 5GHz</span>
+                        <h4>100 Mbps High-Speed Wi-Fi</h4>
+                        <p class="fac-desc">Dual-band fiber coverage across all floors for smooth online lectures and project
+                            submissions.</p>
+                    </div>
+                </article>
+
+                <!-- 3. Gym -->
+                <article class="facility-photo-card" tabindex="0" role="button" aria-label="Preview Fitness Gym and Workout Area photo">
+                    <img src="{% static 'images/gym.jpg' %}" alt="Hostel Fitness Gym" class="fac-card-bg"
+                        width="400" height="300" loading="lazy">
+                    <div class="fac-card-overlay">
+                        <span class="fac-tag">FITNESS ZONE</span>
+                        <h4>Fitness Gym &amp; Workout Area</h4>
+                        <p class="fac-desc">Free weights, pull-up stations &amp; exercise equipment to keep residents active and healthy.</p>
+                    </div>
+                </article>
+
+                <!-- 4. Play Area / Lounge -->
+                <article class="facility-photo-card" tabindex="0" role="button" aria-label="Preview Indoor Games and Student Lounge photo">
+                    <img src="{% static 'images/lounge_games.jpg' %}" alt="Indoor Games & Student Lounge" class="fac-card-bg"
+                        width="400" height="300" loading="lazy">
+                    <div class="fac-card-overlay">
+                        <span class="fac-tag">RECREATION</span>
+                        <h4>Indoor Games &amp; Student Lounge</h4>
+                        <p class="fac-desc">Table tennis, carrom, chess and comfortable seating for post-study unwinding.</p>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Quick Utilities Strip -->
+            <div class="utilities-mini-strip">
+                <div class="utility-pill">
+                    <i class="fa-solid fa-bolt"></i>
+                    <div>
+                        <strong>10kVA Inverter Backup</strong>
+                        <span>Zero power disruption</span>
+                    </div>
+                </div>
+                <div class="utility-pill">
+                    <i class="fa-solid fa-temperature-arrow-up"></i>
+                    <div>
+                        <strong>24/7 Solar Hot Water</strong>
+                        <span>Pressurized solar heating</span>
+                    </div>
+                </div>
+                <div class="utility-pill">
+                    <i class="fa-solid fa-jug-detergent"></i>
+                    <div>
+                        <strong>Washing Machines</strong>
+                        <span>Automatic laundry &amp; roof drying</span>
+                    </div>
+                </div>
+                <div class="utility-pill">
+                    <i class="fa-solid fa-motorcycle"></i>
+                    <div>
+                        <strong>Gated Compound Parking</strong>
+                        <span>CCTV-monitored bike parking</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </div>
+</section>
 
-    <div class="room-card">
-        <img src="{% static 'images/premiumroom1.jpg' %}" alt="Triple Room">
-        <h6>Triple Room</h6>
-        <p>3 Beds • Common Bathroom • Wi-Fi</p>
-        <h5>Rs. 4,500 / Monthly</h5>
+<!-- =================================================
+     SECTION 5: REAL PHOTO GALLERY & WALKTHROUGH
+     ================================================= -->
+<section class="gallery-section" id="gallerySection" aria-labelledby="gallery-heading">
+    <div class="container">
+        <div class="gallery-header-row">
+            <div>
+                <h2 id="gallery-heading" class="section-title-lg">Campus Photos</h2>
+                <p class="section-sub-lg">Unedited rooms, library, and dining spaces.</p>
+            </div>
+
+            <div class="gallery-filters" role="group" aria-label="Filter gallery">
+                <button type="button" class="gal-filter is-active" data-filter="all" aria-pressed="true">All
+                    Photos</button>
+                <button type="button" class="gal-filter" data-filter="rooms" aria-pressed="false">Rooms</button>
+                <button type="button" class="gal-filter" data-filter="study" aria-pressed="false">Study &amp;
+                    Dining</button>
+                <button type="button" class="gal-filter" data-filter="common" aria-pressed="false">Recreation &amp;
+                    Campus</button>
+            </div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+            <figure class="gal-card" data-category="rooms">
+                <img src="{% static 'images/single sitter room.jpg' %}" alt="Single Private Room" width="600"
+                    height="400" loading="lazy" decoding="async" />
+                <figcaption>
+                    <strong>Single Private Room</strong>
+                    <span>Attached bath &amp; study desk</span>
+                </figcaption>
+            </figure>
+
+            <figure class="gal-card" data-category="rooms">
+                <img src="{% static 'images/double sitter room.jpg' %}" alt="2-Seater Sharing" width="600" height="400"
+                    loading="lazy" decoding="async" />
+                <figcaption>
+                    <strong>2-Seater Sharing</strong>
+                    <span>Twin beds with personal lockers</span>
+                </figcaption>
+            </figure>
+
+            <figure class="gal-card" data-category="rooms">
+                <img src="{% static 'images/Foursitter.jpg' %}" alt="4-Seater Dormitory" width="600" height="400"
+                    loading="lazy" decoding="async" />
+                <figcaption>
+                    <strong>4-Seater Dormitory</strong>
+                    <span>Economical, bright &amp; clean</span>
+                </figcaption>
+            </figure>
+
+            <figure class="gal-card" data-category="study">
+                <img src="{% static 'images/library.jpg' %}" alt="Hostel Study Hall" width="600" height="400"
+                    loading="lazy" decoding="async" />
+                <figcaption>
+                    <strong>Silent Study Library</strong>
+                    <span>Soundproof study carrels &amp; Wi-Fi</span>
+                </figcaption>
+            </figure>
+
+            <figure class="gal-card" data-category="study">
+                <img src="{% static 'images/canteen.jpg' %}" alt="Hygienic Dining Canteen" width="600" height="400"
+                    loading="lazy" decoding="async" />
+                <figcaption>
+                    <strong>Hostel Dining Hall</strong>
+                    <span>4 daily fresh meals served hot</span>
+                </figcaption>
+            </figure>
+
+            <figure class="gal-card" data-category="common">
+                <img src="{% static 'images/gym.jpg' %}" alt="Student Fitness Gym" width="600" height="400"
+                    loading="lazy" decoding="async" />
+                <figcaption>
+                    <strong>Fitness Gym</strong>
+                    <span>Weights &amp; workout gear for residents</span>
+                </figcaption>
+            </figure>
+
+            <figure class="gal-card" data-category="common">
+                <img src="{% static 'images/lounge_games.jpg' %}" alt="Recreation & Lounge" width="600" height="400"
+                    loading="lazy" decoding="async" />
+                <figcaption>
+                    <strong>Recreation Area</strong>
+                    <span>Table tennis, carrom &amp; lounge</span>
+                </figcaption>
+            </figure>
+
+            <figure class="gal-card" data-category="common">
+                <img src="{% static 'images/hostel.jpg' %}" alt="Hostel Exterior & Compound" width="600" height="400"
+                    loading="lazy" decoding="async" />
+                <figcaption>
+                    <strong>Hostel Compound</strong>
+                    <span>Gated building in Buddhanagar</span>
+                </figcaption>
+            </figure>
+        </div>
     </div>
+</section>
 
-    <div class="room-card">
-        <img src="{% static 'images/six sitter.jpg' %}" alt="Dormitory Room">
-        <h6>Dormitory Room</h6>
-        <p>4+ Beds • Common Bathroom • Wi-Fi</p>
-        <h5>Rs. 3,000 / Monthly</h5>
+<!-- =================================================
+     EDITORIAL PHOTO LIGHTBOX MODAL
+     ================================================= -->
+<div class="lightbox-overlay" id="photoLightboxOverlay" hidden>
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+        <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="Close photo preview">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrevBtn" aria-label="Previous photo">
+            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
+
+        <div class="lightbox-frame">
+            <img id="lightboxImg" src="" alt="" />
+        </div>
+
+        <button type="button" class="lightbox-nav lightbox-next" id="lightboxNextBtn" aria-label="Next photo">
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
+
+        <div class="lightbox-caption">
+            <div class="lightbox-caption-meta">
+                <span class="lightbox-badge" id="lightboxCategory">Campus Photo</span>
+                <span class="lightbox-counter" id="lightboxCounter">01 / 08</span>
+            </div>
+            <h3 id="lightboxTitle">Hostel Space</h3>
+            <p id="lightboxDesc"></p>
+        </div>
     </div>
-
 </div>
 
-<!-- Satisfaction -->
-<div class="satisfy section">
-    <li><i class="fa-solid fa-bed"></i> 120 <p>Available Rooms</p></li>
-    <li><i class="fa-solid fa-people-group"></i> 450+ <p>Happy Students</p></li>
-    <li><i class="fa-solid fa-person"></i> 25+ <p>Staff Members</p></li>
-    <li><i class="fa-regular fa-star"></i> 98% <p>Satisfaction Level</p></li>
-</div>
+<!-- =================================================
+     SECTION 6: REVIEWS & SOCIAL PROOF
+     ================================================= -->
+<section class="reviews-section" id="reviewsSection" aria-labelledby="reviews-heading">
+    <div class="container">
+        <!-- Google Verification Rating Banner -->
+        <div class="google-rating-banner">
+            <div class="rating-stars">
+                <span class="rating-number">4.8</span>
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star-half-stroke"></i>
+                </div>
+            </div>
+            <div class="rating-text">
+                <strong>Verified Google Reviews Rating</strong>
+                <span>Based on 142+ authentic reviews from students &amp; parents in Kathmandu</span>
+            </div>
+            <a href="https://maps.google.com" target="_blank" rel="noopener" class="view-google-link">
+                <span>View Google Reviews</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
 
-<!-- Our Facilities -->
-<div class="Facilities">
-    <h1>Our Facilities</h1>
-    <li><i class="fa-solid fa-wifi"></i> <p>High Speed Wi-Fi</p></li>
-    <li><i class="fa-solid fa-utensils"></i> <p>Canteen</p></li>
-    <li><i class="fa-solid fa-jug-detergent"></i> <p>Laundry</p></li>
-    <li><i class="fa-solid fa-book-bookmark"></i> <p>Library</p></li>
-    <li><i class="fa-solid fa-camera"></i> <p>CCTV Camera</p></li>
-    <li><i class="fa-solid fa-headset"></i> <p>24/7 Support</p></li>
-</div>
+        <div class="section-badge-center">
+            <h2 id="reviews-heading" class="section-title-lg">Student &amp; Parent Reviews</h2>
+        </div>
 
-<!-- Inside of hostel -->
-<div class="inside-hostel">
-    <h1>Inside Our Hostel</h1>
-    <img src="{% static 'images/library.jpg' %}" alt="Library">
-    <img src="{% static 'images/canteen.jpg' %}" alt="Canteen">
-    <img src="{% static 'images/gym.jpg' %}" alt="Gym">
-    <img src="{% static 'images/playarea.jpg' %}" alt="Play area">
-</div>
+        <div class="testimonials-grid">
+            <div class="testi-card">
+                <div class="testi-quote"><i class="fa-solid fa-quote-left" aria-hidden="true"></i></div>
+                <p>&ldquo;Two years here for CA finals. Complete silence from 6–11 PM and inverter power never
+                    drops.&rdquo;</p>
+                <div class="testi-author">
+                    <div class="author-avatar">SS</div>
+                    <div>
+                        <strong>Suman Shrestha</strong>
+                        <span>CA Aspirant &middot; 2 Years Resident</span>
+                    </div>
+                </div>
+            </div>
 
+            <div class="testi-card">
+                <div class="testi-quote"><i class="fa-solid fa-quote-left" aria-hidden="true"></i></div>
+                <p>&ldquo;Moved from Pokhara for MBBS prep. Strict 9:30 PM gate safety and fresh daily meals.&rdquo;</p>
+                <div class="testi-author">
+                    <div class="author-avatar">PA</div>
+                    <div>
+                        <strong>Prashna Adhikari</strong>
+                        <span>CEE Aspirant, NAME Institute</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testi-card">
+                <div class="testi-quote"><i class="fa-solid fa-quote-left" aria-hidden="true"></i></div>
+                <p>&ldquo;Clean rooms, attached solar hot shower, and fast Wi-Fi for online engineering classes.&rdquo;
+                </p>
+                <div class="testi-author">
+                    <div class="author-avatar">AT</div>
+                    <div>
+                        <strong>Aayush Thapa</strong>
+                        <span>KMC College (B.E. Computer)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testi-card">
+                <div class="testi-quote"><i class="fa-solid fa-quote-left" aria-hidden="true"></i></div>
+                <p>&ldquo;Biometric gate updates and hygienic food give outside-Kathmandu parents complete peace of
+                    mind.&rdquo;</p>
+                <div class="testi-author">
+                    <div class="author-avatar">HR</div>
+                    <div>
+                        <strong>Hari Prasad Rijal</strong>
+                        <span>Parent (Butwal)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mid-Page Conversion Strip -->
+        <div class="mid-cta-banner">
+            <div class="mid-cta-copy">
+                <h3>Want to inspect the rooms and taste our lunch?</h3>
+                <p>Drop by any afternoon between 11 AM and 4 PM for a no-obligation walk-in visit.</p>
+            </div>
+            <a href="{% url 'book_room' %}" class="mid-cta-btn">Book a Walkthrough</a>
+        </div>
+    </div>
+</section>
+
+<!-- =================================================
+     SECTION 7: LOCATION & NEARBY LANDMARKS
+     ================================================= -->
+<section class="location-section" id="locationSection" aria-labelledby="location-heading">
+    <div class="container">
+        <div class="section-badge-center">
+            <h2 id="location-heading" class="section-title-lg">Location &amp; Walking Distances</h2>
+            <p class="section-sub-lg">Shanti Marga, Buddhanagar — minutes from major colleges and transit.</p>
+        </div>
+
+        <div class="location-grid">
+            <!-- Left: Walking Distance Matrix -->
+            <div class="landmarks-list">
+                <div class="landmark-item">
+                    <div class="landmark-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <div class="landmark-info">
+                        <strong>Apex College</strong>
+                        <span>BBA / MBA / BCIS Hub</span>
+                    </div>
+                    <div class="landmark-time">
+                        <strong>4 mins</strong>
+                        <span>350m walk</span>
+                    </div>
+                </div>
+
+                <div class="landmark-item">
+                    <div class="landmark-icon"><i class="fa-solid fa-bus"></i></div>
+                    <div class="landmark-info">
+                        <strong>New Baneshwor Chowk &amp; Bus Stop</strong>
+                        <span>Direct Ring Road &amp; Ratnapark micro/buses</span>
+                    </div>
+                    <div class="landmark-time">
+                        <strong>5 mins</strong>
+                        <span>400m walk</span>
+                    </div>
+                </div>
+
+                <div class="landmark-item">
+                    <div class="landmark-icon"><i class="fa-solid fa-building-columns"></i></div>
+                    <div class="landmark-info">
+                        <strong>Kathmandu Model College (KMC)</strong>
+                        <span>Balkumari &amp; Baneshwor campus</span>
+                    </div>
+                    <div class="landmark-time">
+                        <strong>7 mins</strong>
+                        <span>600m walk</span>
+                    </div>
+                </div>
+
+                <div class="landmark-item">
+                    <div class="landmark-icon"><i class="fa-solid fa-hospital"></i></div>
+                    <div class="landmark-info">
+                        <strong>Everest Hospital &amp; College</strong>
+                        <span>24/7 medical &amp; nursing center</span>
+                    </div>
+                    <div class="landmark-time">
+                        <strong>6 mins</strong>
+                        <span>500m walk</span>
+                    </div>
+                </div>
+
+                <div class="landmark-item">
+                    <div class="landmark-icon"><i class="fa-solid fa-book-open-reader"></i></div>
+                    <div class="landmark-info">
+                        <strong>PEA / NAME / CEE Coaching Hub</strong>
+                        <span>Medical &amp; Engineering entrance institutes</span>
+                    </div>
+                    <div class="landmark-time">
+                        <strong>8 mins</strong>
+                        <span>700m walk</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Interactive Map Card -->
+            <div class="map-card">
+                <div class="map-frame-box">
+                    <iframe title="Hosteller Buddhanagar Location Map"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.812234023773!2d85.333835!3d27.692187!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb1997d7409447%3A0xc3cf8e307ba89ea8!2sBuddhanagar%2C%20Kathmandu!5e0!3m2!1sen!2snp!4v1700000000000"
+                        class="map-embed-iframe" width="100%" height="320" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+                <div class="map-foot">
+                    <div class="address-copy">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Shanti Marga, Buddhanagar, Ward 10, Kathmandu</span>
+                    </div>
+                    <a href="https://maps.google.com/?q=Buddhanagar+New+Baneshwor+Kathmandu" target="_blank"
+                        rel="noopener" class="directions-btn">
+                        <span>Get Directions</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =================================================
+     SECTION 8: KEY RULES & PRACTICAL FAQ
+     ================================================= -->
+<section class="rules-faq-section" id="faqSection" aria-labelledby="faq-heading">
+    <div class="container">
+        <!-- 4 Core Rule Chips -->
+        <div class="rules-box">
+            <div class="rules-header">
+                <h3>House Rules</h3>
+                <p>Clear daily rules for study and safety.</p>
+            </div>
+
+            <div class="rule-chips-grid">
+                <div class="rule-chip">
+                    <span class="rule-num">01</span>
+                    <div>
+                        <strong>Gate Closes at 9:30 PM</strong>
+                        <span>Strict timing. Late returns require prior written warden authorization.</span>
+                    </div>
+                </div>
+
+                <div class="rule-chip">
+                    <span class="rule-num">02</span>
+                    <div>
+                        <strong>Quiet Study Hours (6–10 PM)</strong>
+                        <span>No loud music or corridor discussions during primary evening study hours.</span>
+                    </div>
+                </div>
+
+                <div class="rule-chip">
+                    <span class="rule-num">03</span>
+                    <div>
+                        <strong>Lobby-Only Visitor Access</strong>
+                        <span>Guests &amp; parents welcomed in ground floor lounge. No overnight visitors.</span>
+                    </div>
+                </div>
+
+                <div class="rule-chip">
+                    <span class="rule-num">04</span>
+                    <div>
+                        <strong>Zero Substance Tolerance</strong>
+                        <span>100% smoke, alcohol, and drug-free premises. Immediate termination on breach.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Practical Accordion FAQ -->
+        <div class="faq-container">
+            <div class="section-badge-center">
+                <h2 id="faq-heading" class="section-title-lg">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="faq-accordion" id="faqAccordion">
+                <div class="faq-item">
+                    <button type="button" class="faq-question" aria-expanded="false">
+                        <span>How does the refundable security deposit work?</span>
+                        <i class="fa-solid fa-plus faq-icon" aria-hidden="true"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>The Rs. 3,000 deposit is refunded within 3 working days after 15 days notice and fee
+                            clearance.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" aria-expanded="false">
+                        <span>What meals are included, and what if I have morning classes?</span>
+                        <i class="fa-solid fa-plus faq-icon" aria-hidden="true"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>4 daily meals are included. Early 6:30 AM students receive packable breakfast or early lunch
+                            on request.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" aria-expanded="false">
+                        <span>Are electricity, hot water, and Wi-Fi charged separately?</span>
+                        <i class="fa-solid fa-plus faq-icon" aria-hidden="true"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>No. Monthly rent covers 100 Mbps Wi-Fi, solar hot water, laundry, and backup power with zero
+                            extras.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" aria-expanded="false">
+                        <span>What happens during Kathmandu power cuts?</span>
+                        <i class="fa-solid fa-plus faq-icon" aria-hidden="true"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Our 10kVA automatic inverter powers room lights, laptop sockets, Wi-Fi routers, and CCTV
+                            continuously.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" aria-expanded="false">
+                        <span>Can I stay for a short term (1–3 months for exams)?</span>
+                        <i class="fa-solid fa-plus faq-icon" aria-hidden="true"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes. Flexible 1–3 month crash-course stays are open for CEE, IOE, CA, and Lok Sewa students.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" aria-expanded="false">
+                        <span>Can parents visit or stay overnight?</span>
+                        <i class="fa-solid fa-plus faq-icon" aria-hidden="true"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Parents are welcome 10 AM – 7 PM in the lounge; discounted guest houses are 100m away.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =================================================
+     SECTION 9: FINAL VISIT BOOKING CTA STRIP
+     ================================================= -->
+<section class="final-cta-section" id="finalCta" aria-labelledby="cta-heading">
+    <div class="container">
+        <div class="final-cta-card">
+            <div class="cta-left">
+                <h2 id="cta-heading">Schedule a Hostel Visit</h2>
+                <p>Inspect rooms, meet the warden, and taste our lunch before booking.</p>
+                <div class="cta-perks">
+                    <span><i class="fa-solid fa-check" aria-hidden="true"></i> Free Walkthrough</span>
+                    <span><i class="fa-solid fa-check" aria-hidden="true"></i> Zero Advance Fee</span>
+                </div>
+            </div>
+
+            <div class="cta-right">
+                <form action="{% url 'book_room' %}" method="POST" class="quick-visit-form">
+                    {% csrf_token %}
+                    <input type="hidden" name="gender" value="male" />
+                    <input type="hidden" name="duration" value="12 months" />
+                    <input type="hidden" name="message" value="Walkthrough scheduled via Homepage Quick CTA" />
+
+                    <div class="form-group-compact">
+                        <label for="ctaName">Full Name</label>
+                        <input type="text" id="ctaName" name="fullname" placeholder="e.g. Suman Shrestha" required />
+                    </div>
+
+                    <div class="form-group-compact">
+                        <label for="ctaPhone">Phone / WhatsApp Number</label>
+                        <input type="tel" id="ctaPhone" name="phone" placeholder="98XXXXXXXX" autocomplete="tel"
+                            required />
+                    </div>
+
+                    <div class="form-row-compact">
+                        <div class="form-group-compact">
+                            <label for="ctaRoom">Interested Room</label>
+                            <select id="ctaRoom" name="roomtype" required>
+                                <option value="Single Private Room">Single Private (Rs. 14,500)</option>
+                                <option value="2-Seater Sharing" selected>2-Seater Sharing (Rs. 10,500)</option>
+                                <option value="4-Seater Dorm">4-Seater Dorm (Rs. 8,000)</option>
+                            </select>
+                        </div>
+                        <div class="form-group-compact">
+                            <label for="ctaDate">Preferred Visit Date</label>
+                            <input type="date" id="ctaDate" name="movein" required />
+                        </div>
+                    </div>
+
+                    <button type="submit" class="cta-submit-btn">
+                        <span>Schedule My Visit</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                    <div class="whatsapp-alt">
+                        <span>Or message us directly on WhatsApp:</span>
+                        <a href="https://wa.me/9779800000000?text=Namaste!%20I%20would%20like%20to%20inquire%20about%20room%20availability%20at%20Hosteller."
+                            target="_blank" rel="noopener" class="whatsapp-btn">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <span>Chat on WhatsApp (+977 9800000000)</span>
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<!-- Dynamic Hero, Rooms Modal, Menu & FAQ Controller -->
+<script src="{% static 'js/home.js' %}"></script>
 {% endblock %}

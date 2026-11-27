@@ -1,192 +1,273 @@
-
-{% comment %} {% extends "base.html" %} {% endcomment %}
+{% extends "base.html" %}
 {% load static %}
+
+{% block title %}Online Fee Payment — Hosteller Buddhanagar{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/payment.css' %}">
+{% endblock %}
 
 {% block main_content %}
 
+<!-- =================================================
+     SECTION 1: PAYMENT HERO
+     ================================================= -->
+<section class="payment-hero">
+    <div class="container">
+        <h1>Fee &amp; Deposit Payment</h1>
+        <p>Settle monthly hostel fees via eSewa, Fonepay, Khalti, or bank transfer.</p>
+    </div>
+</section>
+
+<!-- =================================================
+     SECTION 2: DIGITAL PAYMENT FORM & CARD
+     ================================================= -->
 <div class="payment-page">
-    <link rel="stylesheet" href="{% static 'css/payment.css' %}">
-    <body>
-    <!-- Logo part -->
-    <header>
-        <div class="logo">
-            <img src="{% static "./images/logo.png" %}" alt="logo">
-        </div>
-
-        <!-- Nav Bar -->
-        <nav class="navbar">
-            <ul class="nav-links">
-                <li><a href="{% url "home_page" %}">Home</a></li>
-                <li><a href="{% url "room" %}">Rooms</a></li>
-                <li><a href="{% url "facilities" %}">Facilities</a></li>
-                <li><a href="{% url "contact" %}">Contact</a></li>
-                <li><a href="{% url "login" %}">Login</a></li>
-            </ul>
-        </nav>
-
-    </header>
-
     <!-- Payment Card -->
     <div class="payment-card">
-
         <div class="card-heading">
             <div class="payment-icon">
                 <i class="fa-solid fa-shield-halved"></i>
             </div>
-
-            <h2>Complete Your Booking</h2>
-            <p>Select your preferred payment method</p>
+            <h2>Monthly Fee Payment</h2>
+            <p>Pay hostel fees securely and generate an instant digital receipt</p>
         </div>
 
-        <!-- Booking Information -->
-        <div class="booking-info">
+        <form id="paymentForm" method="POST" action="{% url 'payment' %}">
+            {% csrf_token %}
 
-            <h3>Booking Information</h3>
+            <!-- Resident & Plan Information -->
+            <div class="booking-info">
+                <h3>Resident &amp; Plan Details</h3>
+                <div class="pay-form-grid">
+                    <div class="pay-field">
+                        <label for="payFullname">Resident Name</label>
+                        <input type="text" id="payFullname" name="fullname" value="{{ prefill.fullname }}"
+                            placeholder="e.g. Sandip Tamata" required>
+                    </div>
+                    <div class="pay-field">
+                        <label for="payRoom">Room Number</label>
+                        <input type="text" id="payRoom" name="room_number" value="{{ prefill.room_number }}"
+                            placeholder="e.g. Room 204" required>
+                    </div>
+                    <div class="pay-field">
+                        <label for="payStudentId">College / Student ID</label>
+                        <input type="text" id="payStudentId" name="studentid" value="{{ prefill.studentid }}"
+                            placeholder="e.g. Apex / HST-204" required>
+                    </div>
+                    <div class="pay-field">
+                        <label for="payMonth">Billing Cycle</label>
+                        <select id="payMonth" name="billing_month">
+                            <option value="Mangsir 2083 (Nov–Dec)">Mangsir 2083 (Nov–Dec)</option>
+                            <option value="Poush 2083 (Dec–Jan)">Poush 2083 (Dec–Jan)</option>
+                            <option value="Admission & Deposit">Admission &amp; Deposit</option>
+                        </select>
+                    </div>
+                </div>
 
-            <div class="info-row">
-                <span>Booking ID</span>
-                <strong id="bookingId">HR-2026-001</strong>
+                <div class="pay-field" style="margin-top: 12px;">
+                    <label for="payPlan">Fee Plan / Package</label>
+                    <select id="payPlan" name="room_type">
+                        <option value="Single Private Room" data-price="14500">Single Private Room — Rs. 14,500 / month
+                        </option>
+                        <option value="2-Seater Sharing" data-price="10500" selected>2-Seater Sharing — Rs. 10,500 /
+                            month</option>
+                        <option value="3-Seater Comfort Sharing" data-price="9200">3-Seater Comfort Sharing — Rs. 9,200
+                            / month</option>
+                        <option value="4-Seater Dormitory" data-price="8000">4-Seater Dormitory — Rs. 8,000 / month
+                        </option>
+                        <option value="Security Deposit" data-price="3000">Refundable Security Deposit — Rs. 3,000
+                        </option>
+                    </select>
+                </div>
+                <input type="hidden" id="amountInput" name="amount" value="10500">
             </div>
 
-
-            <div class="info-row">
-                <span>Room Type</span>
-                <strong>Single Room</strong>
+            <!-- Payment Amount -->
+            <div class="amount-box">
+                <p>Total Payment Amount</p>
+                <h1>Rs. <span id="amount">10,500</span></h1>
+                <span class="payment-note">Nepalese Rupees (NPR) &middot; All Utilities &amp; 4 Meals Included</span>
             </div>
 
-        </div>
+            <!-- Payment Methods -->
+            <div class="payment-section">
+                <h3>Choose Digital Wallet or Fonepay</h3>
 
-        <!-- Payment Amount -->
-        <div class="amount-box">
-            <p>Total Payment Amount</p>
-            <h1>Rs. <span id="amount">---</span></h1>
-            <span class="payment-note">Nepalese Rupees (NPR)</span>
-        </div>
-
-        <!-- Payment Methods -->
-        <div class="payment-section">
-
-            <h3>Choose Payment Method</h3>
-
-            <div class="payment-methods">
-
-                <!-- eSewa -->
-                <label class="payment-option">
-                    <input type="radio" name="payment" value="esewa">
-
-                    <div class="option-content">
-                        <div class="logo-container">
-                            <img src="{% static 'images/esewa.png' %}" alt="eSewa">
+                <div class="payment-methods">
+                    <!-- eSewa -->
+                    <label class="payment-option">
+                        <input type="radio" name="payment_method" value="esewa" checked>
+                        <div class="option-content">
+                            <div class="logo-container">
+                                <img src="{% static 'images/esewa.png' %}" alt="eSewa" width="60" height="34">
+                            </div>
+                            <div class="method-details">
+                                <h4>eSewa Wallet</h4>
+                                <p>Instant digital payment</p>
+                            </div>
+                            <span class="radio-circle"></span>
                         </div>
+                    </label>
 
-                        <div class="method-details">
-                            <h4>eSewa</h4>
-                            <p>Pay using eSewa wallet</p>
+                    <!-- Fonepay -->
+                    <label class="payment-option">
+                        <input type="radio" name="payment_method" value="fonepay">
+                        <div class="option-content">
+                            <div class="logo-container">
+                                <img src="{% static 'images/fonepay.webp' %}" alt="Fonepay" width="60" height="34">
+                            </div>
+                            <div class="method-details">
+                                <h4>Fonepay QR</h4>
+                                <p>Scan with any mobile banking app</p>
+                            </div>
+                            <span class="radio-circle"></span>
                         </div>
+                    </label>
 
-                        <span class="radio-circle"></span>
-                    </div>
-                </label>
-
-                <!-- Fonepay -->
-                <label class="payment-option">
-                    <input type="radio" name="payment" value="fonepay">
-
-                    <div class="option-content">
-                        <div class="logo-container">
-                            <img src="{% static 'images/fonepay.png' %}" alt="Fonepay">
+                    <!-- Khalti -->
+                    <label class="payment-option">
+                        <input type="radio" name="payment_method" value="khalti">
+                        <div class="option-content">
+                            <div class="logo-container">
+                                <img src="{% static 'images/khalti.png' %}" alt="Khalti" width="60" height="34">
+                            </div>
+                            <div class="method-details">
+                                <h4>Khalti Wallet</h4>
+                                <p>Pay via Khalti app / web</p>
+                            </div>
+                            <span class="radio-circle"></span>
                         </div>
-
-                        <div class="method-details">
-                            <h4>Fonepay</h4>
-                            <p>Pay using Fonepay</p>
-                        </div>
-
-                        <span class="radio-circle"></span>
-                    </div>
-                </label>
-
-                <!-- Khalti -->
-                <label class="payment-option">
-                    <input type="radio" name="payment" value="khalti">
-
-                    <div class="option-content">
-                        <div class="logo-container">
-                            <img src="{% static 'images/khalti.png' %}" alt="Khalti">
-                        </div>
-
-                        <div class="method-details">
-                            <h4>Khalti</h4>
-                            <p>Pay using Khalti wallet</p>
-                        </div>
-
-                        <span class="radio-circle"></span>
-                    </div>
-                </label>
-
+                    </label>
+                </div>
             </div>
-        </div>
 
-        <!-- Pay Button -->
-        <button type="button" id="payButton" class="pay-button">
-            <span id="buttonText">Pay Rs. 5000</span>
-            <i class="fa-solid fa-arrow-right"></i>
-        </button>
+            <!-- Pay Button -->
+            <button type="submit" id="payButton" class="pay-button">
+                <span id="buttonText">Pay Rs. 10,500</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </form>
 
         <p class="secure-note">
             <i class="fa-solid fa-lock"></i>
-            Your payment information is secure
+            256-Bit SSL Encrypted &middot; Recorded Immediately to Student Ledger
         </p>
-
     </div>
 
-    <!-- Payment Result -->
+    <!-- Payment Result Box (Triggered on DB save) -->
     <div id="resultBox" class="result-box">
-
         <div id="resultIcon" class="result-icon"></div>
-
         <h2 id="resultTitle"></h2>
         <p id="resultMessage"></p>
-
         <div class="transaction-details">
-
-            <p>Payment Method:
-                <strong id="resultMethod"></strong>
-            </p>
-
-            <p>Amount:
-                <strong id="resultAmount"></strong>
-            </p>
-
-            <p>Transaction ID:
-                <strong id="resultTransaction"></strong>
-            </p>
-
-            <p>Status:
-                <strong id="resultStatus"></strong>
-            </p>
-
+            <p>Payment Method: <strong id="resultMethod"></strong></p>
+            <p>Billing Cycle: <strong id="resultCycle"></strong></p>
+            <p>Amount Paid: <strong id="resultAmount"></strong></p>
+            <p>Receipt / TXN ID: <strong id="resultTransaction"></strong></p>
+            <p>Ledger Status: <strong id="resultStatus"></strong></p>
         </div>
-
-        <button type="button" id="retryButton" class="retry-button">
-            <i class="fa-solid fa-rotate-right"></i>
-            Try Again
-        </button>
-
-        <a href="/" class="home-button">
-            <i class="fa-solid fa-house"></i>
-            Back to Homepage
+        {% if request.user.is_authenticated %}
+        <a href="{% url 'dashboard' %}#payments" class="retry-button"
+            style="text-align: center; text-decoration: none;">
+            <i class="fa-solid fa-gauge-high"></i> View Receipt in Resident Dashboard
         </a>
-
+        {% else %}
+        <button type="button" id="retryButton" class="retry-button">
+            <i class="fa-solid fa-plus"></i> Make Another Payment
+        </button>
+        {% endif %}
+        <a href="{% url 'home_page' %}" class="home-button">
+            <i class="fa-solid fa-house"></i> Back to Homepage
+        </a>
     </div>
-
 </div>
 
-<!-- Footer -->
-<footer class="payment-footer">
-    <p>© 2026 Hosteller. All Rights Reserved.</p>
-</footer>
+<!-- =================================================
+     SECTION 3: DIRECT BANK TRANSFER DETAILS
+     ================================================= -->
+<section class="bank-transfer-section">
+    <div class="container">
+        <div class="bank-transfer-header">
+            <h2 class="bank-transfer-title">Direct Bank Transfer</h2>
+            <p class="bank-transfer-desc">Deposit via mobile banking or bank counter voucher.</p>
+        </div>
 
+        <div class="bank-accounts-grid">
+            <!-- Bank 1 -->
+            <div class="bank-account-card">
+                <div class="bank-account-top">
+                    <strong class="bank-account-name">Nabil Bank Limited</strong>
+                    <span class="bank-badge bank-badge-primary">Primary A/C</span>
+                </div>
+                <div class="bank-details-list">
+                    <div class="bank-detail-item">Account Name: <strong>Hosteller Student Services Pvt. Ltd.</strong>
+                    </div>
+                    <div class="bank-detail-item">Account Number: <strong class="bank-acc-no">01901017500321</strong>
+                    </div>
+                    <div class="bank-detail-item">Branch: <strong>New Baneshwor, Kathmandu</strong></div>
+                </div>
+            </div>
+
+            <!-- Bank 2 -->
+            <div class="bank-account-card">
+                <div class="bank-account-top">
+                    <strong class="bank-account-name">Global IME Bank</strong>
+                    <span class="bank-badge bank-badge-alt">Alternate A/C</span>
+                </div>
+                <div class="bank-details-list">
+                    <div class="bank-detail-item">Account Name: <strong>Hosteller Student Services Pvt. Ltd.</strong>
+                    </div>
+                    <div class="bank-detail-item">Account Number: <strong class="bank-acc-no">24010100084920</strong>
+                    </div>
+                    <div class="bank-detail-item">Branch: <strong>Buddhanagar, Kathmandu</strong></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bank-note">
+            <i class="fa-solid fa-circle-info"></i> Please send the screenshot of the bank transfer or voucher to
+            WhatsApp: <strong>+977 9800000000</strong> along with your Room Number for instant clearance.
+        </div>
+    </div>
+</section>
+
+<!-- =================================================
+     SECTION 4: PAYMENT SCHEDULE & POLICIES
+     ================================================= -->
+<section class="fee-policy-section">
+    <div class="container">
+        <div class="fee-policy-header">
+            <h2 class="fee-policy-title">Billing Guidelines</h2>
+        </div>
+
+        <div class="fee-policy-grid">
+            <div class="fee-policy-card">
+                <i class="fa-solid fa-calendar-days fee-policy-icon"></i>
+                <h4>Due Date: 1st – 7th of Every Month</h4>
+                <p>Monthly rent and meal charges should be cleared within the first week of the Nepali calendar month.
+                </p>
+            </div>
+
+            <div class="fee-policy-card">
+                <i class="fa-solid fa-receipt fee-policy-icon"></i>
+                <h4>Digital Invoicing</h4>
+                <p>Once payment is received, a digital SMS and printed paper receipt will be handed over by the warden.
+                </p>
+            </div>
+
+            <div class="fee-policy-card">
+                <i class="fa-solid fa-hand-holding-dollar fee-policy-icon"></i>
+                <h4>Deposit Security</h4>
+                <p>Your Rs. 3,000 security deposit remains intact in our escrow until you complete your written notice
+                    to vacate.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
 <script src="{% static 'js/payment.js' %}"></script>
-
 {% endblock %}
